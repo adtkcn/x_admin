@@ -38,13 +38,14 @@
                 show-overflow="title"
                 @row-dragend="rowDragend"
             >
-                <vxe-column type="seq" width="60"></vxe-column>
+                <!-- <vxe-column type="seq" width="60" fixed="left"></vxe-column> -->
 
                 <vxe-column
                     field="menu_name"
                     title="菜单名称"
                     min-width="200"
                     tree-node
+                    fixed="left"
                 ></vxe-column>
                 <vxe-column field="menu_icon" title="图标" width="60">
                     <template #default="{ row }">
@@ -79,7 +80,7 @@
                     drag-sort
                     v-perms="['admin:system:menu:sort']"
                 ></vxe-column>
-                <vxe-column title="操作" width="160" align="right">
+                <vxe-column title="操作" width="160" align="right" fixed="right">
                     <template #default="{ row }">
                         <el-button
                             v-perms="['admin:system:menu:add']"

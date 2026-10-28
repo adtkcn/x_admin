@@ -9,6 +9,7 @@ import (
 	"time"
 
 	app_corn "x_admin/app/corn"
+	ad_model "x_admin/app/model/ad_model"
 	fabu_model "x_admin/app/model/fabu_model"
 	iot_model "x_admin/app/model/iot_model"
 	"x_admin/app/model/user_model"
@@ -73,6 +74,9 @@ func autoMigrate() {
 		&iot_model.IotDeviceData{},
 		// 告警历史：产品 goja 告警脚本 + 处理层状态机（持续/恢复）收敛成事件级记录
 		&iot_model.IotAlertHistory{},
+		// 广告管理：广告位(主) + 素材(子) 两表主从
+		&ad_model.AdPosition{},
+		&ad_model.AdPositionItem{},
 	)
 }
 
