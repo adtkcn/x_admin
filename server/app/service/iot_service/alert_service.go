@@ -127,7 +127,7 @@ func (s alertService) List(page request.PageReq, listReq iot_schema.AlertListReq
 	if v := listReq.Status.ValueOrZero(); v != "" {
 		chain = chain.Where("status = ?", v)
 	}
-	// 级别不传/空串=全部；-1 是真实级别（故障），不再当哨兵
+	// 级别不传/空串=全部；-1 是真实级别（故障），非哨兵值
 	if v := listReq.Severity.ValueOrZero(); v != "" {
 		chain = chain.Where("severity = ?", v)
 	}

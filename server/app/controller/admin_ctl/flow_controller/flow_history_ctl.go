@@ -1,7 +1,6 @@
 package flow_controller
 
 import (
-	"fmt"
 	"x_admin/app/schema/flow_schema"
 	"x_admin/app/service/flow_service"
 	"x_admin/config"
@@ -204,7 +203,6 @@ func (hd FlowHistoryHandler) Back(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	err := flow_service.HistoryService.Back(back, adminId)
-	fmt.Println(err)
 	response.JSON(c, nil, err)
 }
 

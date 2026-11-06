@@ -185,7 +185,7 @@ func (s fabuVersionService) Release(appId, id string) (e error) {
 	return
 }
 
-// Cancel 取消发布：读取路径已改为 released=1 查询，仅更新版本表自身
+// Cancel 取消发布：仅更新版本表自身（已发布标记），读取路径按 released=1 查询
 func (s fabuVersionService) Cancel(appId, id string) (e error) {
 	if e = response.CheckErr(s.db.Model(&fabu_model.FabuAppVersion{}).
 		Where("id = ? and app_id = ?", id, appId).

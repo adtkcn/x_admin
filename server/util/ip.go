@@ -11,7 +11,7 @@ import (
 
 var IpUtil = initIpUtil()
 
-// serverUtil IP工具类
+// ipUtil IP工具类
 type ipUtil struct {
 	Searcher *xdb.Searcher
 }
@@ -58,7 +58,6 @@ func (ipUtils *ipUtil) Parse(ip string) Region {
 	city := parts[3]
 	operator := parts[4]
 	regionInfo := Region{Country: country, Province: province, City: city, Operator: operator}
-	fmt.Println(regionInfo)
 	return regionInfo
 }
 func initIpUtil() *ipUtil {

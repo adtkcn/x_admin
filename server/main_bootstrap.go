@@ -24,10 +24,10 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// bootstrap 启动阶段的初始化：显示注册 x_null 校验器 → 自动迁移表结构 → 拉起队列消费者。
-// 微信 SDK、安全文件根已改为各包 init 自注册（由侧效应导入/包加载触发）。
+// bootstrap 启动阶段的初始化：显式注册 x_null 校验器 → 自动迁移表结构 → 拉起队列消费者。
+// 微信 SDK、安全文件根由各包 init 自注册（由侧效应导入/包加载触发）。
 func bootstrap(ctx context.Context) error {
-	// 显示配置 gin 绑定校验器：注册 x_null 自定义类型 + 中文错误翻译
+	// 显式配置 gin 绑定校验器：注册 x_null 自定义类型 + 中文错误翻译
 	validation.Register()
 
 	printRedisVersion()

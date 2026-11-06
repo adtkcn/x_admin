@@ -28,7 +28,7 @@ func registerApiRoute(api *gin.RouterGroup, rootRouter *gin.Engine) {
 	// 静态文件路由
 	api.Static("/static", "./public/static")
 
-	// 文件流路由：按 file_hash_id 返回物理文件（取代原静态目录映射）
+	// 文件流路由：按 file_hash_id 返回物理文件
 	handleFile := common_controller.UploadHandler{}
 	api.GET("/uploads/:id/:file_name", handleFile.Serve)
 
