@@ -64,7 +64,9 @@
                 :border="'inner'"
             >
                 <vxe-column type="checkbox" width="55" />
-                <vxe-column type="seq" title="序号" width="80" />
+                <vxe-column title="序号" width="80">
+                    <template #default="{ rowIndex }">{{ handleIndex(rowIndex) }}</template>
+                </vxe-column>
                 <vxe-column title="项目" field="project_key">
                     <template #default="{ row }">
                         <dict-value
@@ -162,7 +164,7 @@ const queryParams = reactive<type_monitor_error_query>({
     create_time_end: undefined
 })
 
-const { pager, getLists, resetPage, resetParams } = usePaging<type_monitor_error>({
+const { pager, getLists, resetPage, resetParams, handleIndex } = usePaging<type_monitor_error>({
     fetchFun: monitor_error_list,
     params: queryParams
 })

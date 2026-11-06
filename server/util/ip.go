@@ -42,7 +42,7 @@ func (ipUtils *ipUtil) Parse(ip string) Region {
 		return Region{}
 	}
 
-	region, err := ipUtils.Searcher.SearchByStr(ip)
+	region, err := ipUtils.Searcher.Search(ip)
 	if err != nil {
 		core.Logger.Errorf("解析ip(%s)错误: %s\n", ip, err)
 		return Region{}
