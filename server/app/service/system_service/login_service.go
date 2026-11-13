@@ -10,6 +10,7 @@ import (
 	"x_admin/core/response"
 
 	"x_admin/util"
+	"x_admin/util/parse"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -146,7 +147,7 @@ func (loginSrv systemLoginService) InvalidateTokenVersionCache(adminID string) {
 
 // RecordLoginLog 记录登录日志
 func (loginSrv systemLoginService) RecordLoginLog(c *gin.Context, adminId string, email string, errStr string) (e error) {
-	ua := util.UAUtils.Parse(c.GetHeader("user-agent"))
+	ua := parse.ParseUserAgent(c.GetHeader("user-agent"))
 	var status uint8
 	if errStr == "" {
 		status = 1

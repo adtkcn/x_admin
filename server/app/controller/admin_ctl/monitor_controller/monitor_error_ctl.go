@@ -13,6 +13,7 @@ import (
 	"x_admin/util"
 	"x_admin/util/excel_util"
 	"x_admin/util/img_util"
+	"x_admin/util/parse"
 
 	"github.com/adtkcn/x_null"
 
@@ -121,7 +122,7 @@ func (hd *MonitorErrorHandler) Add(c *gin.Context) {
 	json.Unmarshal([]byte(data), &addReq)
 
 	ip := c.ClientIP()
-	regionInfo := util.IpUtil.Parse(ip)
+	regionInfo := parse.ParseRegion(ip)
 
 	for i := 0; i < len(addReq); i++ {
 		var ListAddReq = monitor_schema.MonitorErrorListAddReq{
@@ -131,7 +132,7 @@ func (hd *MonitorErrorHandler) Add(c *gin.Context) {
 			Height:   x_null.NewInt64(int64(addReq[i].Height)),
 		}
 		// if ip != "" && ip != "127.0.0.1" {
-		// regionInfo := util.IpUtil.Parse("118.24.157.190")
+		// regionInfo := parse.ParseRegion("118.24.157.190")
 
 		ListAddReq.Ip = ip
 		ListAddReq.City = regionInfo.City

@@ -10,6 +10,7 @@ import (
 	"time"
 	"x_admin/config"
 	"x_admin/core"
+	"x_admin/util/parse"
 
 	"github.com/shirou/gopsutil/cpu"
 	"github.com/shirou/gopsutil/disk"
@@ -105,7 +106,7 @@ func (su serverUtil) GetSysInfo() (data map[string]any) {
 	}
 	return map[string]any{
 		"computerName": infoStat.Hostname,
-		"computerIp":   IpUtil.GetHostIp(),
+		"computerIp":   parse.GetHostIp(),
 		"userDir":      pwd,
 		"osName":       infoStat.OS,
 		"osArch":       infoStat.KernelArch,

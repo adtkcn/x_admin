@@ -1,4 +1,4 @@
-package util
+package parse
 
 import (
 	"strings"
@@ -6,9 +6,10 @@ import (
 	"github.com/ua-parser/uap-go/uaparser"
 )
 
-type uaUtils struct {
-	uaParser *uaparser.Parser
-}
+// uaParser 是基于 uap-go 的全局 User-Agent 解析器
+var uaParser = uaparser.NewFromSaved()
+
+// UaInfo User-Agent 解析结果
 type UaInfo struct {
 	OsName         string // 操作系统名称:Windows
 	OsVersion      string // 操作系统版本:10.0
@@ -18,8 +19,9 @@ type UaInfo struct {
 	DeviceBrand    string // 设备品牌:Apple
 }
 
-func (u uaUtils) Parse(ua string) UaInfo {
-	result := u.uaParser.Parse(ua)
+// ParseUserAgent 解析 User-Agent，返回操作系统/浏览器/设备信息
+func ParseUserAgent(ua string) UaInfo {
+	result := uaParser.Parse(ua)
 	osName := result.Os.Family
 	osVersion := result.Os.Major + "." + result.Os.Minor + "." + result.Os.Patch
 	browserName := result.UserAgent.Family
@@ -34,8 +36,4 @@ func (u uaUtils) Parse(ua string) UaInfo {
 		DeviceName:     deviceName,
 		DeviceBrand:    deviceBrand,
 	}
-}
-
-var UAUtils = uaUtils{
-	uaParser: uaparser.NewFromSaved(),
 }

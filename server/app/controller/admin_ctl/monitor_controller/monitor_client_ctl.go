@@ -13,6 +13,7 @@ import (
 	"x_admin/util"
 	"x_admin/util/excel_util"
 	"x_admin/util/img_util"
+	"x_admin/util/parse"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/sync/singleflight"
@@ -129,7 +130,7 @@ func (hd *MonitorClientHandler) Add(c *gin.Context) {
 
 	uaStr := c.GetHeader("user-agent")
 	if uaStr != "" {
-		ua := util.UAUtils.Parse(uaStr)
+		ua := parse.ParseUserAgent(uaStr)
 		addReq.Ua = uaStr
 		addReq.Os = ua.OsName
 		addReq.Browser = ua.BrowserName
