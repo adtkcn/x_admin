@@ -37,10 +37,7 @@
                         <div class="info-label">使用内存</div>
                         <div class="info-value">{{ baseInfo.used_memory_human }}</div>
                     </el-col>
-                    <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
-                        <div class="info-label">使用CPU</div>
-                        <div class="info-value">{{ baseInfo.used_cpu_user_children }}</div>
-                    </el-col>
+
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
                         <div class="info-label">内存配置</div>
                         <div class="info-value">{{ baseInfo.maxmemory_human }}</div>
@@ -54,7 +51,7 @@
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
                         <div class="info-label">RDB是否成功</div>
                         <div class="info-value">
-                            {{ baseInfo.aof_enabled == 'ok' ? '成功' : '失败' }}
+                            {{ baseInfo.rdb_last_bgsave_status }}
                         </div>
                     </el-col>
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
@@ -70,8 +67,8 @@
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
                         <div class="info-label">网络入/出口</div>
                         <div class="info-value">
-                            {{ baseInfo.instantaneous_input_kbps }} /
-                            {{ baseInfo.instantaneous_output_kbps }}
+                            {{ baseInfo.instantaneous_input_kbps }} KB/s /
+                            {{ baseInfo.instantaneous_output_kbps }} KB/s
                         </div>
                     </el-col>
                 </el-row>
@@ -80,26 +77,12 @@
 
         <div class="sm:flex">
             <!-- 命令统计 -->
-            <el-card class="sm:mr-4 flex-1 border-none! mt-4" shadow="never">
+            <el-card class="flex-1 border-none! mt-1" shadow="never">
                 <div>
-                    <div class="mb-10">命令统计</div>
-                    <div class="flex h-[300px] items-center">
+                    <div class="mb-5">命令统计</div>
+                    <div class="flex items-center h-[360px]">
                         <echart-component
                             :option="chartOptions.commandChartOption"
-                            :autoresize="true"
-                        />
-                    </div>
-                </div>
-            </el-card>
-
-            <!-- 内存信息 -->
-            <el-card class="flex-1 border-none! mt-4" shadow="never">
-                <div>
-                    <div class="mb-10">内存信息</div>
-                    <div class="flex h-[300px] items-center">
-                        <!-- {{ chartOptions.memoryChartOption }} -->
-                        <echart-component
-                            :option="chartOptions.memoryChartOption"
                             :autoresize="true"
                         />
                     </div>
@@ -123,92 +106,45 @@ const dbSize = ref<type_dbSize>(0)
 
 const chartOptions = reactive({
     commandChartOption: {
-        tooltip: {
-            trigger: 'item'
-            // formatter: '{b} : {d}%'
+        grid: {
+            left: 10,
+            right: 20,
+            top: 30,
+            bottom: 30,
+            containLabel: true
         },
-
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'shadow' }
+        },
+        xAxis: {
+            type: 'category',
+            data: [] as string[],
+            axisLabel: { rotate: 30, interval: 0 }
+        },
+        yAxis: {
+            type: 'value',
+            max: 'dataMax'
+        },
         series: [
             {
+                type: 'bar',
+                barWidth: '55%',
+                itemStyle: {
+                    color: '#1976D2',
+                    borderRadius: [4, 4, 0, 0]
+                },
                 label: {
-                    show: true
+                    show: true,
+                    position: 'top',
+                    valueAnimation: true
                 },
-                labelLine: {
-                    show: true
-                },
-                type: 'pie',
-                radius: '85%',
-                color: [
-                    '#0D47A1',
-                    '#1565C0',
-                    '#1976D2',
-                    '#1E88E5',
-                    '#2196F3',
-                    '#42A5F5',
-                    '#64B5F6',
-                    '#90CAF9',
-                    '#BBDEFB',
-                    '#E3F2FD',
-                    '#CAF0F8',
-                    '#ADE8F4',
-                    '#90E0EF',
-                    '#48CAE4',
-                    '#00B4D8',
-                    '#0096C7',
-                    '#0077B6',
-                    '#023E8A',
-                    '#03045E',
-                    '#8ecae6',
-                    '#98c1d9',
-                    '#D9ED92',
-                    '#B5E48C',
-                    '#99D98C',
-                    '#76C893',
-                    '#52B69A',
-                    '#34A0A4',
-                    '#168AAD',
-                    '#1A759F',
-                    '#1E6091',
-                    '#184E77',
-                    '#457b9d'
-                ],
-                data: [
-                    {
-                        value: '',
-                        name: ''
-                    }
-                ],
-                emphasis: {
-                    itemStyle: {
-                        shadowBlur: 10,
-                        shadowOffsetX: 0,
-                        shadowColor: 'rgba(0, 0, 0, 0.5)'
-                    }
-                }
+                data: [] as number[]
             }
-        ]
-    },
-
-    memoryChartOption: {
-        tooltip: {
-            formatter: '{a} <br/>{b} : {c}%'
-        },
-        series: [
-            {
-                name: 'Pressure',
-                type: 'gauge',
-                radius: '100%',
-                detail: {
-                    formatter: '{value}'
-                },
-                data: [
-                    {
-                        value: 0,
-                        name: '内存消耗'
-                    }
-                ]
-            }
-        ]
+        ],
+        animationDuration: 0,
+        animationDurationUpdate: 800,
+        animationEasingUpdate: 'linear'
     }
 })
 
@@ -230,17 +166,13 @@ const getSystemCache = async () => {
         baseInfo.value = data.info
         dbSize.value = data.dbSize
 
-        // 命令统计按调用次数降序排序，固定扇区顺序，避免每次刷新因后端 map 遍历随机顺序而大变样
-        chartOptions.commandChartOption.series[0].data = [...data.commandStats].sort(
-            (a, b) => Number(b.value) - Number(a.value)
-        )
-
-        // 内存仪表盘展示「已用内存 / 最大内存」使用率百分比，而非字节数
-        const usedMemory = Number(data.info.used_memory) || 0
-        const maxMemory = Number(data.info.maxmemory) || 0
-        chartOptions.memoryChartOption.series[0].data[0].value =
-            maxMemory > 0 ? Number(((usedMemory / maxMemory) * 100).toFixed(2)) : 0
-        chartOptions.memoryChartOption.series[0].detail.formatter = '{value}%'
+        // 命令统计按调用次数排序（值相同时按命令名稳定排序），避免后端 map 随机顺序导致跳动
+        const stats = [...data.commandStats].sort((a, b) => {
+            const diff = Number(a.value) - Number(b.value)
+            return diff !== 0 ? diff : a.name.localeCompare(b.name)
+        })
+        chartOptions.commandChartOption.xAxis.data = stats.map((s) => s.name)
+        chartOptions.commandChartOption.series[0].data = stats.map((s) => Number(s.value))
     } catch (error) {
         console.error('系统缓存信息获取失败:', error)
     }

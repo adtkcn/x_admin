@@ -3,12 +3,7 @@
     <div class="system-environment" v-loading="loading">
         <div class="env-switch">
             <el-tabs v-model="activeIp" type="card" class="env-switch__tabs">
-                <el-tab-pane
-                    v-for="ip in ips"
-                    :key="ip"
-                    :label="ip"
-                    :name="ip"
-                ></el-tab-pane>
+                <el-tab-pane v-for="ip in ips" :key="ip" :label="ip" :name="ip"></el-tab-pane>
             </el-tabs>
         </div>
 
@@ -16,64 +11,46 @@
             <el-card class="border-none! flex-1 mb-4 lg:mr-4" shadow="never">
                 <div>CPU</div>
                 <div class="mt-4">
-                    <div class="flex flex-wrap">
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">{{ info.cpu.cpu_num }}</div>
-                            <div class="text-tx-regular">核心数</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.cpu.used ? `${info.cpu.used}%` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">用户使用率</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.cpu.sys ? `${info.cpu.sys}%` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">系统使用率</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.cpu.free ? `${info.cpu.free}%` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">当前空闲率</div>
-                        </div>
+                    <div class="h-[160px]">
+                        <echart-component
+                            :option="gaugeOption(info.cpu.usage || 0)"
+                            :autoresize="true"
+                        />
+                    </div>
+                    <div class="mt-2 text-center text-sm">核心数：{{ info.cpu.cpu_num }}</div>
+                </div>
+            </el-card>
+            <el-card class="border-none! flex-1 mb-4 lg:mr-4" shadow="never">
+                <div>内存</div>
+                <div class="mt-4">
+                    <div class="h-[160px]">
+                        <echart-component
+                            :option="gaugeOption(info.mem.usage || 0)"
+                            :autoresize="true"
+                        />
+                    </div>
+                    <div class="mt-2 text-center text-sm">
+                        {{ info.mem.used }} GB / {{ info.mem.total }} GB
                     </div>
                 </div>
             </el-card>
             <el-card class="border-none! flex-1 mb-4" shadow="never">
-                <div>内存</div>
+                <div>硬盘状态</div>
                 <div class="mt-4">
-                    <div class="flex flex-wrap">
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">{{ info.mem.total }}</div>
-                            <div class="text-tx-regular">总内存</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.mem.used ? `${info.mem.used}` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">已用内存</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.mem.free ? `${info.mem.free}` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">剩余内存</div>
-                        </div>
-
-                        <div class="sm:flex-1 w-1/2 mb-4">
-                            <div class="text-4xl mb-3">
-                                {{ info.mem.usage ? `${info.mem.usage}%` : '-' }}
-                            </div>
-                            <div class="text-tx-regular">使用率</div>
-                        </div>
+                    <div class="h-[160px]">
+                        <echart-component
+                            :option="gaugeOption(info.disk.usage || 0)"
+                            :autoresize="true"
+                        />
+                    </div>
+                    <div class="mt-2 text-center text-sm">
+                        {{ info.disk.used }} / {{ info.disk.total }}
+                    </div>
+                    <div
+                        class="text-center text-xs text-tx-regular truncate"
+                        :title="info.disk.dirName"
+                    >
+                        {{ info.disk.dirName }}
                     </div>
                 </div>
             </el-card>
@@ -83,7 +60,7 @@
             <div class="mt-4">
                 <vxe-table :data="[info.sys]" :row-config="{ keyField: 'computerName' }" border>
                     <vxe-column field="computerName" title="服务器名称" min-width="150" />
-                    <vxe-column field="computerIp" title="服务器IP" min-width="120" />
+                    <!-- <vxe-column field="computerIp" title="服务器IP" min-width="120" /> -->
                     <vxe-column field="osName" title="操作系统" min-width="100" />
                     <vxe-column field="osArch" title="系统架构" min-width="100" />
                     <vxe-column field="userDir" title="项目路径" min-width="250" />
@@ -101,22 +78,6 @@
                     <vxe-column field="inputArgs" title="运行参数" min-width="120" />
                     <vxe-column field="version" title="go版本" min-width="120" />
                     <vxe-column field="runTime" title="运行时长" min-width="120" />
-                </vxe-table>
-            </div>
-        </el-card>
-
-        <el-card shadow="never" class="border-none! mt-4">
-            <div>硬盘状态</div>
-            <div class="mt-4">
-                <vxe-table :data="info.disk" :row-config="{ keyField: 'dirName' }" border>
-                    <vxe-column field="dirName" title="盘符路径" min-width="100" />
-                    <vxe-column field="typeName" title="盘符类型" min-width="100" />
-                    <vxe-column field="total" title="总大小" min-width="100" />
-                    <vxe-column field="free" title="可用大小" min-width="100" />
-                    <vxe-column field="used" title="已用大小" min-width="100" />
-                    <vxe-column field="usage" title="已用百分比" min-width="100">
-                        <template #default="{ row }"> {{ row.usage }}% </template>
-                    </vxe-column>
                 </vxe-table>
             </div>
         </el-card>
@@ -141,11 +102,38 @@ const info = computed(() => {
     }
     return {
         cpu: {} as any,
-        disk: [],
+        disk: {} as any,
         go: {},
         mem: {} as any,
         sys: {}
     }
+})
+
+// 生成仪表盘配置（百分比 0-100）
+const gaugeOption = (value: number, color = '#1976D2') => ({
+    series: [
+        {
+            type: 'gauge',
+            min: 0,
+            max: 100,
+            radius: '95%',
+            progress: { show: true, width: 12, itemStyle: { color } },
+            axisLine: { lineStyle: { width: 12, color: [[1, '#ebeef5']] } },
+            axisTick: { show: false },
+            splitLine: { length: 8, lineStyle: { width: 1, color: '#dcdfe6' } },
+            axisLabel: { distance: 12, fontSize: 9, color: '#909399' },
+            pointer: { width: 4, itemStyle: { color } },
+            anchor: { show: true, size: 10, itemStyle: { color } },
+            detail: {
+                valueAnimation: true,
+                formatter: '{value}%',
+                fontSize: 15,
+                color: '#303133',
+                offsetCenter: [0, '72%']
+            },
+            data: [{ value: value || 0 }]
+        }
+    ]
 })
 
 const getSystemInfo = async () => {
@@ -175,6 +163,6 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 .env-switch {
     background-color: var(--el-bg-color);
- 
+    margin-bottom: 15px;
 }
 </style>

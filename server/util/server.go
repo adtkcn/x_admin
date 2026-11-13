@@ -53,26 +53,27 @@ func (su serverUtil) GetFmtTime(ms int64) (res string) {
 	return res
 }
 
-// GetCpuInfo 获取CPU信息
+// GetCpuInfo 获取CPU信息（核心数 + 使用率）
 func (su serverUtil) GetCpuInfo() (data map[string]any) {
+	// 返回系统中物理或逻辑核心的数量
 	cnt, err := cpu.Counts(true)
 	if err != nil {
 		core.Logger.Errorf("GetCpuInfo Counts err: err=[%+v]", err)
 		return data
 	}
-	tss, err := cpu.Times(false)
+	// cpu.Percent 阻塞采样 interval 获取 CPU 整体使用率（百分比，0-100）
+	percentages, err := cpu.Percent(time.Second, false)
 	if err != nil {
-		core.Logger.Errorf("GetCpuInfo Times err: err=[%+v]", err)
+		core.Logger.Errorf("GetCpuInfo Percent err: err=[%+v]", err)
 		return data
 	}
-	ts := tss[0]
+	usage := 0.0
+	if len(percentages) > 0 {
+		usage = ToolsUtil.Round(percentages[0], 2)
+	}
 	return map[string]any{
 		"cpu_num": cnt,
-		"total":   ToolsUtil.Round(ts.Total(), 2),
-		"sys":     ToolsUtil.Round(ts.System/ts.Total(), 2),
-		"used":    ToolsUtil.Round(ts.User/ts.Total(), 2),
-		"wait":    ToolsUtil.Round(ts.Iowait/ts.Total(), 2),
-		"free":    ToolsUtil.Round(ts.Idle/ts.Total(), 2),
+		"usage":   usage,
 	}
 }
 
@@ -113,29 +114,25 @@ func (su serverUtil) GetSysInfo() (data map[string]any) {
 	}
 }
 
-// GetDiskInfo 获取磁盘信息
-func (su serverUtil) GetDiskInfo() (data []map[string]any) {
-	partStats, err := disk.Partitions(false)
+// GetDiskInfo 获取应用所在磁盘信息（当前工作目录所在分区）
+func (su serverUtil) GetDiskInfo() (data map[string]any) {
+	pwd, err := os.Getwd()
 	if err != nil {
-		core.Logger.Errorf("GetDiskInfo Partitions err: err=[%+v]", err)
+		core.Logger.Errorf("GetDiskInfo Getwd err: err=[%+v]", err)
 		return data
 	}
-	for i := 0; i < len(partStats); i++ {
-		part := partStats[i]
-		usage, uErr := disk.Usage(part.Mountpoint)
-		if uErr != nil {
-			core.Logger.Errorf("GetDiskInfo Usage err: err=[%+v]", err)
-			continue
-		}
-		data = append(data, map[string]any{
-			"dirName":     part.Mountpoint,
-			"sysTypeName": part.Fstype,
-			"typeName":    part.Device,
-			"total":       su.GetFmtSize(usage.Total),
-			"free":        su.GetFmtSize(usage.Free),
-			"used":        su.GetFmtSize(usage.Used),
-			"usage":       ToolsUtil.Round(usage.UsedPercent, 2),
-		})
+	usage, uErr := disk.Usage(pwd)
+	if uErr != nil {
+		core.Logger.Errorf("GetDiskInfo Usage err: err=[%+v]", uErr)
+		return data
+	}
+	data = map[string]any{
+		"dirName":  pwd,
+		"typeName": usage.Fstype,
+		"total":    su.GetFmtSize(usage.Total),
+		"free":     su.GetFmtSize(usage.Free),
+		"used":     su.GetFmtSize(usage.Used),
+		"usage":    ToolsUtil.Round(usage.UsedPercent, 2),
 	}
 	return data
 }
