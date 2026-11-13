@@ -18,6 +18,7 @@
             title="上传进度"
             :close-on-click-modal="false"
             width="500px"
+            draggable
             @close="handleClose"
         >
             <div class="file-list p-4">

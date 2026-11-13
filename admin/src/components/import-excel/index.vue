@@ -18,6 +18,7 @@
             title="导入进度"
             :close-on-click-modal="false"
             width="500px"
+            draggable
             @close="handleClose"
         >
             <div class="p-4">

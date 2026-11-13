@@ -1,5 +1,12 @@
 <template>
-    <el-dialog v-model="visible" :title="`告警详情：${deviceName}`" top="20" width="920px" destroy-on-close>
+    <el-dialog
+        v-model="visible"
+        :title="`告警详情：${deviceName}`"
+        draggable
+        top="20"
+        width="920px"
+        destroy-on-close
+    >
         <el-tabs v-model="tab">
             <el-tab-pane label="实时状态" name="state" lazy>
                 <device-state :device-id="deviceId" :thing-props="thingProps" />
@@ -53,7 +60,9 @@ const open = async (row: type_iot_alert) => {
     // 触发时间前 30s ~（已恢复取恢复时间，否则取当前时间）后 30s
     const start = toDate(row.triggered_at)
     const end = toDate(row.recovered_at) ?? new Date()
-    range.value = start ? [new Date(start.getTime() - PAD_MS), new Date(end.getTime() + PAD_MS)] : undefined
+    range.value = start
+        ? [new Date(start.getTime() - PAD_MS), new Date(end.getTime() + PAD_MS)]
+        : undefined
     // 实际告警时间段（不延伸），用于图表 markArea 高亮
     highlightRange.value = start ? [start.getTime(), end.getTime()] : undefined
     visible.value = true

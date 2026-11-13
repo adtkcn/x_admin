@@ -1,11 +1,26 @@
 <template>
-    <el-dialog v-model="visible" :title="`设备详情：${deviceName}`" top="20" width="920px" destroy-on-close>
+    <el-dialog
+        v-model="visible"
+        :title="`设备详情：${deviceName}`"
+        draggable
+        top="20"
+        width="920px"
+        destroy-on-close
+    >
         <el-tabs v-model="tab">
             <el-tab-pane label="实时状态" name="state">
-                <device-state v-if="tab === 'state'" :device-id="deviceId" :thing-props="thingProps" />
+                <device-state
+                    v-if="tab === 'state'"
+                    :device-id="deviceId"
+                    :thing-props="thingProps"
+                />
             </el-tab-pane>
             <el-tab-pane label="历史趋势" name="trend">
-                <device-trend v-if="tab === 'trend'" :device-id="deviceId" :thing-props="thingProps" />
+                <device-trend
+                    v-if="tab === 'trend'"
+                    :device-id="deviceId"
+                    :thing-props="thingProps"
+                />
             </el-tab-pane>
             <el-tab-pane label="告警记录" name="alert">
                 <device-alert v-if="alertInited" :device-id="deviceId" :thing-props="thingProps" />

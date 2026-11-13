@@ -214,7 +214,9 @@ const toFeatureJson = (geometry: any) => {
             properties: {},
             geometry: {
                 type,
-                coordinates: (geometry.coordinates || []).map((poly: number[][][]) => normalizePolygon(poly))
+                coordinates: (geometry.coordinates || []).map((poly: number[][][]) =>
+                    normalizePolygon(poly)
+                )
             }
         })
     }
@@ -529,13 +531,16 @@ defineExpose({ open })
     &.mouse-move.mode-direct_select .maplibregl-canvas-container.maplibregl-interactive {
         cursor: grab;
     }
-    &.mode-direct_select.feature-vertex.mouse-move .maplibregl-canvas-container.maplibregl-interactive {
+    &.mode-direct_select.feature-vertex.mouse-move
+        .maplibregl-canvas-container.maplibregl-interactive {
         cursor: move;
     }
-    &.mode-direct_select.feature-midpoint.mouse-pointer .maplibregl-canvas-container.maplibregl-interactive {
+    &.mode-direct_select.feature-midpoint.mouse-pointer
+        .maplibregl-canvas-container.maplibregl-interactive {
         cursor: cell;
     }
-    &.mode-direct_select.feature-feature.mouse-move .maplibregl-canvas-container.maplibregl-interactive {
+    &.mode-direct_select.feature-feature.mouse-move
+        .maplibregl-canvas-container.maplibregl-interactive {
         cursor: move;
     }
     &.mode-static.mouse-pointer .maplibregl-canvas-container.maplibregl-interactive {

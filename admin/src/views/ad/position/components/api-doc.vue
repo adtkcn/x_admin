@@ -1,10 +1,14 @@
 <template>
-    <el-dialog v-model="visible" title="C端调用说明" width="760px" append-to-body>
+    <el-dialog v-model="visible" title="C端调用说明" draggable width="760px" append-to-body>
         <div class="access-example">
             <div class="access-example__desc">
                 C端（H5/App）通过广告位<code>编码</code>拉取在投素材，接口位于
-                <code>/api/web/ad/*</code>，<strong>无需登录鉴权</strong>；仅返回状态为启用、且处于生效时间窗口内的素材，按排序值降序返回。
-                下列示例请将 <code>&lt;接口域名&gt;</code> 换成实际 API 域名、<code>&lt;广告位编码&gt;</code> 换为列表中的“编码”列值。
+                <code>/api/web/ad/*</code
+                >，<strong>无需登录鉴权</strong>；仅返回状态为启用、且处于生效时间窗口内的素材，按排序值降序返回。
+                下列示例请将 <code>&lt;接口域名&gt;</code> 换成实际 API 域名、<code
+                    >&lt;广告位编码&gt;</code
+                >
+                换为列表中的“编码”列值。
             </div>
             <div v-for="ex in apiExamples" :key="ex.title" class="access-example__block">
                 <div class="access-example__head">
@@ -17,7 +21,9 @@
                 <pre class="access-example__code">{{ ex.text }}</pre>
             </div>
             <div class="access-example__desc" style="margin-top: 12px">
-                注意：<code>items</code> 中的素材 <code>id</code> 用于曝光/点击上报；上报不做去重，每调用一次即累加一次计数（同时累加至所属广告位）。展示类型（<code>type</code>）与建议宽高（<code>width</code>/<code>height</code>）取自广告位本身。
+                注意：<code>items</code> 中的素材
+                <code>id</code>
+                用于曝光/点击上报；上报不做去重，每调用一次即累加一次计数（同时累加至所属广告位）。展示类型（<code>type</code>）与建议宽高（<code>width</code>/<code>height</code>）取自广告位本身。
             </div>
         </div>
     </el-dialog>

@@ -79,7 +79,7 @@
             </div>
         </el-card>
         <!-- 通知设置 -->
-        <el-dialog v-model="settingVisible" title="通知设置" width="460px">
+        <el-dialog v-model="settingVisible" title="通知设置" draggable width="460px">
             <el-form label-width="100px">
                 <el-form-item
                     v-for="item in settingForm.channels"

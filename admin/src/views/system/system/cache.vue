@@ -12,7 +12,13 @@
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
                         <div class="info-label">运行模式</div>
                         <div class="info-value">
-                            {{ baseInfo.redis_mode == 'standalone' ? '单机' : '集群' }}
+                            {{
+                                baseInfo.redis_mode == 'standalone'
+                                    ? '单机'
+                                    : baseInfo.redis_mode == 'sentinel'
+                                      ? '哨兵'
+                                      : '集群'
+                            }}
                         </div>
                     </el-col>
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
@@ -49,6 +55,12 @@
                         <div class="info-label">RDB是否成功</div>
                         <div class="info-value">
                             {{ baseInfo.aof_enabled == 'ok' ? '成功' : '失败' }}
+                        </div>
+                    </el-col>
+                    <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
+                        <div class="info-label">RDB最后保存</div>
+                        <div class="info-value">
+                            {{ formatRdbTime(baseInfo.rdb_last_save_time) }}
                         </div>
                     </el-col>
                     <el-col :xl="4" :lg="6" :md="8" :sm="12" class="info-item">
@@ -101,7 +113,7 @@
 import { systemCache } from '@/api/setting/system'
 import type { type_info, type_commandStats, type_dbSize } from '@/api/setting/system'
 
-import { reactive, ref } from 'vue'
+import { reactive, ref, onMounted, onUnmounted } from 'vue'
 // import { ElTable } from 'element-plus'
 defineOptions({
     name: 'cache'
@@ -191,7 +203,7 @@ const chartOptions = reactive({
                 },
                 data: [
                     {
-                        value: '',
+                        value: 0,
                         name: '内存消耗'
                     }
                 ]
@@ -200,26 +212,51 @@ const chartOptions = reactive({
     }
 })
 
+// formatRdbTime 将 Redis INFO 返回的秒级时间戳转为可读时间，缺失返回 '-'
+const formatRdbTime = (ts: string | number): string => {
+    const sec = Number(ts)
+    if (!sec) return '-'
+    const d = new Date(sec * 1000)
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return (
+        `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
+        `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+    )
+}
+
 const getSystemCache = async () => {
     try {
         const data = await systemCache()
         baseInfo.value = data.info
         dbSize.value = data.dbSize
 
-        chartOptions.commandChartOption.series[0].data = data.commandStats
+        // 命令统计按调用次数降序排序，固定扇区顺序，避免每次刷新因后端 map 遍历随机顺序而大变样
+        chartOptions.commandChartOption.series[0].data = [...data.commandStats].sort(
+            (a, b) => Number(b.value) - Number(a.value)
+        )
 
-        chartOptions.memoryChartOption.series[0].data[0].value = (
-            Number(data.info.used_memory) /
-            1024 /
-            1024
-        ).toFixed(2)
-        chartOptions.memoryChartOption.series[0].detail.formatter = '{value}' + 'M'
+        // 内存仪表盘展示「已用内存 / 最大内存」使用率百分比，而非字节数
+        const usedMemory = Number(data.info.used_memory) || 0
+        const maxMemory = Number(data.info.maxmemory) || 0
+        chartOptions.memoryChartOption.series[0].data[0].value =
+            maxMemory > 0 ? Number(((usedMemory / maxMemory) * 100).toFixed(2)) : 0
+        chartOptions.memoryChartOption.series[0].detail.formatter = '{value}%'
     } catch (error) {
         console.error('系统缓存信息获取失败:', error)
     }
 }
 
-getSystemCache()
+// 进入页面立即加载，并每 10 秒定时刷新缓存监控数据；组件卸载时清理定时器
+let cacheTimer: number | undefined
+
+onMounted(() => {
+    getSystemCache()
+    cacheTimer = window.setInterval(getSystemCache, 2000)
+})
+
+onUnmounted(() => {
+    if (cacheTimer) window.clearInterval(cacheTimer)
+})
 </script>
 
 <style scoped>

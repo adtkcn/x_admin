@@ -8,6 +8,7 @@
         :title="applyDetail.flow_name || '流程详情'"
         class="view-form-dialog"
         width="90%"
+        draggable
     >
         <div class="view-form-body">
             <!-- 左侧：表单 -->
