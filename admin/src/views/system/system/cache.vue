@@ -77,10 +77,10 @@
 
         <div class="sm:flex">
             <!-- 命令统计 -->
-            <el-card class="flex-1 border-none! mt-1" shadow="never">
+            <el-card class="flex-1 border-none! mt-2" shadow="never">
                 <div>
                     <div class="mb-5">命令统计</div>
-                    <div class="flex items-center h-[360px]">
+                    <div class="flex items-center h-[270px]">
                         <echart-component
                             :option="chartOptions.commandChartOption"
                             :autoresize="true"
@@ -110,7 +110,7 @@ const chartOptions = reactive({
             left: 10,
             right: 20,
             top: 30,
-            bottom: 30,
+            bottom: 0,
             containLabel: true
         },
         tooltip: {

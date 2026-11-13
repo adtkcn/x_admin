@@ -55,30 +55,34 @@
                 </div>
             </el-card>
         </div>
-        <el-card class="border-none!" shadow="never">
-            <div>服务器信息</div>
+        <el-card shadow="never" class="border-none!">
+            <div>系统环境信息</div>
             <div class="mt-4">
-                <vxe-table :data="[info.sys]" :row-config="{ keyField: 'computerName' }" border>
-                    <vxe-column field="computerName" title="服务器名称" min-width="150" />
-                    <!-- <vxe-column field="computerIp" title="服务器IP" min-width="120" /> -->
-                    <vxe-column field="osName" title="操作系统" min-width="100" />
-                    <vxe-column field="osArch" title="系统架构" min-width="100" />
-                    <vxe-column field="userDir" title="项目路径" min-width="250" />
-                </vxe-table>
-            </div>
-        </el-card>
+                <el-row :gutter="16">
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">服务器：</span>{{ info.sys.computerName }}
+                    </el-col>
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">操作系统：</span>{{ info.sys.osName }}
+                        {{ info.sys.osArch }}
+                    </el-col>
+                    <!-- <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">项目路径：</span>{{ info.sys.userDir }}
+                    </el-col> -->
 
-        <el-card shadow="never" class="border-none! mt-4">
-            <div>go环境信息</div>
-            <div class="mt-4">
-                <vxe-table :data="[info.go]" :row-config="{ keyField: 'name' }" border>
-                    <vxe-column field="name" title="go名称" min-width="120" />
-                    <vxe-column field="startTime" title="启动时间" min-width="120" />
-                    <!-- <vxe-column field="home" title="安装路径" min-width="120" /> -->
-                    <vxe-column field="inputArgs" title="运行参数" min-width="120" />
-                    <vxe-column field="version" title="go版本" min-width="120" />
-                    <vxe-column field="runTime" title="运行时长" min-width="120" />
-                </vxe-table>
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">运行参数：</span>{{ info.go.inputArgs }}
+                    </el-col>
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">go版本：</span>{{ info.go.version }}
+                    </el-col>
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">启动时间：</span>{{ info.go.startTime }}
+                    </el-col>
+                    <el-col :xs="24" :sm="12" :lg="6" class="mb-3">
+                        <span class="text-tx-regular">运行时长：</span>{{ info.go.runTime }}
+                    </el-col>
+                </el-row>
             </div>
         </el-card>
     </div>
