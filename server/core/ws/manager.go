@@ -11,6 +11,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
+	"x_admin/config"
 	"x_admin/core/pubsub"
 )
 
@@ -72,7 +73,7 @@ func NewManager() *Manager {
 func (m *Manager) Init(em pubsub.Emitter, rdb *redis.Client, prefix string) {
 	m.emitter = em
 	m.redisClient = rdb
-	m.prefix = prefix
+	m.prefix = config.RedisConfig.RedisPrefix + prefix
 	m.nodeID = uuid.New().String()
 
 	// 按业务消息类型订阅事件，收到后反序列化并分发到本地连接

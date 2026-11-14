@@ -4,7 +4,7 @@ mitt 风格的事件发布/订阅（`Emitter`），提供**统一 API + 可插�
 
 - **统一 API**：无论单机还是集群，调用方只面对同一套接口 —— `On` / `Off` / `Emit`，
   按事件类型分发，支持通配符 `*`（语义参考 [mitt.js](https://github.com/developit/mitt)）。
-- **可插拔后端**：底层传输可插拔，当前内置 `redis`（Redis Pub/Sub 跨实例广播）；
+- **可插拔后端**：底层传输可插拔，当前内置 `local`（进程内分发）与 `redis`（Redis Pub/Sub 跨实例广播）；
   NATS / Kafka 等只需实现 `Emitter` 接口即可接入。
 - **纯传输**：本包不含任何业务语义，载荷统一为 `[]byte`，编码/解码由调用方负责。
 
@@ -44,6 +44,7 @@ type Emitter interface {
 
 | 后端 | 适用场景 | 行为 |
 |---|---|---|
+| `local` | 单实例 / 测试 | 基于内存 `registry` 直接同步分发，事件只在当前进程内广播，无网络传输；`Emit` 恒定返回 `nil` |
 | `redis` | 单实例 / 多实例集群 | 事件类型映射到 Redis 频道 `{prefix}{eventType}`；`Emit` 发布到 Redis，各实例（含自身）经 `PSubscribe("{prefix}*")` 订阅循环收到后本地分发，实现跨实例广播 |
 
 各后端共用内部 `registry`（`registry.go`）负责 handler 存储与按类型 + 通配符分发。
@@ -52,26 +53,24 @@ type Emitter interface {
 
 ## 配置与创建
 
-统一通过 `Config` + `New` 工厂创建，是推荐的构造入口。
+当前内置两种后端，各对应一个构造工厂，按需选择：
 
 ```go
-type Backend string
+import "github.com/redis/go-redis/v9"
 
-const (
-    BackendRedis Backend = "redis"
-)
+// local：本地（进程内）Emitter，无外部依赖，事件只在当前进程分发。
+// 常用于单实例部署或单元测试。
+func NewLocalPubSub() (Emitter, error)
 
-const DefaultPrefix = "pubsub:" // Prefix 为空时的中性默认值
-
-type Config struct {
-    Backend Backend // 留空默认 redis
-    Prefix  string  // 事件频道前缀，建议带业务/项目前缀
-}
-
-func New(cfg Config, redisClient *redis.Client) (Emitter, error)
+// redis：Redis 后端 Emitter，并启动后台订阅循环。
+//   - redisClient：Redis 连接（必填，传 nil 会在运行时订阅阶段报错）
+//   - prefix：     事件频道前缀，建议带业务/项目前缀以隔离不同业务
+func NewRedisPubSub(redisClient *redis.Client, prefix string) (Emitter, error)
 ```
 
-`redisClient` 在 `Backend == BackendRedis` 时需要，传 `nil` 会返回错误。
+Redis 的 `prefix` 会直接拼接到事件类型前构成 Redis 频道（`{prefix}{eventType}`），
+并通过 `PSubscribe("{prefix}*")` 一次性订阅该前缀下的所有事件类型。
+**两个构造函数均始终返回 `nil` 错误**（保留 error 返回值以便后续接入其它后端或校验）。
 
 ---
 
@@ -80,14 +79,15 @@ func New(cfg Config, redisClient *redis.Client) (Emitter, error)
 ### 1. 通用用法
 
 ```go
-em, err := pubsub.New(pubsub.Config{
-    Backend: pubsub.BackendRedis,
-    Prefix:  "myapp:ev:",
-}, redisClient)
+// 单实例/测试：本地进程内分发，无需 Redis
+em, err := pubsub.NewLocalPubSub()
 if err != nil {
     log.Fatal(err)
 }
 defer em.Close()
+
+// 多实例集群：经 Redis 跨实例广播
+// em, err := pubsub.NewRedisPubSub(redisClient, "myapp:ev:")
 
 // 订阅某类型，On 返回取消订阅函数
 unsub := em.On("user.login", func(payload []byte) {
@@ -108,7 +108,8 @@ em.Emit("user.login", data)
 em.Off("user.login")
 ```
 
-> 切换后端只需改 `Backend`，业务代码零改动（新增后端调用方也无需改动）。
+> 调用方只依赖 `Emitter` 接口；切换 `local` / `redis` 或新增后端时，
+> 只需替换构造工厂，业务分发逻辑无需任何改动。
 
 ### 2. 业务层在其上构建（以 `core/ws` 为例）
 
@@ -135,11 +136,10 @@ em.Emit(string(MsgTypeUser), payload)
    - `On` / `Off`：复用内部 `registry`（`newRegistry()`）。
    - `Emit`：把 payload 发到对应主题。
    - 后台订阅循环：收到消息后还原 `eventType` 并调用 `registry.dispatch(eventType, payload)`。
-   - `Close`：释放连接并 `reset` 注册表，保证幂等。
-2. 在 `config.go` 增加 `BackendXxx` 常量。
-3. 在 `New` 的 `switch` 中增加对应 `case`。
+   - `Close`：释放连接并 `reset` 注册表，并用 `sync.Once` 保证幂等。
+2. 新增对应的构造工厂（如 `NewNatsPubSub(...)`），供调用方按需选择。
 
-调用方（`core/ws.go` 等）无需任何改动。
+调用方只需在创建时替换工厂，业务分发逻辑无需任何改动。
 
 ---
 
@@ -147,6 +147,6 @@ em.Emit(string(MsgTypeUser), payload)
 
 - **统一 API**：同一套 mitt 风格接口，切换后端零业务改动。
 - **纯传输**：不定义消息类型、路由、节点标识等业务字段，只传输 `[]byte`。
-- **易扩展**：新增后端只需实现接口并复用 `registry`。
+- **易扩展**：新增后端只需实现接口并复用 `registry`，再暴露一个构造工厂。
 - **线程安全**：`registry` 以 `RWMutex` 保护，分发前快照，避免 handler 内再订阅/取消导致的死锁。
-- **幂等关闭**：`Close` 可安全多次调用。
+- **幂等关闭**：`Close` 使用 `sync.Once` 包裹，可安全多次调用；关闭后 `Emit` 直接返回 `nil`。

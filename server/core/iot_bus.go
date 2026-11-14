@@ -15,10 +15,8 @@ import (
 var IotBus pubsub.Emitter
 
 func init() {
-	em, err := pubsub.New(pubsub.Config{
-		Backend: pubsub.BackendRedis,
-		Prefix:  config.RedisConfig.RedisPrefix + "iot:bus:",
-	}, Redis)
+	em, err := pubsub.NewRedisPubSub(Redis, config.RedisConfig.RedisPrefix+"iot:bus:")
+
 	if err != nil {
 		log.Fatalf("[iot-bus] init pubsub error: %v", err)
 	}
