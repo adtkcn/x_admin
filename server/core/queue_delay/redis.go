@@ -64,7 +64,7 @@ return tasks
 
 // ConsumeDelayed 直接消费延迟池（ZSET）中已到期消息，不经即时队列 Consume。
 // 每轮最多取 concurrency 条（与 worker 对齐，避免退出窗口囤积过多已删未处理消息）；
-// 取空后 sleep，空轮询指数退避(500ms→5s)。ctx 取消或 Close() 只停取新，已在途必处理完。
+// 取空后 sleep，空轮询指数退避(100ms→3s)。ctx 取消或 Close() 只停取新，已在途必处理完。
 func (b *redisDelayedBackend) ConsumeDelayed(ctx context.Context, name string, handler Handler, concurrency int) error {
 	if concurrency <= 0 {
 		concurrency = 1

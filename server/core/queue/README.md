@@ -17,19 +17,16 @@
 
 ### 1. 创建队列
 
-通过 `queue.New` 工厂创建，是唯一推荐入口。项目全局实例见 `core/queue.go` 的 `core.Queue`，业务层可直接复用。
+通过 `NewRedisQueue` 工厂创建，是唯一推荐入口。项目全局实例见 `core/queue.go` 的 `core.Queue`，业务层可直接复用。
 
 ```go
 import "x_admin/core/queue"
 
-// 集群 / 单机：基于 Redis List 的跨实例队列（需传入 *redis.Client）
-q, _ := queue.New(queue.Config{
-    Backend: queue.BackendRedis,
-    Prefix:  "myproj:", // 队列键前缀，用于隔离；不可为空
-}, core.Redis)
+// 基于 Redis List 的跨实例队列（需传入 *redis.Client）
+q, _ := queue.NewRedisQueue(core.Redis, "myproj:")
 ```
 
-`Backend` 留空时默认 `redis`，因此 `queue.New(queue.Config{Prefix: "myproj:"}, core.Redis)` 等价。
+`prefix` 用于隔离不同业务的队列键，会自动叠加 `config.RedisConfig.RedisPrefix`，实际键前缀为 `{RedisPrefix}{prefix}`。
 
 ### 2. 投递消息
 
@@ -86,8 +83,8 @@ type Queue interface {
 
 - **投递**：`RPUSH {Prefix}{name} body`（右进）。投递动作本身计入 `wg`（推前 Add，写成功后 Done），保证入队调用正常完成。
 - **消费**：`BLPOP`（左出、阻塞）单连接循环拉取，与 `RPUSH` 合成**先进先出**，取到投入容量为 `concurrency` 的有界 channel，再由 `concurrency` 个 worker 并发处理；多个实例/worker 竞争同一 key，Redis 保证一条消息只被一个取到，天然分布式工作队列。仅占用 1 条 Redis 连接（取与处理解耦）。
-  > 切勿改回 `BRPOP`：它与 `RPUSH` 同端进出，突发批量投递会变成后进先出。`BLPOP` 为 Redis 6.0 命令（项目最低 Redis 6.2）。
-- **空轮与抖动**：`BLPOP` 超时用有限的 2s（无消息返回 `redis.Nil`，直接续循环）；命令出错时 `sleep 100ms` 退避重试。超时不给限会令 `Close()` 只关 `stopCh` 时醒不过来，`wg.Wait` 挂到下一条消息才退。
+  > 切勿改回 `BRPOP`：它与 `RPUSH` 同端进出，突发批量投递会变成后进先出。`BLPOP` 自 Redis 2.0 起可用，本包无额外版本要求。
+- **空轮与抖动**：`BLPOP` 超时用有限的 5s（无消息返回 `redis.Nil`，直接续循环）；命令出错时 `sleep 100ms` 退避重试。超时不给限会令 `Close()` 只关 `stopCh` 时醒不过来，`wg.Wait` 挂到下一条消息才退。
 
 ### 数据安全与优雅退出
 
@@ -106,7 +103,7 @@ type Queue interface {
 ### 扩展新后端
 
 1. 实现 `Queue` 接口（`Enqueue` / `Consume` / `Close`）。
-2. 在 `config.go` 增加 `BackendXxx` 常量，并在 `New` 的 `switch` 中加一个 `case`。
+2. 在 `config.go` 新增对应的构造工厂（如 `NewXxxQueue(...)`），供调用方按需选择。
 
 `redis` 的调用方与 `app/task` 适配层**完全不需要改动**。
 

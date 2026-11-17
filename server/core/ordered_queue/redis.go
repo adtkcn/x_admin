@@ -16,9 +16,8 @@ import (
 )
 
 const (
-	// blpopTimeout 空轮超时，必须有限。用 0 永久阻塞会让 Close() 的 wg.Wait 挂到下一条消息才醒，
-	// 给 2s 就把「感知停机」的代价钉死在 2s 内。
-	blpopTimeout = 2 * time.Second
+	// blpopTimeout 空轮超时，必须有限
+	blpopTimeout = 5 * time.Second
 	// leaseTTL 分片租约时长：持有者进程崩溃后，其他实例最迟 TTL 接管该分片。
 	leaseTTL = 15 * time.Second
 	// leaseRenew 续租间隔，取 TTL/3，留出连续两次失败的重试余量。

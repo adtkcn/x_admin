@@ -4,7 +4,7 @@
 //   - 统一接口：调用方只依赖 Queue 接口，不感知底层是哪种后端。
 //   - 多后端：内置 redis 实现，可平滑扩展（新增后端只需实现 Queue 接口）。
 //   - 无业务语义：消息体统一为 []byte，业务层自行序列化；队列不关心任务类型。
-//   - 易扩展：新增后端只需实现 Queue 接口，并在 config.New 中注册。
+//   - 易扩展：新增后端只需实现 Queue 接口，并新增一个构造工厂。
 //
 // 语义为「点对点」工作队列：同一条消息只会被一个消费者取出（多个 worker 竞争消费），
 // 适用于异步任务、后台作业等场景。Pub/Sub 广播语义请使用 core/pubsub。
@@ -23,7 +23,7 @@ import (
 // 返回 error 表示处理失败；当前实现仅记录日志，不自动重试（重试/死信队列见 README）。
 type Handler func(ctx context.Context, body []byte) error
 
-// Queue 统一队列接口。底层后端可为 local 或 redis，调用方只依赖本接口。
+// Queue 统一队列接口。当前内置 redis 后端，调用方只依赖本接口。
 type Queue interface {
 	// Enqueue 向指定队列 name 投递一条消息）。
 	Enqueue(name string, payload any) error

@@ -11,9 +11,8 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-// popTimeout 阻塞取空的超时，必须有限。用 0 永久阻塞时，只调 Close()（不取消 ctx）
-// 会让取消息协程醒不过来，wg.Wait 挂到下一条消息才退；2s 把「感知停机」的代价钉死在 2s 内。
-const popTimeout = 2 * time.Second
+// popTimeout 阻塞取空的超时，必须有限。
+const popTimeout = 5 * time.Second
 
 // redisBackend 基于 Redis List 的跨实例工作队列（RPUSH 右进 / BLPOP 左出，先进先出）。
 // 注意不可改用 BRPOP：它与 RPUSH 同端进出，突发批量投递会变成后进先出。

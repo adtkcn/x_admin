@@ -1,6 +1,7 @@
 // Package ws 提供 WebSocket 连接管理，支持单机（local）和集群（redis）两种部署模式。
 //
-// 集群模式下，多个服务实例通过 core/pubsub 事件总线（mitt 风格 Emitter）同步连接状态。
+// 两种模式统一通过 core/pubsub 事件总线（mitt 风格 Emitter）广播：单机用 local 后端在
+// 进程内同步分发（不依赖 Redis），集群用 Redis Pub/Sub 跨实例广播。房间数据两种模式均存本地内存。
 // pubsub 包只负责按事件类型透明传输 []byte 载荷，不感知业务语义；本包在此之上定义
 // WebSocket 业务消息（WsMessageType / WsMessage），发送时以消息类型为事件名 Emit、
 // 订阅时按类型 On 并反序列化载荷。

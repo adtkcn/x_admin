@@ -3,9 +3,9 @@
 基于 gorilla/websocket 的 WebSocket 连接管理模块，支持单机与集群部署。
 
 核心设计：
-- **事件总线统一走 `core/pubsub`（Redis 后端）**，实现跨实例消息广播；房间数据保存在各实例本地内存，跨实例通信完全通过事件总线完成。
-- 提供用户级（`SendToUser`）、房间级（`SendToRoom`）、全局（`SendToAll`）推送，以及跨实例广播的 `CloseUser`/`CloseRoom`/`CloseAll`。
-- 集群模式下通过 Redis SET + TTL 心跳做全局唯一在线人数统计。
+- **事件总线统一走 `core/pubsub`，按部署模式选后端**：单机（`ClusterMode: false`）用 `local` 进程内分发，**不依赖 Redis**；集群用 `redis`（Redis Pub/Sub）跨实例广播。房间数据两种模式均保存在本地内存。
+- 提供用户级（`SendToUser`）、房间级（`SendToRoom`）、全局（`SendToAll`）推送，以及广播式的 `CloseUser`/`CloseRoom`/`CloseAll`。
+- 集群模式下通过 Redis SET + TTL 心跳做全局唯一在线人数统计；单机直接统计本实例内存。
 
 ---
 
@@ -20,28 +20,31 @@
 var Ws = ws.NewManager()
 
 func init() {
-    // 事件总线始终使用 Redis 后端（跨实例广播）
-    var rdb = Redis
-    var prefix = config.RedisConfig.RedisPrefix
+    // 事件总线：集群用 Redis Pub/Sub 跨实例广播，单机用进程内 local 后端（不依赖 Redis）。
+    var em pubsub.Emitter
+    var err error
+    rdb := Redis // 在线计数客户端；单机模式置 nil
 
-    em, err := pubsub.New(pubsub.Config{
-        Backend: pubsub.BackendRedis,
-        Prefix:  prefix + "ws:", // 事件频道前缀
-    }, Redis)
+    if config.AppConfig.ClusterMode {
+        em, err = pubsub.NewRedisPubSub(Redis, "ws:")
+    } else {
+        em, err = pubsub.NewLocalPubSub()
+        rdb = nil // 单机模式不使用 Redis 在线计数
+    }
     if err != nil {
         log.Fatalf("[ws] init pubsub error: %v", err)
     }
 
-    if !config.AppConfig.ClusterMode {
-        rdb = nil // 单机模式不使用 Redis 做在线计数（直接统计本实例用户数）
-    }
-
-    Ws.Init(em, rdb, prefix)
+    Ws.Init(em, rdb, "ws:")
     go Ws.Start() // 启动注册事件循环
 }
 ```
 
-> 注意：事件总线依赖 Redis，因此**单机部署同样需要 Redis 可用**。
+> `NewRedisPubSub` 与 `Manager.Init` 都会各自叠加 `config.RedisConfig.RedisPrefix`：
+> 集群事件频道为 `{RedisPrefix}ws:{消息类型}`，在线计数键为 `{RedisPrefix}ws:online:{nodeID}`，
+> 因此这里两处都只传 `"ws:"`。单机 `local` 后端不拼 Redis 频道，事件类型直接用于内存分发。
+
+> 注意：**单机模式（`ClusterMode: false`）不再依赖 Redis**，事件总线走进程内 `local` 后端；仅集群模式需要 Redis 可用。
 
 ### 2. 建立连接（Controller 层）
 
@@ -167,7 +170,7 @@ Controller 层 (app/controller/ws.go)
     - rooms / uuid_rooms 内存映射（两种模式共用）
 ```
 
-事件总线与房间的分工：**事件总线（Redis）负责跨实例广播；房间数据（本地内存）负责本实例内的连接定位**。
+事件总线与房间的分工：**事件总线负责广播（集群走 Redis 跨实例，单机走 local 进程内）；房间数据（本地内存）负责本实例内的连接定位**。
 
 ### 文件职责
 
@@ -180,30 +183,31 @@ Controller 层 (app/controller/ws.go)
 
 ### 消息类型与分发
 
-事件总线以**业务消息类型**为频道名，共 6 种：
+事件总线以**业务消息类型**为事件名（Redis 后端下即频道名的后缀），共 6 种：
 
 | 常量 | 值 | 用途 |
 |------|-----|------|
 | `MsgTypeUser` | `user` | 向指定用户推送（`localSendToUser`） |
 | `MsgTypeRoom` | `room` | 向指定房间推送（`localSendToRoom`） |
 | `MsgTypeAll` | `all` | 全局广播（`localSendToAll`） |
-| `MsgTypeCloseUser` | `closeUser` | 关闭指定用户连接（`localCloseUser`） |
-| `MsgTypeCloseRoom` | `closeRoom` | 关闭指定房间连接（`localCloseRoom`） |
-| `MsgTypeCloseAll` | `closeAll` | 关闭所有连接（`localCloseAll`） |
+| `MsgTypeCloseUser` | `close_user` | 关闭指定用户连接（`localCloseUser`） |
+| `MsgTypeCloseRoom` | `close_room` | 关闭指定房间连接（`localCloseRoom`） |
+| `MsgTypeCloseAll` | `close_all` | 关闭所有连接（`localCloseAll`） |
 
 - 发布：`publish(msgType, target, message)` 把消息序列化为
   `WsMessage{Type, Target, Data, NodeID}` 再 `emitter.Emit(string(msgType), payload)`。
 - 订阅：`Init` 时 `subscribeEvents()` 按上述 6 种类型调用 `emitter.On`，收到后经
-  `onEvent` 反序列化 `WsMessage` 再分发给对应 `local*` 处理函数。
-- 事件总线由 `core/pubsub` 提供（mitt 风格 `Emitter`：`On`/`Off`/`Emit`/`Close`），
-  当前为 Redis 后端，`Emit` 经 Redis Pub/Sub 广播到所有实例（含发布方自身）。
+  `onEvent` 反序列化 `WsMessage` 再分发给对应 `local*` 处理函数（handler 内有 panic 兜底）。
+- 事件总线由 `core/pubsub` 提供（mitt 风格 `Emitter`：`On`/`Off`/`Emit`/`Close`）：
+  集群为 Redis 后端，`Emit` 经 Pub/Sub 广播到所有实例（含发布方自身）；单机为 `local` 后端，
+  `Emit` 在当前进程内同步分发给订阅者。
 
 ### 推送与广播流程（以 SendToUser 为例）
 
 ```
 SendToUser(uid, "chat", data)
   → publish(MsgTypeUser, uid, WsResponse{type:"chat", data})
-  → emitter.Emit("user", <WsMessage 字节>)            // 经 Redis 广播到所有实例
+  → emitter.Emit("user", <WsMessage 字节>)            // 集群经 Redis 广播；单机 local 进程内同步分发
   → 各实例 subscribeEvents 的 handler 收到
   → onEvent 反序列化 WsMessage → localSendToUser(uid, json)
   → 查本实例 uid_uuids[uid] → 命中连接则 client.Send，无则忽略
@@ -213,7 +217,7 @@ SendToUser(uid, "chat", data)
 
 ### 集群与在线计数
 
-- **事件总线**：始终 Redis Pub/Sub（`{RedisPrefix}ws:*` 频道），无论单机或集群。
+- **事件总线**：集群走 Redis Pub/Sub（`{RedisPrefix}ws:*` 频道）；单机走 `local` 进程内分发，无 Redis 频道、无网络开销。
 - **在线计数（仅 `ClusterMode: true`）**：
   - 每个实例维护 Redis SET `{RedisPrefix}ws:online:{nodeID}`，value 为本实例在线 uid；
     TTL 30s，由 `onlineHeartbeat` 每 10s 刷新（`refreshOnlineSet`）。实例崩溃后 SET 自动过期，不会虚高。
@@ -266,17 +270,17 @@ SendToUser(uid, "chat", data)
 
 ```yaml
 APP:
-  ClusterMode: false   # 单机部署（默认）；true 为集群（需 Redis）
+  ClusterMode: true    # 默认 true（集群，需 Redis）；false 为单机（无需 Redis）
 REDIS:
-  Url: "redis://:@127.0.0.1:6379/0"
-  RedisPrefix: "x:"    # 事件频道: "x:ws:*"，在线计数: "x:ws:online:*"
+  Url: "redis://:@127.0.0.1:6379/0"  # 仅集群模式需要
+  RedisPrefix: "x:"    # 集群事件频道: "x:ws:*"，在线计数: "x:ws:online:*"
 ```
 
 ### 注意事项 / 已知限制
 
-1. **事件总线依赖 Redis**：移除本地后端后，单机部署也需 Redis 可用。
+1. **单机模式不依赖 Redis**：`ClusterMode: false` 时事件总线走 `local` 进程内分发，在线计数用本实例内存；仅集群模式需要 Redis。
 2. **房间数据仅存本地内存**：不提供跨实例 `GetRoomMembers` / `GetRoomOnlineCount`；如需全局房间统计，可经事件总线心跳聚合。
-3. **Redis Pub/Sub 是 fire-and-forget**：不持久化消息，Redis 断线期间的广播会丢失。
+3. **广播不持久化**：集群的 Redis Pub/Sub 是 fire-and-forget，断线期间广播会丢失；单机 `local` 为进程内同步分发，无网络丢失风险（进程崩溃时内存消息同样不留存）。
 4. **发送缓冲区满时丢弃消息**：日志 `[ws] client xxx send buffer full, message dropped`。
 5. **客户端非心跳消息全部经 `OnMessage` 上抛**，基础设施层不解析任何业务消息。
 6. **`CloseUser`/`CloseRoom`/`CloseAll` 经事件总线广播**：所有实例同时关闭对应连接，房间数据随 `unregisterClient → LeaveAll` 自然清理。

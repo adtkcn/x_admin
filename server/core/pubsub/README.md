@@ -68,8 +68,9 @@ func NewLocalPubSub() (Emitter, error)
 func NewRedisPubSub(redisClient *redis.Client, prefix string) (Emitter, error)
 ```
 
-Redis 的 `prefix` 会直接拼接到事件类型前构成 Redis 频道（`{prefix}{eventType}`），
-并通过 `PSubscribe("{prefix}*")` 一次性订阅该前缀下的所有事件类型。
+Redis 的 `prefix` 会自动叠加 `config.RedisConfig.RedisPrefix`，再拼接到事件类型前构成频道
+（`{RedisPrefix}{prefix}{eventType}`），并通过 `PSubscribe("{RedisPrefix}{prefix}*")`
+一次性订阅该前缀下的所有事件类型。
 **两个构造函数均始终返回 `nil` 错误**（保留 error 返回值以便后续接入其它后端或校验）。
 
 ---

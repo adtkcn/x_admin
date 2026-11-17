@@ -17,19 +17,16 @@
 
 ### 1. 创建延迟队列
 
-通过 `queue_delay.New` 工厂创建，是唯一推荐入口。项目全局实例见 `core/queue.go` 的 `core.QueueDelay`，业务层可直接复用。
+通过 `NewRedisDelayedQueue` 工厂创建，是唯一推荐入口。项目全局实例见 `core/queue.go` 的 `core.QueueDelay`，业务层可直接复用。
 
 ```go
 import "x_admin/core/queue_delay"
 
 // 基于 Redis ZSET 的延迟队列（需传入 *redis.Client）
-dq, _ := queue_delay.New(queue_delay.Config{
-    Backend: queue_delay.BackendRedis,
-    Prefix:  "myproj:", // 队列键前缀，用于隔离；不可为空
-}, core.Redis)
+dq, _ := queue_delay.NewRedisDelayedQueue(core.Redis, "myproj:")
 ```
 
-`Backend` 留空时默认 `redis`。
+`prefix` 用于隔离不同业务的延迟池，会自动叠加 `config.RedisConfig.RedisPrefix`，实际键前缀为 `{RedisPrefix}{prefix}`。
 
 ### 2. 投递延迟消息
 
@@ -109,7 +106,7 @@ type DelayedQueue interface {
 ### 扩展新后端
 
 1. 实现 `DelayedQueue` 接口（`EnqueueAt` / `EnqueueDelay` / `ConsumeDelayed` / `Close`）。
-2. 在 `config.go` 增加 `BackendXxx` 常量，并在 `New` 的 `switch` 中加一个 `case`。
+2. 在 `config.go` 新增对应的构造工厂（如 `NewXxxDelayedQueue(...)`），供调用方按需选择。
 
 ### 已知限制与后续扩展
 

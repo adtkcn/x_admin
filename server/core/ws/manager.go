@@ -149,8 +149,15 @@ func (m *Manager) subscribeEvents() {
 }
 
 // onEvent 将「反序列化 WsMessage 载荷」的样板逻辑包装为 pubsub.Handler。
+// local 后端在发布方 goroutine 内同步分发，handler panic 会冒泡到业务调用方，
+// 故在此逐条 recover，与 client/read 侧的隔离策略保持一致。
 func (m *Manager) onEvent(fn func(WsMessage)) pubsub.Handler {
 	return func(payload []byte) {
+		defer func() {
+			if r := recover(); r != nil {
+				log.Printf("[ws] event handler panicked: %v", r)
+			}
+		}()
 		var msg WsMessage
 		if err := json.Unmarshal(payload, &msg); err != nil {
 			log.Printf("[ws] event payload unmarshal error: %v", err)

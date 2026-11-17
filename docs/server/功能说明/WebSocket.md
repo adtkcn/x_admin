@@ -1,11 +1,11 @@
 ---
 name: "后端-WebSocket实时通信"
-description: "x_admin 后端 core/ws 连接管理与集群跨实例广播"
+description: "x_admin 后端 core/ws 连接管理与单机/集群广播"
 ---
 
 # WebSocket 实时通信
 
-后端 WebSocket 由 `core/ws` 包实现，提供连接管理、按用户/房间/全局推送、集群跨实例广播、全局在线人数统计与连接强制关闭能力。
+后端 WebSocket 由 `core/ws` 包实现，提供连接管理、按用户/房间/全局推送、广播（集群跨实例 / 单机进程内）、在线人数统计与连接强制关闭能力。单机模式（`ClusterMode: false`）使用 `core/pubsub` 的 `local` 后端，**不依赖 Redis**。
 
 ## 一、核心结构
 
@@ -14,7 +14,7 @@ description: "x_admin 后端 core/ws 连接管理与集群跨实例广播"
 | `Manager` | `core/ws/manager.go` | 连接管理器（注册/注销、推送、房间、集群） |
 | `Client` | `core/ws/client.go` | 单个连接（读写协程，`sync.Once` 幂等关闭） |
 | `RoomManager` | `core/ws/room.go` | 房间管理（纯本地内存） |
-| `WsMessage` / `WsResponse` | `core/ws/types.go` | 内部传输结构 / 推送给前端的响应结构 |
+| `WsMessage` / `WsResponse` | `core/ws/interface.go` | 内部传输结构 / 推送给前端的响应结构 |
 
 全局实例：`core/ws.go` 中 `var Ws = ws.NewManager()`。
 
@@ -23,19 +23,28 @@ description: "x_admin 后端 core/ws 连接管理与集群跨实例广播"
 ```go
 // core/ws.go 启动流程（示意）
 core.Ws = ws.NewManager()
-core.Ws.Init(emitter, redisClient, prefix)  // emitter 来自 core/pubsub，redisClient 为 nil 时单机
-go core.Ws.Start()                          // 启动注册循环
+
+if config.AppConfig.ClusterMode {
+    emitter, _ = pubsub.NewRedisPubSub(core.Redis, "ws:") // 集群：跨实例广播
+    redisClient = core.Redis
+} else {
+    emitter, _ = pubsub.NewLocalPubSub()                  // 单机：进程内分发，无需 Redis
+    redisClient = nil
+}
+
+core.Ws.Init(emitter, redisClient, "ws:")
+go core.Ws.Start() // 启动注册循环
 ```
 
 - `NewManager()`：创建空管理器（含 `RoomManager`）。
 - `Init(em pubsub.Emitter, rdb *redis.Client, prefix string)`：
-  - 通过 `emitter` 订阅事件总线实现跨实例广播；
-  - `rdb != nil` 进入**集群模式**（启动在线心跳）；`rdb == nil` 为**单机模式**。
+  - 通过 `emitter` 订阅事件总线：`ClusterMode: true` 用 Redis 后端跨实例广播，`false` 用 local 后端进程内分发；
+  - `rdb != nil` 进入**集群模式**（启动在线心跳）；`rdb == nil` 为**单机模式**（在线计数走本地内存）。
 - `Start()`：阻塞消费 `Register` channel，完成连接注册（注销由 `closeConn` 直接调用，不绕 channel）。
 
 ## 三、消息类型
 
-`WsMessageType`（内部事件）：`MsgTypeUser` / `MsgTypeRoom` / `MsgTypeAll` / `MsgTypeCloseRoom` / `MsgTypeCloseUser` / `MsgTypeCloseAll`。`Manager` 在 `Init` 时按这些类型订阅事件总线，收到后本地分发（跨实例由 pubsub 广播到所有实例）。
+`WsMessageType`（内部事件）：`MsgTypeUser` / `MsgTypeRoom` / `MsgTypeAll` / `MsgTypeCloseRoom` / `MsgTypeCloseUser` / `MsgTypeCloseAll`。`Manager` 在 `Init` 时按这些类型订阅事件总线，收到后本地分发（集群由 pubsub 广播到所有实例，单机在进程内同步分发）。
 
 - `WsMessage{Type, Target, Data []byte, NodeID}`：pubsub 传输载荷（JSON）。
 - `WsResponse{Type string, Data any}`：最终推送给前端的消息包装。
@@ -49,7 +58,7 @@ func (m *Manager) SendToAll(msgType string, data any)          // 全局广播
 ```
 
 - 调用即 `publish`：先 `json.Marshal` 为 `WsResponse`，再包装成 `WsMessage` 经 `emitter.Emit` 发出。
-- **集群语义**：`Emit` 经 pubsub 广播到所有实例（含本实例），各实例本地只推自己持有的连接；不在本实例的用户/房间由对应实例推送。因此对调用方而言是「发一次、全局送达」。
+- **广播语义**：集群下 `Emit` 经 pubsub 广播到所有实例（含本实例），各实例本地只推自己持有的连接；不在本实例的用户/房间由对应实例推送。单机下 `local` 后端在当前进程内同步分发给订阅者，无网络开销。对调用方而言都是「发一次、送达」。
 
 示例（定时任务按房间推送在线人数，仅首页成员接收）：
 
@@ -69,7 +78,7 @@ func (m *Manager) Close()
 ```
 
 - `JoinRoom/LeaveRoom` 仅操作本地 `RoomManager`（房间数据不跨实例）。
-- `CloseAll/CloseRoom/CloseUser` 经 pubsub 广播，所有实例同时执行（跨实例关闭）。
+- `CloseAll/CloseRoom/CloseUser` 经 pubsub 广播（集群跨实例 / 单机进程内），相关连接同时关闭。
 - `Close()`：停止心跳、删除本实例在线 SET、关闭 emitter。
 
 ## 六、在线人数统计
@@ -90,4 +99,4 @@ func (m *Manager) GetOnlineCount() int  // 返回唯一用户数（非连接数�
 - 新增业务推送：直接 `core.Ws.SendToUser/SendToRoom/SendToAll(msgType, data)`，前端按 `msgType` 区分处理。
 - 新增集群广播事件：在 `subscribeEvents` 中 `m.emitter.On(string(MsgTypeX), m.onEvent(...))` 注册分发逻辑，并新增对应 `publish` 入口。
 
-> 依赖 `core/pubsub`（事件总线）与 Redis（集群模式）。详见 [事件总线 pubsub](./事件总线pubsub.md)。
+> 依赖 `core/pubsub`（事件总线）；Redis 仅集群模式需要，单机模式用 `local` 后端不依赖 Redis。详见 [事件总线 pubsub](./事件总线pubsub.md)。
