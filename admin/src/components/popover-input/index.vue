@@ -10,7 +10,7 @@
             :persistent="false"
             popper-class="p-0!"
         >
-            <div class="flex p-3" @click.stop="">
+            <div class="flex p-3" @click.stop>
                 <div class="popover-input__input mr-[10px] flex-1">
                     <el-select
                         class="flex-1"

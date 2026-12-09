@@ -1,51 +1,44 @@
 /**
- * perm 操作权限处理,数组同时满足才会显示
+ * v-perms 操作权限处理,数组同时满足才会显示
  * 指令用法：
  *  <el-button v-perms="['admin:auth:menu:edit']">编辑</el-button>
+ * 函数用法：
+ *  import { hasPerms } from '@/install/directives/perms'
+ *  <el-button v-if="hasPerms(['admin:auth:menu:edit'])">编辑</el-button>
  */
-
+import type { Directive, DirectiveBinding } from 'vue'
 import useUserStore from '@/stores/modules/user'
-export default {
-    mounted: (el: HTMLElement, binding: any) => {
-        const { value } = binding
-        const userStore = useUserStore()
-        const permissions = userStore.perms
-        const all_permission = '*' // 具有所有权限
-        if (Array.isArray(value)) {
-            if (value.length > 0) {
-                // const hasPermission = permissions.some((key: string) => {
-                //     return all_permission == key || value.includes(key)
-                // })
 
-                let hasPermission = false
-                // 查找是不是有所有权限
-                for (let i = 0; i < permissions.length; i++) {
-                    if (all_permission == permissions[i]) {
-                        hasPermission = true
-                        break
-                    }
-                }
-                // 没有全部权限则匹配按钮权限，需满足所有条件
-                if (!hasPermission) {
-                    let flag = true
-                    for (let i = 0; i < value.length; i++) {
-                        const item = value[i]
-                        const find = permissions.includes(item)
-                        if (!find) {
-                            //没有权限
-                            flag = false
-                            break
-                        }
-                    }
-                    hasPermission = flag
-                }
+const ALL_PERMISSION = '*' // 具有所有权限
 
-                if (!hasPermission) {
-                    el.parentNode && el.parentNode.removeChild(el)
-                }
-            }
-        } else {
-            throw new Error(`like v-perms="['auth:menu:edit']"`)
-        }
+/**
+ * 函数式判断权限：拥有所有权限(*)或同时满足传入的所有权限
+ * @param value 权限标识数组
+ */
+export function hasPerms(value: string[]): boolean {
+    if (!Array.isArray(value) || value.length === 0) {
+        return true
+    }
+    const permissions = useUserStore().perms
+    if (permissions.includes(ALL_PERMISSION)) {
+        return true
+    }
+    // 需满足所有条件
+    return value.every((item) => permissions.includes(item))
+}
+
+function update(el: HTMLElement, binding: DirectiveBinding<string[]>) {
+    const { value } = binding
+    if (!Array.isArray(value)) {
+        throw new Error(`like v-perms="['auth:menu:edit']"`)
+    }
+    if (!hasPerms(value) && el.parentNode) {
+        el.parentNode.removeChild(el)
     }
 }
+
+export const vPerms: Directive<HTMLElement, string[]> = {
+    mounted: update,
+    updated: update
+}
+export default vPerms
