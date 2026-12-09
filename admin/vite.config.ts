@@ -19,17 +19,6 @@ export default defineConfig(({ mode }) => {
     console.log(env)
 
     return {
-        // experimental: {
-        //     bundledDev: true
-        // },
-        // devtools: {
-        //     enabled: true
-        // },
-        // optimizeDeps: {
-        //     // 依赖预构建，避免开发刷新
-        //     include: ['@wangeditor/editor-for-vue', 'vuedraggable', 'crypto-js']
-        // },
-
         base: '/',
         build: {
             // sourcemap: false,
@@ -37,104 +26,6 @@ export default defineConfig(({ mode }) => {
             rolldownOptions: {
                 // devtools: {}, // enable devtools mode
                 external: ['XErr']
-                // output: {
-                //     codeSplitting: {
-                //         groups: [
-                //             {
-                //                 name: 'vue_vue-router_pinia',
-                //                 test: /node_modules\/(vue|vue-router|pinia)\//
-                //             },
-                //             {
-                //                 name: '@vueuse',
-                //                 test: /node_modules\/@vueuse\//
-                //             },
-
-                //             {
-                //                 name: 'element-plus-icons-vue',
-                //                 test: /node_modules\/@element-plus\/icons-vue\//
-                //             },
-                //             {
-                //                 name: 'element-plus',
-                //                 test: /node_modules\/element-plus\//
-                //             },
-
-                //             {
-                //                 name: 'axios',
-                //                 test: /node_modules\/axios\//
-                //             },
-                //             {
-                //                 name: 'dayjs',
-                //                 test: /node_modules\/dayjs\//
-                //             },
-                //             // vuedraggable
-                //             {
-                //                 name: 'vuedraggable',
-                //                 test: /node_modules\/vuedraggable\//
-                //             },
-
-                //             // zrender
-                //             {
-                //                 name: 'zrender',
-                //                 test: /node_modules\/zrender\//
-                //             },
-                //             // video.js
-                //             {
-                //                 name: 'video.js',
-                //                 test: /node_modules\/video\.js\//
-                //             },
-                //             // echarts
-                //             {
-                //                 name: 'echarts',
-                //                 test: /node_modules\/echarts\//
-                //             },
-                //             // highlight.js
-                //             {
-                //                 name: 'highlight.js',
-                //                 test: /node_modules\/highlight\.js\//
-                //             },
-                //             // lodash-es
-                //             {
-                //                 name: 'lodash-es',
-                //                 test: /node_modules\/lodash-es\//
-                //             },
-                //             // @logicflow/core
-                //             {
-                //                 name: '@logicflow/core',
-                //                 test: /node_modules\/@logicflow\/core\//
-                //             },
-                //             // @logicflow/extension
-                //             {
-                //                 name: '@logicflow/extension',
-                //                 test: /node_modules\/@logicflow\/extension\//
-                //             },
-                //             // @wangeditor/editor
-                //             {
-                //                 name: '@wangeditor/editor',
-                //                 test: /node_modules\/@wangeditor\//
-                //             },
-                //             // xe-utils
-                //             {
-                //                 name: 'xe-utils',
-                //                 test: /node_modules\/xe-utils\//
-                //             },
-                //             // vxe-table
-                //             {
-                //                 name: 'vxe-table',
-                //                 test: /node_modules\/vxe-table\//
-                //             },
-                //             // spark-md5
-                //             {
-                //                 name: 'spark-md5',
-                //                 test: /node_modules\/spark-md5\//
-                //             },
-                //             // crypto-js
-                //             {
-                //                 name: 'crypto-js',
-                //                 test: /node_modules\/crypto-js\//
-                //             }
-                //         ]
-                //     }
-                // }
             }
         },
 
