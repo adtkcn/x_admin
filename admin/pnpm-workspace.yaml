@@ -3,3 +3,7 @@ allowBuilds:
   '@parcel/watcher': true
   core-js-pure: true
   es5-ext: true
+minimumReleaseAgeExclude:
+  - '@aws-sdk/client-s3@3.1187.0'
+  - '@aws-sdk/lib-storage@3.1187.0'
+  - sass@1.109.0
