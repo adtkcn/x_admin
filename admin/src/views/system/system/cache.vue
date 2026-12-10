@@ -204,7 +204,7 @@ onUnmounted(() => {
 .info-label {
     font-weight: 500;
     margin-bottom: 4px;
-    color: #303133;
+    /* color: #303133; */
     width: 110px;
 }
 

@@ -17,7 +17,7 @@
                             <template v-slot="{ data }">
                                 <div class="flex flex-1 items-center min-w-0 pr-4">
                                     <img
-                                        class="w-[20px] h-[16px] mr-3"
+                                        class="h-[12px] mr-3"
                                         src="@/assets/images/icon_folder.png"
                                     />
                                     <span class="flex-1 truncate mr-2">

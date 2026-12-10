@@ -18,19 +18,25 @@
                         <el-form-item label="网站图标" prop="favicon">
                             <div>
                                 <material-picker v-model="formData.favicon" :limit="1" />
-                                <div class="form-tips">建议尺寸：100*100像素，支持jpg，jpeg，png格式</div>
+                                <div class="form-tips">
+                                    建议尺寸：100*100像素，支持jpg，jpeg，png格式
+                                </div>
                             </div>
                         </el-form-item>
                         <el-form-item label="网站logo" prop="logo">
                             <div>
                                 <material-picker v-model="formData.logo" :limit="1" />
-                                <div class="form-tips">建议尺寸：200*200像素，支持jpg，jpeg，png格式</div>
+                                <div class="form-tips">
+                                    建议尺寸：200*200像素，支持jpg，jpeg，png格式
+                                </div>
                             </div>
                         </el-form-item>
                         <el-form-item label="登录页广告图" prop="backdrop">
                             <div>
                                 <material-picker v-model="formData.backdrop" :limit="1" />
-                                <div class="form-tips">建议尺寸：400*400像素，支持jpg，jpeg，png格式</div>
+                                <div class="form-tips">
+                                    建议尺寸：400*400像素，支持jpg，jpeg，png格式
+                                </div>
                             </div>
                         </el-form-item>
                     </el-form>
@@ -44,7 +50,7 @@
                                 :show-close="filingData.length > 1"
                                 @close="handleFilingDelete(index)"
                             >
-                                <div class="filing-item bg-fill-lighter">
+                                <div class="filing-item">
                                     <el-form-item label="显示内容" prop="name">
                                         <div class="w-80">
                                             <el-input
@@ -223,14 +229,13 @@ getFilingData()
             font-size: 15px;
         }
     }
-    .ls-form{
-        padding:10px 10px;
+    .ls-form {
+        padding: 10px 10px;
     }
     // 备案条目卡片：统一内边距与圆角，去掉冗余的表单项底边距
     .filing-item {
         padding: 16px 16px 0;
         border-radius: 8px;
-        background-color: #f2f2f2;
 
         :deep(.el-form-item) {
             margin-bottom: 16px;
