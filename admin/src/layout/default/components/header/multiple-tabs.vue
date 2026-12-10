@@ -1,6 +1,6 @@
 <template>
     <div class="app-tabs flex">
-        <div class="flex-1 min-w-0 select-none">
+        <div class="flex-1 min-w-0 select-none" @contextmenu.prevent="onTabsContextMenu">
             <el-tabs
                 :model-value="currentTab"
                 :closable="tabsLists.length > 1"
@@ -9,9 +9,7 @@
             >
                 <el-tab-pane v-for="item in tabsLists" :key="item.fullPath" :name="item.fullPath">
                     <template #label>
-                        <span @contextmenu.prevent="openContextMenu(item.fullPath, $event)">
-                            {{ item.title }}
-                        </span>
+                        <span>{{ item.title }}</span>
                     </template>
                 </el-tab-pane>
             </el-tabs>
@@ -66,6 +64,16 @@ const openContextMenu = (fullPath: string, e: MouseEvent) => {
     menuLeft.value = e.clientX
     menuTop.value = e.clientY
     menuVisible.value = true
+}
+
+const onTabsContextMenu = (e: MouseEvent) => {
+    if (!(e.target instanceof HTMLElement)) return
+    const tabEl = e.target.closest('.el-tabs__item')
+    if (!tabEl) return
+    const wrapper = e.currentTarget as HTMLElement
+    const tabEls = Array.from(wrapper.querySelectorAll('.el-tabs__item'))
+    const item = tabsLists.value[tabEls.indexOf(tabEl)]
+    if (item) openContextMenu(item.fullPath, e)
 }
 
 const handleMenuCommand = async (command: string) => {
