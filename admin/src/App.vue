@@ -3,24 +3,27 @@ import { onMounted, watch } from 'vue'
 
 import { RouterView } from 'vue-router'
 
-import { useDark, useWindowSize, useThrottleFn } from '@vueuse/core'
+import { useWindowSize, useThrottleFn } from '@vueuse/core'
 // import zhCn from "element-plus/lib/locale/lang/zh-cn";
 import zhCn from 'element-plus/es/locale/lang/zh-cn.mjs'
 import useAppStore from './stores/modules/app'
 import useSettingStore from './stores/modules/setting'
 import { ScreenEnum } from './enums/appEnums'
+import { applyTheme } from './utils/theme'
+import { isDark } from './hooks/useTheme'
 const appStore = useAppStore()
 const settingStore = useSettingStore()
 const elConfig = {
     zIndex: 3000,
     locale: zhCn
 }
-const isDark = useDark()
+watch(
+    [() => settingStore.theme, isDark],
+    ([color, dark]) => applyTheme(color, dark),
+    { immediate: true }
+)
 
 onMounted(async () => {
-    //设置主题色
-    settingStore.setTheme(isDark.value)
-
     // 获取配置
     const data: any = await appStore.getConfig()
     // 设置网站logo

@@ -26,33 +26,8 @@ const DARK_COLOR_RULES: Record<string, MixRule> = {
     'dark-2': { target: '#fff', amount: 0.2 }
 }
 
-/** 主题样式节点的 id，重复调用 setTheme 时复用该节点 */
-const THEME_STYLE_ID = 'theme-vars'
-
-/** 主题色配置：key 为 Element Plus 颜色类型，value 为基础色 */
-type ThemeColorOptions = Record<string, string>
-/** CSS 变量名到变量值的映射 */
-type CssVars = Record<string, string>
-
 /**
- * @description 生成某个颜色类型对应的 Element Plus CSS 变量（值已解析为可用的颜色）
- * @param color 基础色，如 #409EFF
- * @param colorType 颜色类型，如 primary、success、warning、danger、error、info
- * @param isDark 是否使用暗色模式的派生规则
- */
-export const generateVars = (color: string, colorType = 'primary', isDark = false): CssVars => {
-    const rules = isDark ? DARK_COLOR_RULES : LIGHT_COLOR_RULES
-    const vars: CssVars = {
-        [`--el-color-${colorType}`]: color
-    }
-    for (const [level, { target, amount }] of Object.entries(rules)) {
-        let colorStr = colord(color).mix(target, amount, 'rgb').toRgbString()
-        vars[`--el-color-${colorType}-${level}`] = colorStr
-    }
-    return vars
-}
-
-/**
+ * @author Jason
  * @description 设置单个 CSS 变量
  * @param key CSS 变量名，如 --color-primary
  * @param value 变量值，如 #f40
@@ -69,33 +44,19 @@ export const setCssVar = (
     target.style.setProperty(key, value)
 }
 
-/** 将 CSS 变量序列化为 :root 规则 */
-const buildThemeCss = (vars: CssVars): string => {
-    const declarations = Object.entries(vars)
-        .map(([name, value]) => `${name}:${value};`)
-        .join('')
-    return `:root{${declarations}}`
-}
-
 /**
- * @description 设置 Element Plus 主题色，生成的变量统一写入 id 为 theme-vars 的 style 节点
- * @param colorOptions 颜色类型到基础色的映射，如 { primary: '#409EFF', success: '#67C23A' }
+ * @author Jason
+ * @description 应用 Element Plus 主题色，只覆盖 primary 及其派生色，写入 documentElement
+ * @param color 基础色，如 #4A5DFF
  * @param isDark 是否使用暗色模式的派生规则
- * @example
- * setTheme({ primary: '#409EFF', success: '#67C23A' })
- * setTheme({ primary: '#409EFF' }, true)
  */
-export const setTheme = (colorOptions: ThemeColorOptions, isDark = false): void => {
-    const themeVars: CssVars = {}
-    for (const [colorType, color] of Object.entries(colorOptions)) {
-        Object.assign(themeVars, generateVars(color, colorType, isDark))
+export const applyTheme = (color: string, isDark = false): void => {
+    const rules = isDark ? DARK_COLOR_RULES : LIGHT_COLOR_RULES
+    setCssVar('--el-color-primary', color)
+    for (const [level, { target, amount }] of Object.entries(rules)) {
+        setCssVar(
+            `--el-color-primary-${level}`,
+            colord(color).mix(target, amount, 'rgb').toRgbString()
+        )
     }
-
-    let style = document.getElementById(THEME_STYLE_ID)
-    if (!style) {
-        style = document.createElement('style')
-        style.id = THEME_STYLE_ID
-        document.head.append(style)
-    }
-    style.textContent = buildThemeCss(themeVars)
 }

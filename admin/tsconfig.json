@@ -22,6 +22,6 @@
         "paths": {
             "@/*": ["./src/*"]
         },
-        "types": ["node", "geojson", "element-plus/global.d.ts", "unplugin-icons/types/vue"]
+        "types": ["node", "element-plus/global.d.ts", "unplugin-icons/types/vue"]
     }
 }

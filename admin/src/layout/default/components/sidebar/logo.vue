@@ -5,7 +5,7 @@
             <div
                 v-show="showTitle"
                 class="logo-title overflow-hidden whitespace-nowrap"
-                :class="{ 'text-white': theme == ThemeEnum.DARK }"
+                :class="{ 'text-white': sidebarTheme === SidebarThemeEnum.DARK }"
                 :style="{ left: `${size + 16}px` }"
             >
                 <overflow-tooltip
@@ -23,14 +23,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import useAppStore from '@/stores/modules/app'
-import { ThemeEnum } from '@/enums/appEnums'
+import { SidebarThemeEnum } from '@/enums/appEnums'
 defineOptions({
     name: 'SideLogo'
 })
 defineProps({
     size: { type: Number, default: 34 },
     title: { type: String },
-    theme: { type: String },
+    sidebarTheme: { type: String },
     showTitle: { type: Boolean, default: true }
 })
 const appStore = useAppStore()

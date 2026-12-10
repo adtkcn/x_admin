@@ -1,7 +1,7 @@
 <template>
     <div class="setting-drawer">
         <el-drawer
-            v-model="showSetting"
+            v-model="showDrawer"
             append-to-body
             direction="rtl"
             size="250px"
@@ -12,13 +12,13 @@
                 <div class="flex mt-4 cursor-pointer">
                     <div
                         class="mr-4 flex relative text-primary"
-                        v-for="item in sideThemeList"
+                        v-for="item in sidebarThemeList"
                         :key="item.type"
-                        @click="sideTheme = item.type"
+                        @click="sidebarTheme = item.type"
                     >
                         <img :src="item.image" width="52" height="36" />
                         <icon
-                            v-if="sideTheme == item.type"
+                            v-if="sidebarTheme == item.type"
                             class="icon-select"
                             name="el-icon-Select"
                         />
@@ -34,7 +34,7 @@
             <div class="setting-item mb-5 flex justify-between items-center">
                 <span class="text-tx-secondary">开启黑暗模式</span>
                 <div>
-                    <el-switch :model-value="isDark" @change="toggleDark" />
+                    <el-switch v-model="darkMode" />
                 </div>
             </div>
             <div class="setting-item mb-5 flex justify-between items-center">
@@ -83,15 +83,32 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import useSettingStore from '@/stores/modules/setting'
-import { useDark, useToggle } from '@vueuse/core'
+import { isDark } from '@/hooks/useTheme'
 import theme_light from '@/assets/images/theme_white.png'
 import theme_dark from '@/assets/images/theme_black.png'
 
 const settingStore = useSettingStore()
-const predefineColors = ref(['#409EFF', '#28C76F', '#EA5455', '#FF9F43', '#01CFE8', '#4A5DFF'])
-const sideThemeList = [
+const {
+    theme,
+    sidebarTheme,
+    showDrawer,
+    openMultipleTabs,
+    isUniqueOpened,
+    sideWidth,
+    showLogo,
+    showCrumb
+} = storeToRefs(settingStore)
+
+const darkMode = computed({
+    get: () => isDark.value,
+    set: (value) => (isDark.value = value)
+})
+
+const predefineColors = ['#409EFF', '#28C76F', '#EA5455', '#FF9F43', '#01CFE8', '#4A5DFF']
+const sidebarThemeList = [
     {
         type: 'dark',
         image: theme_dark
@@ -102,114 +119,9 @@ const sideThemeList = [
     }
 ]
 
-const sideTheme = computed({
-    get() {
-        return settingStore.sideTheme
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'sideTheme',
-            value
-        })
-    }
-})
-
-const openMultipleTabs = computed({
-    get() {
-        return settingStore.openMultipleTabs
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'openMultipleTabs',
-            value
-        })
-    }
-})
-
-const isUniqueOpened = computed({
-    get() {
-        return settingStore.isUniqueOpened
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'isUniqueOpened',
-            value
-        })
-    }
-})
-
-const sideWidth = computed({
-    get() {
-        return settingStore.sideWidth
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'sideWidth',
-            value
-        })
-    }
-})
-const showSetting = computed({
-    get() {
-        return settingStore.showDrawer
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'showDrawer',
-            value
-        })
-    }
-})
-const theme = computed({
-    get() {
-        return settingStore.theme
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'theme',
-            value
-        })
-        themeChange()
-    }
-})
-
-const showLogo = computed({
-    get() {
-        return settingStore.showLogo
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'showLogo',
-            value
-        })
-    }
-})
-
-const showCrumb = computed({
-    get() {
-        return settingStore.showCrumb
-    },
-    set(value) {
-        settingStore.setSetting({
-            key: 'showCrumb',
-            value
-        })
-    }
-})
-
-const isDark = useDark()
-const themeChange = () => {
-    settingStore.setTheme(isDark.value)
-}
-
-const toggleDark = () => {
-    useToggle(isDark)()
-    themeChange()
-}
 const resetTheme = () => {
     isDark.value = false
     settingStore.resetTheme()
-    themeChange()
 }
 </script>
 

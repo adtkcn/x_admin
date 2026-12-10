@@ -1,5 +1,5 @@
-//菜单主题类型
-export enum ThemeEnum {
+//侧边栏主题类型
+export enum SidebarThemeEnum {
     LIGHT = 'light',
     DARK = 'dark'
 }

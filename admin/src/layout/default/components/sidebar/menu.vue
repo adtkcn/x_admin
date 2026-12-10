@@ -6,7 +6,6 @@
     >
         <el-scrollbar>
             <el-menu
-                v-bind="config"
                 :default-active="activeMenu"
                 :collapse="isCollapsed"
                 :collapse-transition="transition"
@@ -40,9 +39,6 @@ const props = defineProps({
     routes: {
         type: Array as PropType<RouteRecordRaw[]>
     },
-    config: {
-        type: Object
-    },
     isCollapsed: {
         type: Boolean,
         default: false
@@ -51,7 +47,7 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    theme: {
+    sidebarTheme: {
         type: String
     },
     width: {
@@ -64,7 +60,7 @@ defineEmits(['select'])
 
 const route = useRoute()
 const activeMenu = computed<string>(() => route.meta?.activeMenu || route.path)
-const themeClass = computed(() => `theme-${props.theme}`)
+const themeClass = computed(() => `theme-${props.sidebarTheme}`)
 const transition = ref(false)
 watch(
     () => props.isCollapsed,

@@ -121,6 +121,16 @@
         height: 1px;
     }
 }
+
+/* 深色侧边栏菜单：内联菜单与传送到 body 的子菜单弹层共用 */
+.theme-dark {
+    --el-menu-bg-color: var(--side-dark-color);
+    --el-menu-text-color: var(--el-color-white);
+    --el-menu-hover-text-color: var(--el-color-white);
+    --el-menu-hover-bg-color: var(--side-dark-hover-color);
+    --el-menu-active-color: var(--el-color-white);
+}
+
 @media (max-width: 768px) {
     .el-pagination > .el-pagination__jump {
         display: none !important;

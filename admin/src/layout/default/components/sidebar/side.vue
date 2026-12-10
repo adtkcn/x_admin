@@ -1,13 +1,16 @@
 <template>
-    <div class="side" :style="sideStyle">
-        <side-logo v-if="settingStore.showLogo" :show-title="!isCollapsed" :theme="sideTheme" />
+    <div class="side" :class="`side-${sidebarTheme}`">
+        <side-logo
+            v-if="settingStore.showLogo"
+            :show-title="!isCollapsed"
+            :sidebar-theme="sidebarTheme"
+        />
         <side-menu
             :routes="routes"
             :isCollapsed="isCollapsed"
             :width="settingStore.sideWidth"
             :unique-opened="settingStore.isUniqueOpened"
-            :config="menuProp"
-            :theme="sideTheme"
+            :sidebar-theme="sidebarTheme"
             @select="handleSelect"
         />
     </div>
@@ -34,25 +37,11 @@ const isCollapsed = computed(() => {
 })
 
 const settingStore = useSettingStore()
-const sideTheme = computed(() => settingStore.sideTheme)
+const sidebarTheme = computed(() => settingStore.sidebarTheme)
 const userStore = useUserStore()
 
 const routes = computed(() => userStore.routes as RouteRecordRaw[])
 
-const sideStyle = computed(() => {
-    return sideTheme.value == 'dark'
-        ? {
-              '--side-dark-color': settingStore.sideDarkColor
-          }
-        : ''
-})
-const menuProp = computed(() => {
-    return {
-        backgroundColor: sideTheme.value == 'dark' ? settingStore.sideDarkColor : '',
-        textColor: sideTheme.value == 'dark' ? 'var(--el-color-white)' : '',
-        activeTextColor: sideTheme.value == 'dark' ? 'var(--el-color-white)' : ''
-    }
-})
 const handleSelect = () => {
     if (appStore.isMobile) {
         appStore.toggleCollapsed(true)
@@ -70,6 +59,10 @@ const handleSelect = () => {
     display: flex;
     flex-direction: column;
 
-    background-color: var(--side-dark-color, var(--el-bg-color));
+    background-color: var(--el-bg-color);
+
+    &.side-dark {
+        background-color: var(--side-dark-color);
+    }
 }
 </style>
