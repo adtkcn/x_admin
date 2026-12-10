@@ -29,6 +29,38 @@
     --el-box-shadow-lighter: 0px 0px 6px rgba(0, 0, 0, 0.72);
     --el-box-shadow-dark: 0px 16px 48px 16px rgba(0, 0, 0, 0.72), 0px 12px 32px #000000,
         0px 8px 16px -8px #000000 !important;
+
+    /* vxe-table / vxe-pc-ui 暗色主题 */
+    --vxe-ui-font-color: var(--el-text-color-regular);
+    --vxe-ui-font-lighten-color: var(--el-text-color-secondary);
+    --vxe-ui-font-darken-color: var(--el-text-color-placeholder);
+    --vxe-ui-font-disabled-color: var(--el-text-color-disabled);
+    --vxe-ui-font-primary-color: var(--el-color-primary);
+    --vxe-ui-font-tinge-color: var(--el-fill-color);
+
+    --vxe-ui-base-popup-border-color: var(--el-border-color);
+    --vxe-ui-base-popup-box-shadow: var(--el-box-shadow-light);
+    --vxe-ui-layout-background-color: var(--el-bg-color);
+
+    --vxe-ui-input-border-color: var(--el-border-color);
+    --vxe-ui-input-placeholder-color: var(--el-text-color-placeholder);
+    --vxe-ui-input-disabled-background-color: var(--el-fill-color-light);
+    --vxe-ui-loading-background-color: rgba(0, 0, 0, 0.6);
+
+    --vxe-ui-table-header-background-color: var(--el-bg-color);
+    --vxe-ui-table-border-color: var(--el-border-color-lighter);
+    --vxe-ui-table-row-hover-background-color: var(--el-fill-color-light);
+    --vxe-ui-table-row-striped-background-color: var(--el-fill-color-lighter);
+    --vxe-ui-table-row-hover-striped-background-color: var(--el-fill-color);
+    --vxe-ui-table-row-current-background-color: var(--el-fill-color-dark);
+    --vxe-ui-table-row-hover-current-background-color: var(--el-fill-color-darker);
+    --vxe-ui-table-row-radio-checked-background-color: var(--el-fill-color-dark);
+    --vxe-ui-table-row-hover-radio-checked-background-color: var(--el-fill-color);
+    --vxe-ui-table-row-checkbox-checked-background-color: var(--el-fill-color-dark);
+    --vxe-ui-table-row-hover-checkbox-checked-background-color: var(--el-fill-color);
+    --vxe-ui-table-column-to-row-background-color: var(--el-fill-color);
+    --vxe-ui-table-fixed-scrolling-box-shadow-color: rgba(0, 0, 0, 0.8);
+
     /* wangeditor主题 */
     --w-e-textarea-bg-color: var(--el-bg-color);
     --w-e-textarea-color: var(--el-text-color-primary);

@@ -18,7 +18,7 @@ defineOptions({
 .material-index {
     height: calc(100vh - 135px);
     overflow: hidden;
-    background-color: white;
+    background-color: var(--el-bg-color);
     padding: 0 5px 5px;
 }
 </style>

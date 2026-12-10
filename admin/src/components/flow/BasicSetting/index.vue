@@ -125,7 +125,6 @@ defineExpose({
 .setting-container {
     width: 600px;
     margin: auto;
-    background: #fff;
     padding: 16px;
 }
 </style>

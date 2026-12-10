@@ -249,7 +249,7 @@ defineExpose({
     border-left: 1px solid var(--el-border-color-lighter);
     padding-left: 12px;
     // 让时间线贴左，避免右侧留白过多
-    :deep(.el-timeline) {
+    .el-timeline {
         padding-left: 0;
     }
 }

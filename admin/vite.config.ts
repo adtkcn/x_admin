@@ -1,13 +1,17 @@
 import { fileURLToPath, URL } from 'url'
-import { defineConfig, loadEnv } from 'vite'
+
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 // import vueJsx from '@vitejs/plugin-vue-jsx'
 // import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import tailwindcss from '@tailwindcss/vite'
+import Icons from 'unplugin-icons/vite'
+import { FileSystemIconLoader } from 'unplugin-icons/loaders'
+
+import { createLocalIconsPlugin } from './local-icons-auto.ts'
 
 // import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 
 // import viteCompression from 'vite-plugin-compression'
 // import { visualizer } from 'rollup-plugin-visualizer'
@@ -16,6 +20,7 @@ import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd())
+    const iconsDir = fileURLToPath(new URL('./src/assets/icons', import.meta.url))
     console.log(env)
 
     return {
@@ -42,7 +47,9 @@ export default defineConfig(({ mode }) => {
             }
         },
         plugins: [
-            tailwindcss(),
+            tailwindcss({
+                optimize: { minify: false }
+            }),
             vue(),
 
             // vueJsx(),
@@ -60,10 +67,22 @@ export default defineConfig(({ mode }) => {
             // createStyleImportPlugin({
             //     resolves: [ElementPlusResolve()]
             // }),
-            createSvgIconsPlugin({
-                // 配置路劲在你的src里的svg存放文件
-                iconDirs: [fileURLToPath(new URL('./src/assets/icons', import.meta.url))],
-                symbolId: 'local-icon-[dir]-[name]'
+            createLocalIconsPlugin(iconsDir),
+            Icons({
+                compiler: 'vue3',
+                customCollections: {
+                    local: FileSystemIconLoader(iconsDir, (svg) =>
+                        svg
+                            .replace(/<svg\b/, '<svg fill="currentColor"')
+                            .replace(/\swidth="[^"]*"/, '')
+                            .replace(/\sheight="[^"]*"/, '')
+                    )
+                },
+                iconCustomizer(_collection, _icon, props) {
+                    props.width = '1em'
+                    props.height = '1em'
+                    props.fill = 'currentColor'
+                }
             })
             // viteCompression({
             //     algorithm: 'gzip'

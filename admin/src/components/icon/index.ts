@@ -1,6 +1,7 @@
 import * as ElementPlusIcons from '@element-plus/icons-vue'
-//@ts-ignore
-import localIconsName from 'virtual:svg-icons-names'
+import { localIconNames } from 'virtual:local-icons'
+
+export { localIcons } from 'virtual:local-icons'
 
 export const LOCAL_ICON_PREFIX = 'local-icon-'
 export const EL_ICON_PREFIX = 'el-icon-'
@@ -15,5 +16,5 @@ export function getElementPlusIconNames() {
     return elIconsName
 }
 export function getLocalIconNames() {
-    return localIconsName
+    return localIconNames
 }

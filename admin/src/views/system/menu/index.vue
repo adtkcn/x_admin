@@ -252,6 +252,6 @@ getLists()
 </script>
 <style scoped lang="scss">
 .menu-lists {
-    background-color: white;
+    background-color: var(--el-bg-color);
 }
 </style>
