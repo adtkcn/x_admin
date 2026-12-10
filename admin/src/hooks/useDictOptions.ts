@@ -2,6 +2,7 @@ import request from '@/utils/request'
 import { dictDataAll } from '@/api/setting/dict'
 import { reactive, toRaw } from 'vue'
 
+type PromiseFun = (...arg: any[]) => Promise<any>
 interface Options {
     [propName: string]: {
         api: PromiseFun
