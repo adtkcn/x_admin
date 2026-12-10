@@ -1,5 +1,4 @@
 <template>
-    <!-- v-loading="pager.loading" -->
     <div class="material" v-loading="pager.loading">
         <div class="material__left">
             <div class="flex-1 min-h-0">
@@ -98,23 +97,7 @@
             <div class="flex flex-col">
                 <div class="operate-btn flex">
                     <div class="flex-1"></div>
-                    <el-form ref="formRef" class="mb-[-20px]" :inline="true" label-position="right">
-                        <!-- <el-form-item class="w-[270px]">
-                            <el-select
-                                v-model="activeFileType"
-                                clearable
-                                :empty-values="[null, undefined]"
-                                @change="handleTabChange"
-                            >
-                                <el-option label="全部" value="" />
-                                <el-option
-                                    v-for="(item, index) in FileTabsMap"
-                                    :key="index"
-                                    :label="item.name"
-                                    :value="item.fileType"
-                                />
-                            </el-select>
-                        </el-form-item> -->
+                    <el-form class="mb-[-20px]" :inline="true" label-position="right">
                         <el-form-item>
                             <el-input
                                 placeholder="请输入名称"
@@ -168,14 +151,7 @@
                             </el-link>
                         </template>
                     </vxe-column>
-                    <vxe-column title="大小" field="size" width="120" v-if="mode == 'page'">
-                    </vxe-column>
-                    <!-- <vxe-column
-                        title="格式"
-                        field="ext"
-                        width="100"
-                        v-if="mode == 'page'"
-                    ></vxe-column> -->
+                    <vxe-column title="大小" field="size" width="120" v-if="mode == 'page'" />
 
                     <vxe-column
                         field="create_time"
@@ -201,12 +177,6 @@
                                     <el-link type="primary" link> 重命名 </el-link>
                                 </popover-input>
                             </div>
-                            <!-- <div class="inline-block mr-2">
-                                <el-link type="primary" link @click.stop="handlePreview(row.uri)">
-                                    查看
-                                </el-link>
-                            </div> -->
-
                             <div
                                 class="inline-block mr-2"
                                 v-perms="['admin:common:album:albumDel']"
@@ -271,15 +241,13 @@
 </template>
 
 <script lang="ts" setup>
-import { FileTabsMap } from '@/enums/fileEnums'
 import { onMounted, ref, watch, computed, defineAsyncComponent } from 'vue'
-import { FileExt } from '@/enums/fileEnums'
+import { FileExt, FileTabsMap } from '@/enums/fileEnums'
 
 import { useCate, useFile } from './hook'
 import { albumAddFromFile } from '@/api/file'
 import feedback from '@/utils/feedback'
 import FileItem from './file.vue'
-// import Preview from './preview.vue'
 const Preview = defineAsyncComponent(() => import('./preview.vue'))
 const props = defineProps({
     limit: {
@@ -300,7 +268,6 @@ const props = defineProps({
     }
 })
 const emit = defineEmits(['change'])
-// const { limit } = toRefs(props)
 
 const previewUrl = ref('')
 const showPreview = ref(false)
@@ -338,29 +305,21 @@ const {
     pager,
     fileParams,
     select,
-    isCheckAll,
-    isIndeterminate,
     getFileList,
     refresh,
     batchFileDelete,
     batchFileMove,
-
     clearSelect,
     cancelSelect,
-
     selectItems,
     handleFileRename
 } = useFile(cateId, listExt, props.limit, props.pageSize)
 const handleTabChange = () => {
-    // activeFileType.value = tab
-    console.log('handleTabChange', activeFileType.value)
-
     getFileList()
 }
 const getData = async () => {
     try {
         await getCateLists()
-        treeRef.value?.setCurrentKey(cateId.value)
         getFileList()
     } catch (error) {
         console.error('素材分类获取失败:', error)
@@ -403,27 +362,13 @@ watch(
     select,
     (val: any[]) => {
         emit('change', val)
-        if (val.length == pager.lists.length && val.length !== 0) {
-            isIndeterminate.value = false
-            isCheckAll.value = true
-            return
-        }
-        if (val.length > 0) {
-            isIndeterminate.value = true
-        } else {
-            isCheckAll.value = false
-            isIndeterminate.value = false
-        }
     },
     {
         deep: true
     }
 )
 
-onMounted(() => {
-    // props.mode == 'page' && getData()
-    getData()
-})
+onMounted(getData)
 
 defineExpose({
     clearSelect,
@@ -433,63 +378,34 @@ defineExpose({
 
 <style scoped lang="scss">
 .material {
-    height: 100%;
-    min-height: 0px;
     display: flex;
-    flex: 1 1 0%;
-    &__left {
-        border-right-width: 1px;
-        border-color: var(--el-border-color);
-        display: flex;
-        flex-direction: column;
-        width: 200px;
-        :deep(.el-tree-node__content) {
-            height: 36px;
-        }
-    }
-    &__center {
-        flex: 1;
-        min-width: 0;
-        min-height: 0;
-        padding: 16px 16px 0;
-        width: 100%;
-        .list-icon {
-            border-radius: 3px;
-            display: flex;
-            padding: 5px;
-            cursor: pointer;
-            &.select {
-                color: var(--el-color-primary);
-                background-color: var(--el-color-primary-light-8);
-            }
-        }
-        .file-list {
-            .file-item-wrap {
-                margin-right: 16px;
-                line-height: 1.3;
-                cursor: pointer;
-                .item-selected {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 4px;
-                    background-color: rgba(0, 0, 0, 0.5);
-                    box-sizing: border-box;
-                }
-                .operation-btns {
-                    height: 28px;
-                    visibility: hidden;
-                }
-                &:hover .operation-btns {
-                    visibility: visible;
-                }
-            }
-        }
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+}
+
+.material__left {
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    margin-right: 12px;
+    background-color: var(--el-bg-color);
+}
+
+.material__left :deep(.el-tree-node__content) {
+    height: 36px;
+}
+
+.material__center {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 16px 16px 0;
+    background-color: var(--el-bg-color);
+
+    .material-center__footer {
+        padding: 5px 0;
+        // border-top: 1px solid #ccc;
     }
 }
 </style>
