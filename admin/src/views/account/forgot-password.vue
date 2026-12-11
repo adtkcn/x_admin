@@ -35,7 +35,7 @@
                                 :loading="isLockSend"
                                 :disabled="countdown > 0"
                                 class="w-full"
-                                @click="lockSendCode"
+                                @click="handleSendClick"
                             >
                                 {{ countdown > 0 ? `重新发送(${countdown}s)` : '发送验证码' }}
                             </el-button>
@@ -96,6 +96,14 @@
                     <div class="mt-5 text-center">
                         <el-button link type="primary" @click="goLogin">返回登录</el-button>
                     </div>
+
+                    <Verify
+                        mode="pop"
+                        :captcha-type="captchaType"
+                        :imgSize="{ width: 400, height: 200 }"
+                        ref="verifyRef"
+                        @success="handleCaptchaSuccess"
+                    ></Verify>
                 </div>
             </div>
         </div>
@@ -104,23 +112,35 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, computed, onUnmounted } from 'vue'
+import { ref, reactive, computed, onUnmounted, defineAsyncComponent, useTemplateRef } from 'vue'
 import type { FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import LayoutFooter from '@/layout/components/footer.vue'
 import ImageContain from '@/components/image-contain/index.vue'
 import useAppStore from '@/stores/modules/app'
 import { forgotPwdSendCode, forgotPwdReset } from '@/api/system/user'
+import type { type_forgot_pwd_send_code } from '@/api/system/user'
 import { encryptPassword } from '@/utils/util'
 import { PageEnum } from '@/enums/pageEnum'
 import { useRouter } from 'vue-router'
 import { useLockFn } from '@/hooks/useLockFn'
 
+type ForgotPwdCaptcha = Omit<type_forgot_pwd_send_code, 'email'>
+
+const Verify = defineAsyncComponent(() => import('@/components/verify/Verify.vue'))
+
 const formRef = ref<FormInstance>()
+const verifyRef = useTemplateRef<InstanceType<typeof Verify>>('verifyRef')
 const passwordRef = ref()
 const appStore = useAppStore()
 const router = useRouter()
 const config = computed(() => appStore.config)
+
+type CaptchaType = 'blockPuzzle' | 'clickWord'
+const captchaType = ref<CaptchaType>('blockPuzzle')
+const randomCaptchaType = () => {
+    captchaType.value = Math.random() < 0.5 ? 'blockPuzzle' : 'clickWord'
+}
 
 // 步骤：1=输入邮箱发验证码，2=输入验证码+新密码
 const step = ref(1)
@@ -181,10 +201,20 @@ const rules = computed(() => {
     }
 })
 
-// 发送验证码
-const handleSendCode = async () => {
+// 点击发送：先校验邮箱，再弹出验证码
+const handleSendClick = async () => {
     await formRef.value?.validate()
-    await forgotPwdSendCode({ email: formData.email })
+    randomCaptchaType()
+    verifyRef.value?.show()
+}
+
+// 验证码通过后发送邮件
+const handleCaptchaSuccess = (captcha: Record<string, any>) => {
+    lockSendCode(captcha as ForgotPwdCaptcha).catch(() => {})
+}
+
+const handleSendCode = async (captcha: ForgotPwdCaptcha) => {
+    await forgotPwdSendCode({ email: formData.email, ...captcha })
     step.value = 2
     startCountdown()
 }

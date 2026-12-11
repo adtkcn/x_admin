@@ -73,8 +73,16 @@ export function sendEmailCode(data: { email: string }) {
     return request.post({ url: '/system/admin/sendEmailCode', data })
 }
 
+// 忘记密码-发送验证码参数
+export type type_forgot_pwd_send_code = {
+    email: string
+    captchaType: 'blockPuzzle' | 'clickWord'
+    pointJson: string
+    token: string
+}
+
 // 忘记密码-发送验证码
-export function forgotPwdSendCode(data: { email: string }) {
+export function forgotPwdSendCode(data: type_forgot_pwd_send_code) {
     return request.post({ url: '/system/forgot-pwd/send-code', data })
 }
 
