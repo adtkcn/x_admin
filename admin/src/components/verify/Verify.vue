@@ -89,7 +89,7 @@ const props = defineProps({
     },
     blockSize: {
         type: Object as PropType<BlockSize>,
-        default: (): BlockSize => ({ width: 47, height: 47 })
+        default: (): BlockSize => ({ width: 47, height: 36 })
     }
 })
 

@@ -67,7 +67,7 @@
 
                     <Verify
                         mode="pop"
-                        captchaType="blockPuzzle"
+                        :captcha-type="captchaType"
                         :imgSize="{ width: 400, height: 200 }"
                         ref="verifyRef"
                         @success="handleCaptchaSuccess"
@@ -80,7 +80,7 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, reactive, useTemplateRef, defineAsyncComponent } from 'vue'
+import { computed, reactive, ref, useTemplateRef, defineAsyncComponent } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { FormInstance } from 'element-plus'
 import LayoutFooter from '@/layout/components/footer.vue'
@@ -110,14 +110,21 @@ const formData = reactive({
     password: ''
 })
 
+type CaptchaType = 'blockPuzzle' | 'clickWord'
+const captchaType = ref<CaptchaType>('blockPuzzle')
+const randomCaptchaType = () => {
+    captchaType.value = Math.random() < 0.5 ? 'blockPuzzle' : 'clickWord'
+}
+
 const rules = {
     email: [{ required: true, message: '请输入邮箱', trigger: ['blur'] }],
     password: [{ required: true, message: '请输入密码', trigger: ['blur'] }]
 }
 
-// 点击登录：先校验表单，通过后再弹出验证码
+// 点击登录：先校验表单，通过后随机验证码类型再弹出
 const handleLoginClick = async () => {
     await formRef.value?.validate()
+    randomCaptchaType()
     verifyRef.value?.show()
 }
 
