@@ -46,7 +46,10 @@
                         </el-form-item>
                     </el-form>
 
-                    <div class="mt-1 mb-3 text-gray-400 cursor-pointer select-none" @click="handleFillTestAccount">
+                    <div
+                        class="mt-1 mb-3 text-gray-400 cursor-pointer select-none"
+                        @click="handleFillTestAccount"
+                    >
                         测试账号：x@qq.com / 123456
                     </div>
                     <el-button
@@ -62,10 +65,9 @@
                         <el-button link type="primary" @click="goForgotPwd">忘记密码？</el-button>
                     </div>
 
-
                     <Verify
                         mode="pop"
-                        captchaType="clickWord"
+                        captchaType="blockPuzzle"
                         :imgSize="{ width: 400, height: 200 }"
                         ref="verifyRef"
                         @success="handleCaptchaSuccess"
@@ -150,11 +152,11 @@ const goForgotPwd = () => {
 
 <style lang="scss" scoped>
 .login {
-    background-color: #f8f8f8;
+    background-color: var(--el-bg-color-page);
     background-repeat: no-repeat;
     background-size: cover;
     height: 100vh;
-    background-image: url(./images/login_bg.png);
+    // background-image: url(./images/login_bg.png);
 
     .login-card {
         height: 400px;

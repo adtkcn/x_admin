@@ -212,7 +212,7 @@ const goLogin = () => {
 
 <style lang="scss" scoped>
 .forgot-wd {
-    background-color: #f8f8f8;
+    background-color: var(--el-bg-color-page);
     background-repeat: no-repeat;
     background-size: cover;
     height: 100vh;
