@@ -56,11 +56,11 @@ func (lh LoginHandler) Logout(c *gin.Context) {
 // @Summary		忘记密码-发送验证码
 // @Description	向注册邮箱发送密码重置验证码
 // @Tags			system_login-登录
-// @Param			email		body	string				true	"注册邮箱"
-// @Param			token		body	string				true	"验证码token"
-// @Param			pointJson	body	string				false	"点选坐标"
-// @Param			captchaType	body	string				true	"验证码类型"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			email		body		string				true	"注册邮箱"
+// @Param			token		body		string				true	"验证码token"
+// @Param			pointJson	body		string				false	"点选坐标"
+// @Param			captchaType	body		string				true	"验证码类型"
+// @Success		200			{object}	response.Response	"成功"
 // @Router			/api/admin/system/forgot-pwd/send-code [post]
 func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
 	var params common_schema.ClientParams

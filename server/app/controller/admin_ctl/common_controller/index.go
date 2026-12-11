@@ -58,7 +58,7 @@ func (ih *IndexHandler) Console(c *gin.Context) {
 // @Summary		在线人数趋势
 // @Description	获取在线人数曲线初始数据（后续增量由 WS 推送）
 // @Tags			common_index-首页
-// @Param			token	header		string		true	"token"
+// @Param			token	header		string				true	"token"
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/index/online-trend [get]
 func (ih *IndexHandler) OnlineTrend(c *gin.Context) {

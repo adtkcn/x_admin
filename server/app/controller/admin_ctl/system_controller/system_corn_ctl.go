@@ -24,19 +24,19 @@ type SystemCornHandler struct {
 // @Summary	定时任务列表
 // @Tags		system_corn-定时任务
 // @Produce	json
-// @Param		token				header		string																		true	"token"
-// @Param		pageNo				query		int																			true	"页码"
-// @Param		pageSize			query		int																			true	"每页数量"
-// @Param		task_name			query		string																		false	"任务名称"
-// @Param		task_code			query		string																		false	"任务编码"
-// @Param		corn_expr			query		string																		false	"corn表达式"
-// @Param		status				query		number																		false	"状态"
-// @Param		created_by			query		string																		false	"创建人"
-// @Param		nickname			query		string																		false	"创建人名称"
-// @Param		create_time_start	query		string																		false	"创建时间"
-// @Param		create_time_end		query		string																		false	"创建时间"
-// @Param		update_time_start	query		string																		false	"更新时间"
-// @Param		update_time_end		query		string																		false	"更新时间"
+// @Param		token				header		string																			true	"token"
+// @Param		pageNo				query		int																				true	"页码"
+// @Param		pageSize			query		int																				true	"每页数量"
+// @Param		task_name			query		string																			false	"任务名称"
+// @Param		task_code			query		string																			false	"任务编码"
+// @Param		corn_expr			query		string																			false	"corn表达式"
+// @Param		status				query		number																			false	"状态"
+// @Param		created_by			query		string																			false	"创建人"
+// @Param		nickname			query		string																			false	"创建人名称"
+// @Param		create_time_start	query		string																			false	"创建时间"
+// @Param		create_time_end		query		string																			false	"创建时间"
+// @Param		update_time_start	query		string																			false	"更新时间"
+// @Param		update_time_end		query		string																			false	"更新时间"
 //
 // @Success	200					{object}	response.Response{data=response.PageResp{lists=[]system_schema.SystemCornResp}}	"成功"
 // @Router		/api/admin/system_corn/list [get]
@@ -56,17 +56,17 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 // @Summary	定时任务列表-所有
 // @Tags		system_corn-定时任务
 // @Produce	json
-// @Param		token				header		string											true	"token"
-// @Param		task_name			query		string											false	"任务名称"
-// @Param		task_code			query		string											false	"任务编码"
-// @Param		corn_expr			query		string											false	"corn表达式"
-// @Param		status				query		number											false	"状态"
-// @Param		created_by			query		string											false	"创建人"
-// @Param		nickname			query		string											false	"创建人名称"
-// @Param		create_time_start	query		string											false	"创建时间"
-// @Param		create_time_end		query		string											false	"创建时间"
-// @Param		update_time_start	query		string											false	"更新时间"
-// @Param		update_time_end		query		string											false	"更新时间"
+// @Param		token				header		string													true	"token"
+// @Param		task_name			query		string													false	"任务名称"
+// @Param		task_code			query		string													false	"任务编码"
+// @Param		corn_expr			query		string													false	"corn表达式"
+// @Param		status				query		number													false	"状态"
+// @Param		created_by			query		string													false	"创建人"
+// @Param		nickname			query		string													false	"创建人名称"
+// @Param		create_time_start	query		string													false	"创建时间"
+// @Param		create_time_end		query		string													false	"创建时间"
+// @Param		update_time_start	query		string													false	"更新时间"
+// @Param		update_time_end		query		string													false	"更新时间"
 // @Success	200					{object}	response.Response{data=[]system_schema.SystemCornResp}	"成功"
 // @Router		/api/admin/system_corn/list_all [get]
 func (hd *SystemCornHandler) ListAll(c *gin.Context) {
@@ -81,8 +81,8 @@ func (hd *SystemCornHandler) ListAll(c *gin.Context) {
 // @Summary	定时任务详情
 // @Tags		system_corn-定时任务
 // @Produce	json
-// @Param		token	header		string											true	"token"
-// @Param		id		query		string											false	"taskid"
+// @Param		token	header		string													true	"token"
+// @Param		id		query		string													false	"taskid"
 // @Success	200		{object}	response.Response{data=system_schema.SystemCornResp}	"成功"
 // @Router		/api/admin/system_corn/detail [get]
 func (hd *SystemCornHandler) Detail(c *gin.Context) {
