@@ -13,7 +13,9 @@ import { createLocalIconsPlugin } from './local-icons-auto.ts'
 
 // import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-// import viteCompression from 'vite-plugin-compression'
+const videoJsElements = new Set(['video-player', 'video-skin'])
+
+import viteCompression from 'vite-plugin-compression'
 // import { visualizer } from 'rollup-plugin-visualizer'
 
 // https://vitejs.dev/config/
@@ -50,7 +52,14 @@ export default defineConfig(({ mode }) => {
             tailwindcss({
                 optimize: { minify: false }
             }),
-            vue(),
+            vue({
+                template: {
+                    compilerOptions: {
+                        // 不要解析这些标签为 Vue 组件
+                        isCustomElement: (tag: string) => videoJsElements.has(tag)
+                    }
+                }
+            }),
 
             // vueJsx(),
             // AutoImport({
@@ -61,7 +70,9 @@ export default defineConfig(({ mode }) => {
             //     }
             // }),
             Components({
-                directoryAsNamespace: true
+                directoryAsNamespace: true,
+                // 排除 video-player 目录下的文件
+                globsExclude: ['**/video-player/**']
                 // resolvers: [ElementPlusResolver()]
             }),
             // createStyleImportPlugin({

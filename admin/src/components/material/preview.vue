@@ -10,7 +10,7 @@
         </div>
         <div v-else>
             <el-dialog v-model="visible" width="900px" title="文件预览" :before-close="handleClose">
-                <video-player
+                <VideoPlayerView
                     v-if="fileType == 'video' || fileType == 'audio'"
                     ref="playerRef"
                     :src="url"
@@ -32,6 +32,7 @@
 <script lang="ts" setup>
 import { ref, useTemplateRef, watch, computed, nextTick } from 'vue'
 import { GetFileType } from '@/enums/fileEnums'
+import VideoPlayerView from '@/components/video-player/index.vue'
 
 const props = defineProps({
     modelValue: {
