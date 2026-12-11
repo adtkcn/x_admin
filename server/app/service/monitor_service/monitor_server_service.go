@@ -3,6 +3,7 @@ package monitor_service
 import (
 	"encoding/json/v2"
 	"errors"
+	"sync"
 	"time"
 	"x_admin/core"
 	"x_admin/util"
@@ -28,22 +29,53 @@ type monitorServerService struct {
 	CacheUtil util.CacheUtil
 }
 
-// CollectAndPushServerInfo 收集服务器信息并推送到Redis,通过定时任务调用
+// CollectAndPushServerInfo 收集服务器信息并推送到Redis,通过定时任务调用。
+// 五项采集互不依赖，并行执行以缩短单次任务耗时。
 func (service *monitorServerService) CollectAndPushServerInfo() error {
-	var sys = util.ServerUtil.GetSysInfo()
-	var computerIp = sys["computerIp"].(string)
+	var (
+		sys, cpuInfo, memInfo, diskInfo, goInfo map[string]any
+		wg                                      sync.WaitGroup
+	)
+
+	wg.Add(5)
+	go func() {
+		defer wg.Done()
+		sys = util.ServerUtil.GetSysInfo()
+	}()
+	go func() {
+		defer wg.Done()
+		cpuInfo = util.ServerUtil.GetCpuInfo()
+	}()
+	go func() {
+		defer wg.Done()
+		memInfo = util.ServerUtil.GetMemInfo()
+	}()
+	go func() {
+		defer wg.Done()
+		diskInfo = util.ServerUtil.GetDiskInfo()
+	}()
+	go func() {
+		defer wg.Done()
+		goInfo = util.ServerUtil.GetGoInfo()
+	}()
+	wg.Wait()
+
+	computerIP, _ := sys["computerIp"].(string)
+	if computerIP == "" {
+		return errors.New("获取服务器出口IP失败")
+	}
 
 	serverInfo := map[string]any{
-		"cpu":       util.ServerUtil.GetCpuInfo(),
-		"mem":       util.ServerUtil.GetMemInfo(),
+		"cpu":       cpuInfo,
+		"mem":       memInfo,
 		"sys":       sys,
-		"disk":      util.ServerUtil.GetDiskInfo(),
-		"go":        util.ServerUtil.GetGoInfo(),
+		"disk":      diskInfo,
+		"go":        goInfo,
 		"timestamp": time.Now().Unix(),
 	}
 
 	// 通过 CacheUtil 写入单台机器的监控信息,移除旧的独立 :ips 集合。
-	if !service.CacheUtil.SetCache(computerIp, serverInfo) {
+	if !service.CacheUtil.SetCache(computerIP, serverInfo) {
 		return errors.New("写入服务器监控信息失败")
 	}
 	return nil

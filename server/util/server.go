@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"x_admin/config"
 	"x_admin/core"
@@ -23,6 +24,42 @@ var ServerUtil = serverUtil{}
 
 // serverUtil 服务器信息获取工具
 type serverUtil struct{}
+
+var (
+	coresOnce    sync.Once
+	logicalCores int
+
+	samplerOnce sync.Once
+	cpuMu       sync.RWMutex
+	cpuUsage    float64
+)
+
+// startCpuSampler 启动一次后台 CPU 采样：每秒非阻塞取一次增量，
+// 避免监控任务里用 cpu.Percent(time.Second) 同步等待一整秒。
+func startCpuSampler() {
+	samplerOnce.Do(func() {
+		// 首次调用只建立基线，返回值无参考意义
+		_, _ = cpu.Percent(0, false)
+		go func() {
+			ticker := time.NewTicker(time.Second)
+			defer ticker.Stop()
+			for range ticker.C {
+				percentages, err := cpu.Percent(0, false)
+				if err != nil {
+					core.Logger.Debugf("后台采集 CPU 使用率失败: %v", err)
+					continue
+				}
+				if len(percentages) == 0 {
+					continue
+				}
+				usage := ToolsUtil.Round(percentages[0], 2)
+				cpuMu.Lock()
+				cpuUsage = usage
+				cpuMu.Unlock()
+			}
+		}()
+	})
+}
 
 // GetFmtSize 按照正确的格式缩放字节
 func (su serverUtil) GetFmtSize(data uint64) string {
@@ -53,26 +90,24 @@ func (su serverUtil) GetFmtTime(ms int64) (res string) {
 	return res
 }
 
-// GetCpuInfo 获取CPU信息（核心数 + 使用率）
-func (su serverUtil) GetCpuInfo() (data map[string]any) {
-	// 返回系统中物理或逻辑核心的数量
-	cnt, err := cpu.Counts(true)
-	if err != nil {
-		core.Logger.Errorf("GetCpuInfo Counts err: err=[%+v]", err)
-		return data
-	}
-	// cpu.Percent 阻塞采样 interval 获取 CPU 整体使用率（百分比，0-100）
-	percentages, err := cpu.Percent(time.Second, false)
-	if err != nil {
-		core.Logger.Errorf("GetCpuInfo Percent err: err=[%+v]", err)
-		return data
-	}
-	usage := 0.0
-	if len(percentages) > 0 {
-		usage = ToolsUtil.Round(percentages[0], 2)
-	}
+// GetCpuInfo 获取CPU信息（逻辑核心数 + 最近一秒的使用率），直接读后台采样缓存，不阻塞调用方。
+func (su serverUtil) GetCpuInfo() map[string]any {
+	coresOnce.Do(func() {
+		cnt, err := cpu.Counts(true)
+		if err != nil {
+			core.Logger.Errorf("GetCpuInfo Counts err: err=[%+v]", err)
+			return
+		}
+		logicalCores = cnt
+	})
+	startCpuSampler()
+
+	cpuMu.RLock()
+	usage := cpuUsage
+	cpuMu.RUnlock()
+
 	return map[string]any{
-		"cpu_num": cnt,
+		"cpu_num": logicalCores,
 		"usage":   usage,
 	}
 }

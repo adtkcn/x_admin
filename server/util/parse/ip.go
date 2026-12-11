@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net"
 	"strings"
+	"sync"
 	"x_admin/core"
 
 	"github.com/lionsoul2014/ip2region/binding/golang/service"
@@ -30,15 +31,26 @@ type Region struct {
 	Operator string
 }
 
-// GetHostIp 获取本地主机出口 IP
+var (
+	hostIPMu sync.Mutex
+	hostIP   string
+)
+
+// GetHostIp 获取本地主机出口 IP，结果缓存复用；失败时不缓存，下次调用可重试。
 func GetHostIp() string {
+	hostIPMu.Lock()
+	defer hostIPMu.Unlock()
+
+	if hostIP != "" {
+		return hostIP
+	}
 	conn, err := net.Dial("udp", "114.114.114.114:80")
 	if err != nil {
 		return ""
 	}
 	defer conn.Close()
-	localAddr := conn.LocalAddr().(*net.UDPAddr)
-	return localAddr.IP.String()
+	hostIP = conn.LocalAddr().(*net.UDPAddr).IP.String()
+	return hostIP
 }
 
 // ParseRegion 解析 IP 归属地，查询失败或库未就绪时返回空 Region
