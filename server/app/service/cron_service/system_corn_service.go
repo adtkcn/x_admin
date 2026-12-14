@@ -1,4 +1,4 @@
-package corn_service
+package cron_service
 
 import (
 	"x_admin/app/model/system_model"
@@ -13,6 +13,19 @@ import (
 	"github.com/adtkcn/x_null"
 	"gorm.io/gorm"
 )
+
+// BusEvtTaskChanged 定时任务变更事件：增删改后广播，cron 包订阅后即时重载动态任务。
+const BusEvtTaskChanged = "cron.task.changed"
+
+// emitTaskChanged 广播任务变更；Emit 未初始化时静默（如单测环境）。
+func emitTaskChanged(id string) {
+	if core.Emit == nil {
+		return
+	}
+	if err := core.Emit.Emit(BusEvtTaskChanged, []byte(id)); err != nil {
+		core.Logger.Errorf("[cron-bus] 广播任务变更失败 id=%s err=%v", id, err)
+	}
+}
 
 var SystemCornService = NewSystemCornService()
 
@@ -144,6 +157,7 @@ func (service systemCornService) Add(addReq system_schema.SystemCornAddReq, admi
 	}
 	service.CacheUtil.SetCache(obj.Id, obj)
 	createId = obj.Id
+	emitTaskChanged(obj.Id)
 	return
 }
 
@@ -157,6 +171,7 @@ func (service systemCornService) Edit(editReq system_schema.SystemCornEditReq) (
 	}
 
 	service.CacheUtil.RemoveCache(editReq.Id)
+	emitTaskChanged(editReq.Id)
 	return
 }
 
@@ -174,6 +189,9 @@ func (service systemCornService) Del(Id string) (e error) {
 	err = service.db.Save(&obj).Error
 	e = response.CheckErr(err, "删除失败")
 	service.CacheUtil.RemoveCache(obj.Id)
+	if e == nil {
+		emitTaskChanged(obj.Id)
+	}
 	return
 }
 
@@ -186,6 +204,7 @@ func (service systemCornService) DelBatch(Ids []string) (e error) {
 	}
 	// 删除缓存
 	service.CacheUtil.RemoveCache(Ids...)
+	emitTaskChanged("")
 	return nil
 }
 
@@ -226,18 +245,8 @@ func (service systemCornService) ImportFile(importReq []system_schema.SystemCorn
 	convert_util.Copy(&importData, importReq)
 	err := service.db.Create(&importData).Error
 	e = response.CheckErr(err, "添加失败")
-	return e
-}
-
-// 获取任务列表
-func (service systemCornService) GetTaskList() (list []map[string]any) {
-	// var list []map[string]any
-	for _, task := range TaskInfoList {
-		list = append(list, map[string]any{
-			"lock_ttl":  task.LockTTL,
-			"task_code": task.TaskCode,
-			"task_desc": task.TaskDesc,
-		})
+	if e == nil {
+		emitTaskChanged("")
 	}
-	return list
+	return e
 }

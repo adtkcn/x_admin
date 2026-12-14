@@ -4,8 +4,9 @@ import (
 	"fmt"
 	"strings"
 	"time"
+	"x_admin/app/cron"
 	"x_admin/app/schema/system_schema"
-	"x_admin/app/service/corn_service"
+	"x_admin/app/service/cron_service"
 
 	"x_admin/config"
 	"x_admin/core/request"
@@ -49,7 +50,7 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := corn_service.SystemCornService.List(page, listReq)
+	res, err := cron_service.SystemCornService.List(page, listReq)
 	response.JSON(c, res, err)
 }
 
@@ -74,7 +75,7 @@ func (hd *SystemCornHandler) ListAll(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := corn_service.SystemCornService.ListAll(listReq)
+	res, err := cron_service.SystemCornService.ListAll(listReq)
 	response.JSON(c, res, err)
 }
 
@@ -91,7 +92,7 @@ func (hd *SystemCornHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do(fmt.Sprintf("SystemCorn:Detail:%v", detailReq.Id), func() (any, error) {
-		v, err := corn_service.SystemCornService.Detail(detailReq.Id)
+		v, err := cron_service.SystemCornService.Detail(detailReq.Id)
 		return v, err
 	})
 
@@ -114,7 +115,7 @@ func (hd *SystemCornHandler) Add(c *gin.Context) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
-	createId, e := corn_service.SystemCornService.Add(addReq, adminId)
+	createId, e := cron_service.SystemCornService.Add(addReq, adminId)
 	response.JSON(c, createId, e)
 }
 
@@ -134,7 +135,7 @@ func (hd *SystemCornHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, editReq.Id, corn_service.SystemCornService.Edit(editReq))
+	response.JSON(c, editReq.Id, cron_service.SystemCornService.Edit(editReq))
 }
 
 // @Summary	定时任务删除
@@ -149,7 +150,7 @@ func (hd *SystemCornHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, corn_service.SystemCornService.Del(delReq.Id))
+	response.JSON(c, nil, cron_service.SystemCornService.Del(delReq.Id))
 }
 
 // @Summary	定时任务删除-批量
@@ -171,7 +172,7 @@ func (hd *SystemCornHandler) DelBatch(c *gin.Context) {
 	}
 	var ids = strings.Split(delReq.Ids, ",")
 
-	response.JSON(c, nil, corn_service.SystemCornService.DelBatch(ids))
+	response.JSON(c, nil, cron_service.SystemCornService.DelBatch(ids))
 }
 
 // @Summary	定时任务导出
@@ -196,12 +197,12 @@ func (hd *SystemCornHandler) ExportFile(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := corn_service.SystemCornService.ExportFile(listReq)
+	res, err := cron_service.SystemCornService.ExportFile(listReq)
 	if err != nil {
 		response.Fail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
-	f, err := excel_util.Export(res, corn_service.SystemCornService.GetExcelCol(), "Sheet1", "定时任务")
+	f, err := excel_util.Export(res, cron_service.SystemCornService.GetExcelCol(), "Sheet1", "定时任务")
 	if err != nil {
 		response.Fail(c, response.CheckErr(err, "导出失败"))
 		return
@@ -224,13 +225,13 @@ func (hd *SystemCornHandler) ImportFile(c *gin.Context) {
 	}
 	defer file.Close()
 	importList := []system_schema.SystemCornResp{}
-	err = excel_util.GetExcelData(file, &importList, corn_service.SystemCornService.GetExcelCol())
+	err = excel_util.GetExcelData(file, &importList, cron_service.SystemCornService.GetExcelCol())
 	if err != nil {
 		response.Fail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
-	err = corn_service.SystemCornService.ImportFile(importList)
+	err = cron_service.SystemCornService.ImportFile(importList)
 	response.JSON(c, nil, err)
 }
 
@@ -241,6 +242,6 @@ func (hd *SystemCornHandler) ImportFile(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/system_corn/getTaskList [get]
 func (hd *SystemCornHandler) GetTaskList(c *gin.Context) {
-	var taskList = corn_service.SystemCornService.GetTaskList()
+	var taskList = cron.GetTaskList()
 	response.JSON(c, taskList, nil)
 }

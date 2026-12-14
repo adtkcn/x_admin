@@ -27,7 +27,7 @@ type LogConfigStruct struct {
 }
 
 var LogConfig = LogConfigStruct{
-	Level:         "debug",
+	Level:         "info",
 	EnableConsole: true,
 	EnableFile:    true,
 	Filename:      "./logs/like-admin.log",

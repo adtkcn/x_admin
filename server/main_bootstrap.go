@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	app_corn "x_admin/app/corn"
+	app_cron "x_admin/app/cron"
 	ad_model "x_admin/app/model/ad_model"
 	fabu_model "x_admin/app/model/fabu_model"
 	iot_model "x_admin/app/model/iot_model"
@@ -42,6 +42,9 @@ func bootstrap(ctx context.Context) error {
 	pipeline.RecoverAlertRuntime()
 
 	queue.Start(ctx)
+
+	// 依赖（DB/Redis/队列）就绪后显式启动定时任务调度器。
+	app_cron.StartAll()
 
 	return nil
 }
@@ -118,7 +121,6 @@ func serveUntilStop(server *http.Server, ctx context.Context, stop context.Cance
 		core.Logger.Infof("收到关闭信号，开始优雅关闭...")
 		// 取消根 ctx（队列 worker / ASR588 监听器退出）+ 停止 cron 调度。
 		stop()
-		app_corn.FixedTasks.Stop()
-		app_corn.DynamicTasks.Stop()
+		app_cron.StopAll()
 	}
 }
