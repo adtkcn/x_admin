@@ -8,10 +8,10 @@ import (
 	"x_admin/core/queue_delay"
 )
 
-// Queue 基础全局队列实例，基于 Redis 配置在包初始化时自动创建。
+// Queue 基础全局队列实例，使用队列专用 Redis 连接池，避免长连接 BLPOP 挤占业务请求连接。
 // 业务层（如 app/task）直接复用，无需自行构造 Queue。
 var Queue = func() queue.Queue {
-	q, err := queue.NewRedisQueue(Redis, "queue:")
+	q, err := queue.NewRedisQueue(QueueRedis, "queue:")
 
 	if err != nil {
 		log.Fatalf("init default queue error: %v", err)
@@ -22,7 +22,7 @@ var Queue = func() queue.Queue {
 // QueueDelay 全局延迟投递队列实例，与 Queue 独立，基于 Redis ZSET 到期轮询。
 // 业务层用于定时/延迟消息（如订单超时关闭、延时通知）。
 var QueueDelay = func() queue_delay.DelayedQueue {
-	q, err := queue_delay.NewRedisDelayedQueue(Redis, "queue_delay:")
+	q, err := queue_delay.NewRedisDelayedQueue(QueueRedis, "queue_delay:")
 
 	if err != nil {
 		log.Fatalf("init default queue_delay error: %v", err)
@@ -37,7 +37,7 @@ var QueueDelay = func() queue_delay.DelayedQueue {
 // 与 Queue 的分工：Queue 是竞争消费（只看吞吐、不管顺序），OrderedQueue 是分片消费（同键有序）。
 // 设备报文处理走本队列，其余异步任务仍走 Queue。
 var OrderedQueue = func() ordered_queue.OrderedQueue {
-	q, err := ordered_queue.NewRedisOrderedQueue(Redis, "oqueue:", 16)
+	q, err := ordered_queue.NewRedisOrderedQueue(QueueRedis, "oqueue:", 16)
 	if err != nil {
 		log.Fatalf("init ordered queue error: %v", err)
 	}

@@ -58,6 +58,12 @@ func gracefulClose(server *http.Server) {
 			core.Logger.Errorf("有序队列关闭失败: %v", err)
 		}
 	}
+	// 队列消费者专用连接池最后关闭：普通命令仍走 core.Redis，互不影响。
+	if core.QueueRedis != nil {
+		if err := core.QueueRedis.Close(); err != nil {
+			core.Logger.Errorf("队列 Redis 连接关闭失败: %v", err)
+		}
+	}
 
 	// 3.5) 队列已停生产、数据库未关：把时序批写缓冲里剩余数据同步落库，避免退出丢最后一批
 	pipeline.StopSink()
