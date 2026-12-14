@@ -169,7 +169,7 @@ type ProductModel struct {
 
 // CachedProductModel 取产品引用的规则链ID与物模型白名单，供处理层逐报文执行规则链。
 // 三级读缓存：本进程内存（TTL=LocalCacheTTL）→ Redis（TTL=ThingCacheTTL）→ DB。
-// 管理端编辑/删除产品后，InvalidateProductCache 会同时删 Redis 并经 core.IotBus 广播，
+// 管理端编辑/删除产品后，InvalidateProductCache 会同时删 Redis 并经 core.Emit 广播，
 // 各实例仅清本内存即可下一报文重新回源；库侧不存在时返回零值（处理层按“未配置”丢弃上报）。
 func (s deviceService) CachedProductModel(productId string) ProductModel {
 	if productId == "" {

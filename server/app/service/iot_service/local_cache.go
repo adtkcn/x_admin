@@ -28,17 +28,17 @@ func localChainKey(id string) string       { return localChainPrefix + id }
 func localAuthKey(sn, token string) string { return localAuthPrefix + sn + ":" + token }
 
 func init() {
-	if core.IotBus == nil {
+	if core.Emit == nil {
 		return
 	}
-	core.IotBus.On(BusEvtProduct, func(p []byte) {
+	core.Emit.On(BusEvtProduct, func(p []byte) {
 		invalidateLocal(string(p), localProductPrefix, localProductKey)
 	})
-	core.IotBus.On(BusEvtChain, func(p []byte) {
+	core.Emit.On(BusEvtChain, func(p []byte) {
 		invalidateLocal(string(p), localChainPrefix, localChainKey)
 	})
 	// 鉴权键含 sn+token 两段，广播载荷直接是完整本地键，据此精确删除即可
-	core.IotBus.On(BusEvtAuth, func(p []byte) {
+	core.Emit.On(BusEvtAuth, func(p []byte) {
 		core.CacheDelete(string(p))
 	})
 }
@@ -52,12 +52,12 @@ func invalidateLocal(id, prefix string, keyFn func(string) string) {
 	core.CacheDelete(keyFn(id))
 }
 
-// emitInvalidate 广播失效；IotBus 为 nil（测试环境）时静默。
+// emitInvalidate 广播失效；Emit 为 nil（测试环境）时静默。
 func emitInvalidate(evt, id string) {
-	if core.IotBus == nil {
+	if core.Emit == nil {
 		return
 	}
-	if err := core.IotBus.Emit(evt, []byte(id)); err != nil {
+	if err := core.Emit.Emit(evt, []byte(id)); err != nil {
 		core.Logger.Errorf("[iot-bus] 广播失效失败 evt=%s id=%s err=%v", evt, id, err)
 	}
 }

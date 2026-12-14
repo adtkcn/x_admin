@@ -15,7 +15,7 @@ type IotConfigStruct struct {
 	// ThingCacheTTL 物模型 / 规则链执行树原文的 Redis 缓存时长（秒）
 	ThingCacheTTL int `mapstructure:"ThingCacheTTL"`
 	// LocalCacheTTL 产品模型与规则链「解析好的执行树」在 service 进程内本地缓存的存活时长（秒）：
-	// 热路径上报靠它避免 Redis 往返与 JSON 重解析；管理端 CRUD 后经 core.IotBus 广播即时失效，
+	// 热路径上报靠它避免 Redis 往返与 JSON 重解析；管理端 CRUD 后经 core.Emit 广播即时失效，
 	// 本值仅作跨实例广播未达时的兜底（应小于 ThingCacheTTL）
 	LocalCacheTTL int `mapstructure:"LocalCacheTTL"`
 	// StateTTL 设备最新属性快照在 Redis 中的保留时长（秒）

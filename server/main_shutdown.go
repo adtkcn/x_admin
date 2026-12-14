@@ -31,8 +31,8 @@ func gracefulClose(server *http.Server) {
 
 	// 2.5) 关闭 IoT 事件总线（本地缓存跨实例失效通道），订阅循环退出后
 	// 本实例不再接收失效广播；Redis 关前先执行，避免 PubSub 内部依赖已断。
-	if core.IotBus != nil {
-		if err := core.IotBus.Close(); err != nil {
+	if core.Emit != nil {
+		if err := core.Emit.Close(); err != nil {
 			core.Logger.Errorf("IoT 事件总线关闭失败: %v", err)
 		}
 	}

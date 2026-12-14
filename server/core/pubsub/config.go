@@ -6,6 +6,13 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
+func NewPubSub(redisClient *redis.Client, prefix string) (Emitter, error) {
+	if config.AppConfig.ClusterMode == true {
+		return NewRedisPubSub(redisClient, prefix)
+	}
+	return NewLocalPubSub()
+}
+
 func NewRedisPubSub(redisClient *redis.Client, prefix string) (Emitter, error) {
 	prefix = config.RedisConfig.RedisPrefix + prefix
 	return newRedisEmitter(redisClient, prefix), nil
