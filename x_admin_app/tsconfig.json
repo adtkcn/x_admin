@@ -21,7 +21,6 @@
     "checkJs": true,
     "outDir": "./dist",
     "isolatedModules": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
     },
