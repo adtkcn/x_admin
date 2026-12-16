@@ -89,14 +89,14 @@ func (service systemCornService) GetModel(listReq system_schema.SystemCornListRe
 }
 
 // List 定时任务列表
-func (service systemCornService) List(page request.PageReq, listReq system_schema.SystemCornListReq) (res response.PageResp, e error) {
+func (service systemCornService) List(page request.PageReq, listReq system_schema.SystemCornListReq) (lists []system_schema.SystemCornResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -108,12 +108,9 @@ func (service systemCornService) List(page request.PageReq, listReq system_schem
 	}
 	result := []system_schema.SystemCornResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	count = total
+	lists = result
+	return
 }
 
 // ListAll 定时任务列表

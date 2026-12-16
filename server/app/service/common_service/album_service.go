@@ -28,7 +28,7 @@ type albumService struct {
 // AlbumList 相册文件列表。
 // 文件信息（uri/ext/size）不存于 Album 表，统一经 file_hash_id 关联 x_common_file_hash 取得。
 // 采用「先查 album 分页 + 再批量查 file_hash」两段式，避免 JOIN 列映射、COUNT 干扰等坑。
-func (albSrv albumService) AlbumList(adminId string, page request.PageReq, listReq common_schema.CommonAlbumListReq) (res response.PageResp, e error) {
+func (albSrv albumService) AlbumList(adminId string, page request.PageReq, listReq common_schema.CommonAlbumListReq) (lists []common_schema.CommonAlbumListResp, count int64, e error) {
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 
@@ -46,8 +46,8 @@ func (albSrv albumService) AlbumList(adminId string, page request.PageReq, listR
 	}
 
 	// 总数
-	var count int64
-	err := query.Count(&count).Error
+	var total int64
+	err := query.Count(&total).Error
 	if e = response.CheckErr(err, "Album列表总数获取失败"); e != nil {
 		return
 	}
@@ -80,12 +80,9 @@ func (albSrv albumService) AlbumList(adminId string, page request.PageReq, listR
 	for _, alb := range albums {
 		albumResps = append(albumResps, buildAlbumListResp(alb, hashMap[alb.FileHashId]))
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    albumResps,
-	}, nil
+	lists = albumResps
+	count = total
+	return
 }
 
 // buildAlbumListResp 由相册行 + 关联文件哈希组装列表返回。

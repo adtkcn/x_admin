@@ -41,7 +41,7 @@ type flowHistoryService struct {
 }
 
 // List 流程历史列表
-func (service flowHistoryService) List(page request.PageReq, listReq flow_schema.FlowHistoryListReq) (res response.PageResp, e error) {
+func (service flowHistoryService) List(page request.PageReq, listReq flow_schema.FlowHistoryListReq) (lists []flow_schema.FlowHistoryResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -81,8 +81,8 @@ func (service flowHistoryService) List(page request.PageReq, listReq flow_schema
 		dbModel = dbModel.Where("is_show = ?", listReq.IsShow)
 	}
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -94,12 +94,9 @@ func (service flowHistoryService) List(page request.PageReq, listReq flow_schema
 	}
 	list := []flow_schema.FlowHistoryResp{}
 	convert_util.Copy(&list, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	lists = list
+	count = total
+	return
 }
 
 // ListAll 流程历史列表

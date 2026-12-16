@@ -39,8 +39,8 @@ func (h AlertHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
 		return
 	}
-	res, err := iot_service.AlertService.List(page, req)
-	response.JSON(c, res, err)
+	lists, count, err := iot_service.AlertService.List(page, req)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		告警历史删除

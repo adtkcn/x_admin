@@ -47,8 +47,8 @@ func (hd *MonitorClientHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := monitor_service.MonitorClientService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := monitor_service.MonitorClientService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	监控-客户端信息列表-所有

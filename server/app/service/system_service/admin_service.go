@@ -288,7 +288,7 @@ func (adminSrv systemAuthAdminService) GetExcelCol() []excel_util.Col {
 }
 
 // List 管理员列表
-func (adminSrv systemAuthAdminService) List(page request.PageReq, listReq system_schema.SystemAuthAdminListReq) (res response.PageResp, e error) {
+func (adminSrv systemAuthAdminService) List(page request.PageReq, listReq system_schema.SystemAuthAdminListReq) (lists []system_schema.SystemAuthAdminResp, count int64, e error) {
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	adminTbName := core.DBTableName(&system_model.SystemAuthAdmin{})
@@ -307,8 +307,8 @@ func (adminSrv systemAuthAdminService) List(page request.PageReq, listReq system
 	if listReq.RoleId != "" {
 		adminModel = adminModel.Where("admin.id in (SELECT admin_id FROM "+adminRoleTbName+" WHERE role_id = ?)", listReq.RoleId)
 	}
-	var count int64
-	err := adminModel.Count(&count).Error
+	var total int64
+	err := adminModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -378,12 +378,9 @@ func (adminSrv systemAuthAdminService) List(page request.PageReq, listReq system
 		}
 	}
 
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    adminResp,
-	}, nil
+	count = total
+	lists = adminResp
+	return
 }
 
 // ListAll 管理员列表

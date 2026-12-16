@@ -110,7 +110,7 @@ func (s alertService) CloseActiveByDevice(deviceId string) error {
 }
 
 // List 告警历史分页：按触发时间倒序，回填空缺的产品/区域名称，属性 JSON 还原为 map
-func (s alertService) List(page request.PageReq, listReq iot_schema.AlertListReq) (res response.PageResp, e error) {
+func (s alertService) List(page request.PageReq, listReq iot_schema.AlertListReq) (lists []iot_schema.AlertResp, count int64, e error) {
 	chain := s.db.Model(&iot_model.IotAlertHistory{})
 	if v := listReq.DeviceId.ValueOrZero(); v != "" {
 		chain = chain.Where("device_id = ?", v)
@@ -137,8 +137,8 @@ func (s alertService) List(page request.PageReq, listReq iot_schema.AlertListReq
 	if v := listReq.EndTime.ValueOrZero(); v != "" {
 		chain = chain.Where("triggered_at <= ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计告警失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计告警失败"); e != nil {
 		return
 	}
 	var rows []iot_model.IotAlertHistory
@@ -169,12 +169,9 @@ func (s alertService) List(page request.PageReq, listReq iot_schema.AlertListReq
 		list = append(list, item)
 	}
 	s.fillNames(list)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // fillNames 按列表实际出现的 id 批量回填产品名、区域名（复用 deviceService 的 setToSlice）

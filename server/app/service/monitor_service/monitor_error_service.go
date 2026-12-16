@@ -67,14 +67,14 @@ func (service monitorErrorService) GetModel(listReq monitor_schema.MonitorErrorL
 }
 
 // List 监控-错误列列表
-func (service monitorErrorService) List(page request.PageReq, listReq monitor_schema.MonitorErrorListReq) (res response.PageResp, e error) {
+func (service monitorErrorService) List(page request.PageReq, listReq monitor_schema.MonitorErrorListReq) (lists []monitor_schema.MonitorErrorResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -86,12 +86,9 @@ func (service monitorErrorService) List(page request.PageReq, listReq monitor_sc
 	}
 	result := []monitor_schema.MonitorErrorResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	count = total
+	lists = result
+	return
 }
 
 // ListAll 监控-错误列列表

@@ -34,14 +34,14 @@ type generateService struct {
 }
 
 // DbTables 库表列表
-func (genSrv generateService) DbTables(page request.PageReq, dbReq generator_schema.DbTablesReq) (res response.PageResp, e error) {
+func (genSrv generateService) DbTables(page request.PageReq, dbReq generator_schema.DbTablesReq) (lists []generator_schema.DbTableResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	tbModel := tpl_utils.GenUtil.GetDbTablesQuery(genSrv.db, dbReq.TableName, dbReq.TableComment)
 	// 总数
-	var count int64
-	err := tbModel.Count(&count).Error
+	var total int64
+	err := tbModel.Count(&total).Error
 	if e = response.CheckErr(err, "DbTables Count err"); e != nil {
 		return
 	}
@@ -51,16 +51,13 @@ func (genSrv generateService) DbTables(page request.PageReq, dbReq generator_sch
 	if e = response.CheckErr(err, "DbTables Find err"); e != nil {
 		return
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    tbResp,
-	}, nil
+	count = total
+	lists = tbResp
+	return
 }
 
 // List 生成列表
-func (genSrv generateService) List(page request.PageReq, listReq generator_schema.ListTableReq) (res response.PageResp, e error) {
+func (genSrv generateService) List(page request.PageReq, listReq generator_schema.ListTableReq) (lists []generator_schema.GenTableResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -78,8 +75,8 @@ func (genSrv generateService) List(page request.PageReq, listReq generator_schem
 		genModel = genModel.Where("create_time <= ?", listReq.EndTime)
 	}
 	// 总数
-	var count int64
-	err := genModel.Count(&count).Error
+	var total int64
+	err := genModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -89,12 +86,9 @@ func (genSrv generateService) List(page request.PageReq, listReq generator_schem
 	if e = response.CheckErr(err, "列表获取失败"); e != nil {
 		return
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    genResp,
-	}, nil
+	count = total
+	lists = genResp
+	return
 }
 
 // Detail 生成详情

@@ -28,8 +28,8 @@ func (h PositionHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
 		return
 	}
-	res, err := ad_service.PositionService.List(req.PageReq, req)
-	response.JSON(c, res, err)
+	lists, count, err := ad_service.PositionService.List(req.PageReq, req)
+	response.JSON(c, response.Page(req.PageReq, count, lists), err)
 }
 
 // @Summary		广告位全量

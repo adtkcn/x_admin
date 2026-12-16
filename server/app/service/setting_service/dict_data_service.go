@@ -14,7 +14,7 @@ import (
 
 type ISettingDictDataService interface {
 	All(allReq setting_schema.SettingDictDataListReq) (res []setting_schema.SettingDictDataResp, e error)
-	// List(page request.PageReq, listReq SettingDictDataListReq) (res response.PageResp, e error)
+	// List(page request.PageReq, listReq SettingDictDataListReq) (lists []setting_schema.SettingDictDataResp, count int64, e error)
 	Detail(id string) (res setting_schema.SettingDictDataResp, e error)
 	Add(addReq setting_schema.SettingDictDataAddReq) (createId string, e error)
 	Edit(editReq setting_schema.SettingDictDataEditReq) (e error)

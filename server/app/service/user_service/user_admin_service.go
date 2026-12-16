@@ -12,7 +12,7 @@ import (
 )
 
 // List 用户列表（后台管理）
-func (s *userService) List(page request.PageReq, listReq user_schema.UserListReq) (res response.PageResp, e error) {
+func (s *userService) List(page request.PageReq, listReq user_schema.UserListReq) (lists []user_schema.UserResp, count int64, e error) {
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := s.db.Model(&user_model.User{})
@@ -29,8 +29,8 @@ func (s *userService) List(page request.PageReq, listReq user_schema.UserListReq
 	if listReq.CreateTimeEnd.IsExistsAndNotNull() && listReq.CreateTimeEnd.ValueOrZero() != "" {
 		dbModel = dbModel.Where("create_time <= ?", listReq.CreateTimeEnd.ValueOrZero())
 	}
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "查询失败"); e != nil {
 		return
 	}
@@ -41,7 +41,9 @@ func (s *userService) List(page request.PageReq, listReq user_schema.UserListReq
 	}
 	result := []user_schema.UserResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{PageNo: page.PageNo, PageSize: page.PageSize, Count: count, Lists: result}, nil
+	lists = result
+	count = total
+	return
 }
 
 // Detail 用户详情（后台管理）

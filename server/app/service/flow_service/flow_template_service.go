@@ -27,7 +27,7 @@ type flowTemplateService struct {
 }
 
 // List 流程模板列表
-func (service flowTemplateService) List(page request.PageReq, listReq flow_schema.FlowTemplateListReq) (res response.PageResp, e error) {
+func (service flowTemplateService) List(page request.PageReq, listReq flow_schema.FlowTemplateListReq) (lists []flow_schema.FlowTemplateResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -49,8 +49,8 @@ func (service flowTemplateService) List(page request.PageReq, listReq flow_schem
 		dbModel = dbModel.Where("flow_process_data = ?", listReq.FlowProcessData)
 	}
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -62,12 +62,9 @@ func (service flowTemplateService) List(page request.PageReq, listReq flow_schem
 	}
 	result := []flow_schema.FlowTemplateResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	lists = result
+	count = total
+	return
 }
 
 // ListAll 流程模板列表

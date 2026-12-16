@@ -24,8 +24,8 @@ func (hd *UserHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := user_service.UserService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := user_service.UserService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	用户详情

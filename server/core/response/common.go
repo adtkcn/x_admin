@@ -15,8 +15,8 @@ type PageResp struct {
 	Lists    any   `json:"lists"`    // 数据列表
 }
 
-// NewPageResp 由分页请求、总数与列表数据构造分页响应，供 controller 统一组装。
-func NewPageResp(page request.PageReq, count int64, lists any) PageResp {
+// Page 由分页请求、总数与列表数据构造分页响应，供 controller 统一组装。
+func Page(page request.PageReq, count int64, lists any) PageResp {
 	return PageResp{
 		PageNo:   page.PageNo,
 		PageSize: page.PageSize,

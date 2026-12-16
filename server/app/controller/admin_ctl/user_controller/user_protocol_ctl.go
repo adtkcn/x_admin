@@ -47,8 +47,8 @@ func (hd *UserProtocolHandler) List(c *gin.Context) {
 		return
 	}
 
-	res, err := user_service.UserProtocolService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := user_service.UserProtocolService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	用户协议列表-所有

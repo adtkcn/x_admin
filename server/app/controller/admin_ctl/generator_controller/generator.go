@@ -35,8 +35,8 @@ func (gh GenHandler) DbTables(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &tbReq)) {
 		return
 	}
-	res, err := generator_service.GenerateService.DbTables(page, tbReq)
-	response.JSON(c, res, err)
+	lists, count, err := generator_service.GenerateService.DbTables(page, tbReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		生成列表
@@ -60,8 +60,8 @@ func (gh GenHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := generator_service.GenerateService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := generator_service.GenerateService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		生成详情

@@ -41,8 +41,8 @@ func (hd FlowApplyHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := flow_service.ApplyService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := flow_service.ApplyService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	申请流程详情

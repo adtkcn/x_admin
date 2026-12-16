@@ -44,8 +44,8 @@ func (dth DictTypeHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := setting_service.DictTypeService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := setting_service.DictTypeService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		字典类型详情

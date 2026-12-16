@@ -34,7 +34,7 @@ func chainCacheKey(chainId string) string {
 }
 
 // List 规则链分页列表
-func (s ruleChainService) List(page request.PageReq, listReq iot_schema.RuleChainListReq) (res response.PageResp, e error) {
+func (s ruleChainService) List(page request.PageReq, listReq iot_schema.RuleChainListReq) (lists []iot_schema.RuleChainResp, count int64, e error) {
 	chain := s.db.Model(&iot_model.IotRuleChain{})
 	if v := listReq.Name.ValueOrZero(); v != "" {
 		chain = chain.Where("name like ?", "%"+v+"%")
@@ -42,8 +42,8 @@ func (s ruleChainService) List(page request.PageReq, listReq iot_schema.RuleChai
 	if v := listReq.IsStop.ValueOrZero(); v != "" {
 		chain = chain.Where("is_stop = ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计规则链失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计规则链失败"); e != nil {
 		return
 	}
 	var rows []iot_model.IotRuleChain
@@ -53,12 +53,9 @@ func (s ruleChainService) List(page request.PageReq, listReq iot_schema.RuleChai
 	}
 	var list []iot_schema.RuleChainResp
 	convert_util.Copy(&list, rows)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // All 全部启用规则链（供产品表单下拉选择）

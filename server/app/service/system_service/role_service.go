@@ -40,12 +40,12 @@ func (roleSrv systemAuthRoleService) All() (res []system_schema.SystemAuthRoleSi
 }
 
 // List 根据角色ID获取菜单ID
-func (roleSrv systemAuthRoleService) List(page request.PageReq) (res response.PageResp, e error) {
+func (roleSrv systemAuthRoleService) List(page request.PageReq) (lists []system_schema.SystemAuthRoleResp, count int64, e error) {
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	roleModel := roleSrv.db.Model(&system_model.SystemAuthRole{})
-	var count int64
-	err := roleModel.Count(&count).Error
+	var total int64
+	err := roleModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -83,12 +83,9 @@ func (roleSrv systemAuthRoleService) List(page request.PageReq) (res response.Pa
 		roleResp[i].Menus = []string{}
 		roleResp[i].Member = memberCountMap[roleResp[i].ID]
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    roleResp,
-	}, nil
+	count = total
+	lists = roleResp
+	return
 }
 
 // Detail 角色详情

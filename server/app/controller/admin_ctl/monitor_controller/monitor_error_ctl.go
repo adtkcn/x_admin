@@ -50,8 +50,8 @@ func (hd *MonitorErrorHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := monitor_service.MonitorErrorService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := monitor_service.MonitorErrorService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	监控-错误列列表-所有

@@ -38,8 +38,8 @@ func (lh LogHandler) Operate(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &logReq)) {
 		return
 	}
-	res, err := system_service.LogsService.OperateLog(page, logReq)
-	response.JSON(c, res, err)
+	lists, count, err := system_service.LogsService.OperateLog(page, logReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		登录日志
@@ -63,6 +63,6 @@ func (lh LogHandler) Login(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &logReq)) {
 		return
 	}
-	res, err := system_service.LogsService.LoginLog(page, logReq)
-	response.JSON(c, res, err)
+	lists, count, err := system_service.LogsService.LoginLog(page, logReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }

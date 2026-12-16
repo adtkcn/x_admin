@@ -25,7 +25,7 @@ type productService struct {
 }
 
 // List 产品分页列表
-func (s productService) List(page request.PageReq, listReq iot_schema.ProductListReq) (res response.PageResp, e error) {
+func (s productService) List(page request.PageReq, listReq iot_schema.ProductListReq) (lists []iot_schema.ProductResp, count int64, e error) {
 	chain := s.db.Model(&iot_model.IotProduct{})
 	if v := listReq.Code.ValueOrZero(); v != "" {
 		chain = chain.Where("code like ?", "%"+v+"%")
@@ -39,8 +39,8 @@ func (s productService) List(page request.PageReq, listReq iot_schema.ProductLis
 	if v := listReq.IsStop.ValueOrZero(); v != "" {
 		chain = chain.Where("is_stop = ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计产品失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计产品失败"); e != nil {
 		return
 	}
 	var products []iot_model.IotProduct
@@ -52,12 +52,9 @@ func (s productService) List(page request.PageReq, listReq iot_schema.ProductLis
 	convert_util.Copy(&list, products)
 	s.fillCategoryName(list)
 	s.fillRuleChainName(list)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // All 全部产品（供设备表单下拉选择）

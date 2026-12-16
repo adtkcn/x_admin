@@ -32,8 +32,8 @@ func (h RuleChainHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
 		return
 	}
-	res, err := iot_service.RuleChainService.List(page, req)
-	response.JSON(c, res, err)
+	lists, count, err := iot_service.RuleChainService.List(page, req)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		规则链所有

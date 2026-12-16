@@ -44,8 +44,8 @@ func (ph PostHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := system_service.PostService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := system_service.PostService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		岗位详情

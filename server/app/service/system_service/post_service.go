@@ -38,7 +38,7 @@ func (service systemAuthPostService) All() (res []system_schema.SystemAuthPostRe
 }
 
 // List 岗位列表
-func (service systemAuthPostService) List(page request.PageReq, listReq system_schema.SystemAuthPostListReq) (res response.PageResp, e error) {
+func (service systemAuthPostService) List(page request.PageReq, listReq system_schema.SystemAuthPostListReq) (lists []system_schema.SystemAuthPostResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -54,8 +54,8 @@ func (service systemAuthPostService) List(page request.PageReq, listReq system_s
 	// 	postModel = postModel.Where("is_stop = ?", listReq.IsStop)
 	// }
 	// 总数
-	var count int64
-	err := postModel.Count(&count).Error
+	var total int64
+	err := postModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -67,12 +67,9 @@ func (service systemAuthPostService) List(page request.PageReq, listReq system_s
 	}
 	postResps := []system_schema.SystemAuthPostResp{}
 	convert_util.Copy(&postResps, posts)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    postResps,
-	}, nil
+	count = total
+	lists = postResps
+	return
 }
 
 // Detail 部门详情

@@ -48,7 +48,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.List(page, listReq)
-	response.JSON(c, response.NewPageResp(page, count, lists), err)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 //	@Summary	{{{ .FunctionName }}}列表-所有

@@ -25,7 +25,7 @@ type systemLogsServer struct {
 }
 
 // Operate 系统操作日志
-func (logSrv systemLogsServer) OperateLog(page request.PageReq, logReq system_schema.SystemLogOperateReq) (res response.PageResp, e error) {
+func (logSrv systemLogsServer) OperateLog(page request.PageReq, logReq system_schema.SystemLogOperateReq) (lists []system_schema.SystemLogOperateResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -61,8 +61,8 @@ func (logSrv systemLogsServer) OperateLog(page request.PageReq, logReq system_sc
 		logModel = logModel.Where("log.create_time <= ?", logReq.EndTime)
 	}
 	// 总数
-	var count int64
-	err := logModel.Count(&count).Error
+	var total int64
+	err := logModel.Count(&total).Error
 	if e = response.CheckErr(err, "Operate Count err"); e != nil {
 		return
 	}
@@ -72,16 +72,13 @@ func (logSrv systemLogsServer) OperateLog(page request.PageReq, logReq system_sc
 	if e = response.CheckErr(err, "Operate Find err"); e != nil {
 		return
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    logResp,
-	}, nil
+	count = total
+	lists = logResp
+	return
 }
 
 // Login 系统登录日志
-func (logSrv systemLogsServer) LoginLog(page request.PageReq, logReq system_schema.SystemLogLoginReq) (res response.PageResp, e error) {
+func (logSrv systemLogsServer) LoginLog(page request.PageReq, logReq system_schema.SystemLogLoginReq) (lists []system_schema.SystemLogLoginResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -102,8 +99,8 @@ func (logSrv systemLogsServer) LoginLog(page request.PageReq, logReq system_sche
 		logModel = logModel.Where("create_time <= now(?)", logReq.EndTime)
 	}
 	// 总数
-	var count int64
-	err := logModel.Count(&count).Error
+	var total int64
+	err := logModel.Count(&total).Error
 	if e = response.CheckErr(err, "Login Count err"); e != nil {
 		return
 	}
@@ -113,10 +110,7 @@ func (logSrv systemLogsServer) LoginLog(page request.PageReq, logReq system_sche
 	if e = response.CheckErr(err, "Login Find err"); e != nil {
 		return
 	}
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    logResp,
-	}, nil
+	count = total
+	lists = logResp
+	return
 }

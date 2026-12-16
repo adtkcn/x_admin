@@ -37,8 +37,8 @@ func (rh RoleHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
 		return
 	}
-	res, err := system_service.RoleService.List(page)
-	response.JSON(c, res, err)
+	lists, count, err := system_service.RoleService.List(page)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		角色详情

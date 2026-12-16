@@ -64,14 +64,14 @@ func (service userProtocolService) GetModel(listReq user_schema.UserProtocolList
 }
 
 // List 用户协议列表
-func (service userProtocolService) List(page request.PageReq, listReq user_schema.UserProtocolListReq) (res response.PageResp, e error) {
+func (service userProtocolService) List(page request.PageReq, listReq user_schema.UserProtocolListReq) (lists []user_schema.UserProtocolResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -83,12 +83,9 @@ func (service userProtocolService) List(page request.PageReq, listReq user_schem
 	}
 	result := []user_schema.UserProtocolResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	lists = result
+	count = total
+	return
 }
 
 // ListAll 用户协议列表

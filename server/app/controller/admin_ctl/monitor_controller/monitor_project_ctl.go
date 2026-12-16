@@ -43,8 +43,8 @@ func (hd *MonitorProjectHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := monitor_service.MonitorProjectService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := monitor_service.MonitorProjectService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	监控项目列表-所有

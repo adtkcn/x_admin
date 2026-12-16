@@ -39,12 +39,7 @@ func (h NoticeHandler) List(c *gin.Context) {
 		response.Fail(c, response.CheckErr(err, "获取通知列表失败"))
 		return
 	}
-	response.Ok(c, response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	})
+	response.Ok(c, response.Page(page, count, list))
 }
 
 // @Summary		未读数量

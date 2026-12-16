@@ -26,7 +26,7 @@ type itemService struct {
 }
 
 // List 素材分页列表：按广告位过滤（子表模式，参照 fabu version 按 app_id 查子表）
-func (s itemService) List(page request.PageReq, listReq ad_schema.ItemListReq) (res response.PageResp, e error) {
+func (s itemService) List(page request.PageReq, listReq ad_schema.ItemListReq) (lists []ad_schema.ItemResp, count int64, e error) {
 	chain := s.db.Model(&ad_model.AdPositionItem{})
 	if v := listReq.PositionId.ValueOrZero(); v != "" {
 		chain = chain.Where("position_id = ?", v)
@@ -38,8 +38,8 @@ func (s itemService) List(page request.PageReq, listReq ad_schema.ItemListReq) (
 	if v := listReq.Status.ValueOrZero(); v != "" {
 		chain = chain.Where("status = ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计广告素材失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计广告素材失败"); e != nil {
 		return
 	}
 	var items []ad_model.AdPositionItem
@@ -49,12 +49,9 @@ func (s itemService) List(page request.PageReq, listReq ad_schema.ItemListReq) (
 	}
 	var list []ad_schema.ItemResp
 	convert_util.Copy(&list, items)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // Detail 素材详情

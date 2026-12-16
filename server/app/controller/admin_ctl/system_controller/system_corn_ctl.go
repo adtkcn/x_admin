@@ -50,8 +50,8 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := cron_service.SystemCornService.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := cron_service.SystemCornService.List(page, listReq)
+	response.JSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	定时任务列表-所有

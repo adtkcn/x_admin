@@ -64,14 +64,14 @@ func (service monitorProjectService) GetModel(listReq monitor_schema.MonitorProj
 }
 
 // List 监控项目列表
-func (service monitorProjectService) List(page request.PageReq, listReq monitor_schema.MonitorProjectListReq) (res response.PageResp, e error) {
+func (service monitorProjectService) List(page request.PageReq, listReq monitor_schema.MonitorProjectListReq) (lists []monitor_schema.MonitorProjectResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -83,12 +83,9 @@ func (service monitorProjectService) List(page request.PageReq, listReq monitor_
 	}
 	result := []monitor_schema.MonitorProjectResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	count = total
+	lists = result
+	return
 }
 
 // ListAll 监控项目列表

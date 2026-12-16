@@ -22,7 +22,7 @@ type positionService struct {
 }
 
 // List 广告位分页列表
-func (s positionService) List(page request.PageReq, listReq ad_schema.PositionListReq) (res response.PageResp, e error) {
+func (s positionService) List(page request.PageReq, listReq ad_schema.PositionListReq) (lists []ad_schema.PositionResp, count int64, e error) {
 	chain := s.db.Model(&ad_model.AdPosition{})
 	if v := listReq.Keyword.ValueOrZero(); v != "" {
 		chain = chain.Where("code like ? or name like ?", "%"+v+"%", "%"+v+"%")
@@ -34,8 +34,8 @@ func (s positionService) List(page request.PageReq, listReq ad_schema.PositionLi
 	if v := listReq.Status.ValueOrZero(); v != "" {
 		chain = chain.Where("status = ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计广告位失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计广告位失败"); e != nil {
 		return
 	}
 	var positions []ad_model.AdPosition
@@ -45,12 +45,9 @@ func (s positionService) List(page request.PageReq, listReq ad_schema.PositionLi
 	}
 	var list []ad_schema.PositionResp
 	convert_util.Copy(&list, positions)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // All 表单下拉用：全部启用中的广告位

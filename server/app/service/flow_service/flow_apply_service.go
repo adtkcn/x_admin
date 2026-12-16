@@ -28,7 +28,7 @@ type flowApplyService struct {
 }
 
 // List 申请流程列表
-func (service flowApplyService) List(page request.PageReq, listReq flow_schema.FlowApplyListReq) (res response.PageResp, e error) {
+func (service flowApplyService) List(page request.PageReq, listReq flow_schema.FlowApplyListReq) (lists []flow_schema.FlowApplyResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
@@ -62,8 +62,8 @@ func (service flowApplyService) List(page request.PageReq, listReq flow_schema.F
 		dbModel = dbModel.Where("status = ?", listReq.Status)
 	}
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -75,12 +75,9 @@ func (service flowApplyService) List(page request.PageReq, listReq flow_schema.F
 	}
 	result := []flow_schema.FlowApplyResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	lists = result
+	count = total
+	return
 }
 
 // GetTodoCount 待办审批数量：全局处于“审批中”(status=2) 的流程数

@@ -36,7 +36,7 @@ func (s deviceService) GetConsoleCount() (total int64, online int64, e error) {
 }
 
 // List 设备分页列表
-func (s deviceService) List(page request.PageReq, listReq iot_schema.DeviceListReq) (res response.PageResp, e error) {
+func (s deviceService) List(page request.PageReq, listReq iot_schema.DeviceListReq) (lists []iot_schema.DeviceResp, count int64, e error) {
 	chain := s.db.Model(&iot_model.IotDevice{})
 	if v := listReq.Name.ValueOrZero(); v != "" {
 		chain = chain.Where("name like ?", "%"+v+"%")
@@ -59,8 +59,8 @@ func (s deviceService) List(page request.PageReq, listReq iot_schema.DeviceListR
 	if v := listReq.EndTime.ValueOrZero(); v != "" {
 		chain = chain.Where("create_time <= ?", v)
 	}
-	var count int64
-	if e = response.CheckErr(chain.Count(&count).Error, "统计设备失败"); e != nil {
+	var total int64
+	if e = response.CheckErr(chain.Count(&total).Error, "统计设备失败"); e != nil {
 		return
 	}
 	var devices []iot_model.IotDevice
@@ -71,12 +71,9 @@ func (s deviceService) List(page request.PageReq, listReq iot_schema.DeviceListR
 	var list []iot_schema.DeviceResp
 	convert_util.Copy(&list, devices)
 	s.fillNames(list)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    list,
-	}, nil
+	count = total
+	lists = list
+	return
 }
 
 // fillNames 批量回填产品名称、产品节点类型、区域名称与网关设备名称

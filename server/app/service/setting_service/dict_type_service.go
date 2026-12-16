@@ -15,7 +15,7 @@ import (
 
 type ISettingDictTypeService interface {
 	All() (res []setting_schema.SettingDictTypeResp, e error)
-	List(page request.PageReq, listReq setting_schema.SettingDictTypeListReq) (res response.PageResp, e error)
+	List(page request.PageReq, listReq setting_schema.SettingDictTypeListReq) (lists []setting_schema.SettingDictTypeResp, count int64, e error)
 	Detail(id string) (res setting_schema.SettingDictTypeResp, e error)
 	Add(addReq setting_schema.SettingDictTypeAddReq) (createId string, e error)
 	Edit(editReq setting_schema.SettingDictTypeEditReq) (e error)
@@ -48,7 +48,7 @@ func (dtSrv settingDictTypeService) All() (res []setting_schema.SettingDictTypeR
 }
 
 // List 字典类型列表
-func (dtSrv settingDictTypeService) List(page request.PageReq, listReq setting_schema.SettingDictTypeListReq) (res response.PageResp, e error) {
+func (dtSrv settingDictTypeService) List(page request.PageReq, listReq setting_schema.SettingDictTypeListReq) (lists []setting_schema.SettingDictTypeResp, count int64, e error) {
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dtModel := dtSrv.db.Model(&setting_model.DictType{})
@@ -61,8 +61,8 @@ func (dtSrv settingDictTypeService) List(page request.PageReq, listReq setting_s
 	if listReq.DictStatus >= 0 {
 		dtModel = dtModel.Where("dict_status = ?", listReq.DictStatus)
 	}
-	var count int64
-	err := dtModel.Count(&count).Error
+	var total int64
+	err := dtModel.Count(&total).Error
 	if e = response.CheckErr(err, "列表总数获取失败"); e != nil {
 		return
 	}
@@ -73,12 +73,9 @@ func (dtSrv settingDictTypeService) List(page request.PageReq, listReq setting_s
 	}
 	dtResp := []setting_schema.SettingDictTypeResp{}
 	convert_util.Copy(&dtResp, dts)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    dtResp,
-	}, nil
+	count = total
+	lists = dtResp
+	return
 }
 
 // Detail 字典类型详情

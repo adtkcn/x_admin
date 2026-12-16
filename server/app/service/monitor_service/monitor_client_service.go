@@ -83,14 +83,14 @@ func (service monitorClientService) GetModel(listReq monitor_schema.MonitorClien
 }
 
 // List 监控-客户端信息列表
-func (service monitorClientService) List(page request.PageReq, listReq monitor_schema.MonitorClientListReq) (res response.PageResp, e error) {
+func (service monitorClientService) List(page request.PageReq, listReq monitor_schema.MonitorClientListReq) (lists []monitor_schema.MonitorClientResp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -102,12 +102,9 @@ func (service monitorClientService) List(page request.PageReq, listReq monitor_s
 	}
 	result := []monitor_schema.MonitorClientResp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	count = total
+	lists = result
+	return
 }
 
 // ListAll 监控-客户端信息列表
