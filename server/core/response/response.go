@@ -2,7 +2,6 @@ package response
 
 import (
 	"errors"
-	"fmt"
 	"net/http"
 	"strconv"
 	"x_admin/core"
@@ -147,15 +146,12 @@ func mysqlResp(mysqlErr *mysql.MySQLError) (resp Response, known bool) {
 // ========== service 层错误构造辅助 ==========
 
 // CheckErr 把内部错误转成业务错误上抛，template 支持 fmt 格式化参数
-func CheckErr(err error, template string, args ...any) error {
+func CheckErr(err error, message string) error {
 	if err == nil {
 		return nil
 	}
 	core.Logger.Error("CheckErr:", err)
-	message := template
-	if len(args) > 0 {
-		message = fmt.Sprintf(template, args...)
-	}
+
 	return SystemError.SetMessage(message)
 }
 

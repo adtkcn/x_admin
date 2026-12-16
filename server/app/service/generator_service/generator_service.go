@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"errors"
+	"fmt"
 
 	"x_admin/app/model/gen_model"
 	"x_admin/app/schema/generator_schema"
@@ -335,7 +336,7 @@ func (genSrv generateService) renderCodeByTable(genTable gen_model.GenTable) (re
 	tplPaths := tpl_utils.TemplateUtil.GetTemplatePaths(genTable.GenTpl)
 	for _, tplPath := range tplPaths {
 		res[tplPath], err = tpl_utils.TemplateUtil.Render(tplPath, vars)
-		if e = response.CheckErr(err, "渲染模板失败:%s", tplPath); e != nil {
+		if e = response.CheckErr(err, "渲染模板失败:"+tplPath); e != nil {
 			return
 		}
 	}
@@ -389,7 +390,7 @@ func (genSrv generateService) DownloadCode(tableNames []string) ([]byte, error) 
 	for _, tableName := range tableNames {
 		err := genSrv.genZipCode(zipWriter, tableName)
 		if err != nil {
-			return nil, response.CheckErr(err, "DownloadCode genZipCode for %s err", tableName)
+			return nil, response.CheckErr(err, fmt.Sprintf("DownloadCode genZipCode for %s err", tableName))
 		}
 	}
 	err := zipWriter.Close()

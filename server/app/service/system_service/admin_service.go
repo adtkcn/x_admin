@@ -253,7 +253,7 @@ func (adminSrv systemAuthAdminService) ImportFile(importReq []system_schema.Syst
 		})
 
 		if err != nil {
-			e = response.CheckErr(err, "添加用户失败: %s", importItem.Email)
+			e = response.CheckErr(err, "添加用户失败:"+importItem.Email)
 			return
 		}
 	}
