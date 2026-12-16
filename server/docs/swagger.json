@@ -15,6 +15,542 @@
     },
     "basePath": "/",
     "paths": {
+        "/api/admin/ad/position/add": {
+            "post": {
+                "description": "新增广告位",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位新增",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "新增参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.PositionAddReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/all": {
+            "get": {
+                "description": "表单下拉用：全部启用中的广告位",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位全量",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/definitions/ad_schema.PositionResp"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/del": {
+            "post": {
+                "description": "删除广告位（存在素材时禁止删除）",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位删除",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "删除参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.PositionDelReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/detail": {
+            "get": {
+                "description": "获取广告位详情",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位详情",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "主键",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/ad_schema.PositionResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/edit": {
+            "post": {
+                "description": "编辑广告位",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位编辑",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "编辑参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.PositionEditReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/add": {
+            "post": {
+                "description": "新增广告素材",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材新增",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "新增参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemAddReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/del": {
+            "post": {
+                "description": "删除广告素材",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材删除",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "删除参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemDelReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/detail": {
+            "get": {
+                "description": "获取素材详情",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材详情",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "description": "主键",
+                        "name": "id",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/ad_schema.ItemResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/edit": {
+            "post": {
+                "description": "编辑广告素材（归属广告位不随编辑变更）",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材编辑",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "编辑参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemEditReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/list": {
+            "get": {
+                "description": "按广告位分页获取素材列表",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材列表",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "页码",
+                        "name": "pageNo",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "每页数量",
+                        "name": "pageSize",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "广告位ID",
+                        "name": "position_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "标题(模糊)",
+                        "name": "title",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "状态: 0停用 1启用，不传=全部",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/response.PageResp"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "lists": {
+                                                            "$ref": "#/definitions/ad_schema.ItemResp"
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/item/sort": {
+            "post": {
+                "description": "按传入 id 顺序重排同一广告位下素材的排序",
+                "tags": [
+                    "ad-广告素材"
+                ],
+                "summary": "广告素材拖拽排序",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "排序参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemSortReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/ad/position/list": {
+            "get": {
+                "description": "分页获取广告位列表",
+                "tags": [
+                    "ad-广告位"
+                ],
+                "summary": "广告位列表",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "页码",
+                        "name": "pageNo",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "每页数量",
+                        "name": "pageSize",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "编码/名称(模糊)",
+                        "name": "keyword",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "展示类型",
+                        "name": "type",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "状态: 0停用 1启用，不传=全部",
+                        "name": "status",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/definitions/response.PageResp"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "lists": {
+                                                            "$ref": "#/definitions/ad_schema.PositionResp"
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
         "/api/admin/apiList": {
             "get": {
                 "tags": [
@@ -532,6 +1068,32 @@
                     "common_index-首页"
                 ],
                 "summary": "控制台数据",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/admin/common/index/online-trend": {
+            "get": {
+                "description": "获取在线人数曲线初始数据（后续增量由 WS 推送）",
+                "tags": [
+                    "common_index-首页"
+                ],
+                "summary": "在线人数趋势",
                 "parameters": [
                     {
                         "type": "string",
@@ -6578,22 +7140,6 @@
                         "schema": {
                             "type": "string"
                         }
-                    },
-                    {
-                        "description": "商城名称",
-                        "name": "shop_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "商城Logo",
-                        "name": "shop_logo",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
                     }
                 ],
                 "responses": {
@@ -7802,6 +8348,32 @@
                     {
                         "description": "注册邮箱",
                         "name": "email",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "验证码token",
+                        "name": "token",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "点选坐标",
+                        "name": "pointJson",
+                        "in": "body",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "验证码类型",
+                        "name": "captchaType",
                         "in": "body",
                         "required": true,
                         "schema": {
@@ -9719,7 +10291,7 @@
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/schema.SystemCornResp"
+                                            "$ref": "#/definitions/system_schema.SystemCornResp"
                                         }
                                     }
                                 }
@@ -10069,7 +10641,7 @@
                                                         "lists": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/schema.SystemCornResp"
+                                                                "$ref": "#/definitions/system_schema.SystemCornResp"
                                                             }
                                                         }
                                                     }
@@ -10176,7 +10748,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/schema.SystemCornResp"
+                                                "$ref": "#/definitions/system_schema.SystemCornResp"
                                             }
                                         }
                                     }
@@ -10388,7 +10960,7 @@
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/schema.UserProtocolResp"
+                                            "$ref": "#/definitions/user_schema.UserProtocolResp"
                                         }
                                     }
                                 }
@@ -10673,7 +11245,7 @@
                                                         "lists": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/schema.UserProtocolResp"
+                                                                "$ref": "#/definitions/user_schema.UserProtocolResp"
                                                             }
                                                         }
                                                     }
@@ -10762,7 +11334,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/schema.UserProtocolResp"
+                                                "$ref": "#/definitions/user_schema.UserProtocolResp"
                                             }
                                         }
                                     }
@@ -11849,6 +12421,100 @@
                 }
             }
         },
+        "/api/web/ad/click": {
+            "post": {
+                "description": "素材点击一次即累加其与所属广告位的点击计数（不做去重，仅累计）",
+                "tags": [
+                    "ad-C端取数"
+                ],
+                "summary": "广告点击上报",
+                "parameters": [
+                    {
+                        "description": "素材ID",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemEventReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/web/ad/expose": {
+            "post": {
+                "description": "素材曝光一次即累加其与所属广告位的曝光计数（不做去重，仅累计）",
+                "tags": [
+                    "ad-C端取数"
+                ],
+                "summary": "广告曝光上报",
+                "parameters": [
+                    {
+                        "description": "素材ID",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ad_schema.ItemEventReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/web/ad/position/{code}": {
+            "get": {
+                "description": "按广告位编码返回在投素材与位置元信息（类型/宽高），仅启用中且在生效窗口内的素材",
+                "tags": [
+                    "ad-C端取数"
+                ],
+                "summary": "按广告位取广告",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "广告位编码",
+                        "name": "code",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/ad_schema.PositionAdResp"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
         "/api/ws": {
             "get": {
                 "tags": [
@@ -11869,6 +12535,424 @@
         }
     },
     "definitions": {
+        "ad_schema.ItemAddReq": {
+            "type": "object",
+            "required": [
+                "position_id",
+                "title"
+            ],
+            "properties": {
+                "end_time": {
+                    "description": "生效结束时间,空=不限",
+                    "type": "string"
+                },
+                "image": {
+                    "description": "图片URL(图片类型必填，纯文字类型留空)",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "link": {
+                    "description": "跳转地址",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "position_id": {
+                    "description": "广告位ID",
+                    "type": "string"
+                },
+                "sort": {
+                    "description": "排序,越大越靠前",
+                    "type": "integer"
+                },
+                "start_time": {
+                    "description": "生效开始时间,空=不限",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer"
+                },
+                "title": {
+                    "description": "素材标题",
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 1
+                }
+            }
+        },
+        "ad_schema.ItemDelReq": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                }
+            }
+        },
+        "ad_schema.ItemEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "title"
+            ],
+            "properties": {
+                "end_time": {
+                    "description": "生效结束时间,空=不限",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "image": {
+                    "description": "图片URL(图片类型必填，纯文字类型留空)",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "link": {
+                    "description": "跳转地址",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "sort": {
+                    "description": "排序,越大越靠前",
+                    "type": "integer"
+                },
+                "start_time": {
+                    "description": "生效开始时间,空=不限",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer"
+                },
+                "title": {
+                    "description": "素材标题",
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 1
+                }
+            }
+        },
+        "ad_schema.ItemEventReq": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "description": "素材主键",
+                    "type": "string"
+                }
+            }
+        },
+        "ad_schema.ItemResp": {
+            "type": "object",
+            "properties": {
+                "click_count": {
+                    "description": "累计点击",
+                    "type": "integer"
+                },
+                "create_time": {
+                    "description": "创建时间",
+                    "type": "string"
+                },
+                "end_time": {
+                    "description": "生效结束时间",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "image": {
+                    "description": "图片URL",
+                    "type": "string"
+                },
+                "link": {
+                    "description": "跳转地址",
+                    "type": "string"
+                },
+                "position_id": {
+                    "description": "广告位ID",
+                    "type": "string"
+                },
+                "sort": {
+                    "description": "排序",
+                    "type": "integer"
+                },
+                "start_time": {
+                    "description": "生效开始时间",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer"
+                },
+                "title": {
+                    "description": "素材标题",
+                    "type": "string"
+                },
+                "update_time": {
+                    "description": "更新时间",
+                    "type": "string"
+                },
+                "view_count": {
+                    "description": "累计曝光",
+                    "type": "integer"
+                }
+            }
+        },
+        "ad_schema.ItemSortReq": {
+            "type": "object",
+            "required": [
+                "ids"
+            ],
+            "properties": {
+                "ids": {
+                    "description": "同一广告位下素材id，按拖拽后顺序排列",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "ad_schema.ItemWebResp": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "素材主键",
+                    "type": "string",
+                    "example": "1823456789012345679"
+                },
+                "image": {
+                    "description": "图片地址",
+                    "type": "string",
+                    "example": "https://example.com/a.png"
+                },
+                "link": {
+                    "description": "跳转链接",
+                    "type": "string",
+                    "example": "https://example.com/event"
+                },
+                "title": {
+                    "description": "素材标题",
+                    "type": "string",
+                    "example": "双十一活动"
+                }
+            }
+        },
+        "ad_schema.PositionAdResp": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "description": "广告位编码",
+                    "type": "string",
+                    "example": "home_banner"
+                },
+                "height": {
+                    "description": "建议高度(px)",
+                    "type": "integer",
+                    "example": 300
+                },
+                "items": {
+                    "description": "在投素材列表",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/ad_schema.ItemWebResp"
+                    }
+                },
+                "name": {
+                    "description": "广告位名称",
+                    "type": "string",
+                    "example": "首页轮播图"
+                },
+                "type": {
+                    "description": "展示类型",
+                    "type": "string",
+                    "example": "banner"
+                },
+                "width": {
+                    "description": "建议宽度(px)",
+                    "type": "integer",
+                    "example": 750
+                }
+            }
+        },
+        "ad_schema.PositionAddReq": {
+            "type": "object",
+            "required": [
+                "code",
+                "name",
+                "type"
+            ],
+            "properties": {
+                "code": {
+                    "description": "广告位编码(C端取数标识)",
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "height": {
+                    "description": "建议高度(px)，不填=不限",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "广告位名称",
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 1
+                },
+                "remark": {
+                    "description": "备注",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer"
+                },
+                "type": {
+                    "description": "展示类型(字典 ad_type)",
+                    "type": "string",
+                    "maxLength": 16
+                },
+                "width": {
+                    "description": "建议宽度(px)，不填=不限",
+                    "type": "integer"
+                }
+            }
+        },
+        "ad_schema.PositionDelReq": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                }
+            }
+        },
+        "ad_schema.PositionEditReq": {
+            "type": "object",
+            "required": [
+                "code",
+                "id",
+                "name",
+                "type"
+            ],
+            "properties": {
+                "code": {
+                    "description": "广告位编码",
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
+                },
+                "height": {
+                    "description": "建议高度(px)，不填=不限",
+                    "type": "integer"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "广告位名称",
+                    "type": "string",
+                    "maxLength": 255,
+                    "minLength": 1
+                },
+                "remark": {
+                    "description": "备注",
+                    "type": "string",
+                    "maxLength": 512
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer"
+                },
+                "type": {
+                    "description": "展示类型(字典 ad_type)",
+                    "type": "string",
+                    "maxLength": 16
+                },
+                "width": {
+                    "description": "建议宽度(px)，不填=不限",
+                    "type": "integer"
+                }
+            }
+        },
+        "ad_schema.PositionResp": {
+            "type": "object",
+            "properties": {
+                "click_count": {
+                    "description": "累计点击",
+                    "type": "integer",
+                    "example": 128
+                },
+                "code": {
+                    "description": "广告位编码",
+                    "type": "string",
+                    "example": "home_banner"
+                },
+                "create_time": {
+                    "description": "创建时间",
+                    "type": "string",
+                    "example": "2026-01-01 12:00:00"
+                },
+                "height": {
+                    "description": "建议高度(px)",
+                    "type": "integer",
+                    "example": 300
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string",
+                    "example": "1823456789012345678"
+                },
+                "name": {
+                    "description": "广告位名称",
+                    "type": "string",
+                    "example": "首页轮播图"
+                },
+                "remark": {
+                    "description": "备注",
+                    "type": "string",
+                    "example": "首页顶部轮播"
+                },
+                "status": {
+                    "description": "状态 1启用 0停用",
+                    "type": "integer",
+                    "example": 1
+                },
+                "type": {
+                    "description": "展示类型",
+                    "type": "string",
+                    "example": "banner"
+                },
+                "update_time": {
+                    "description": "更新时间",
+                    "type": "string",
+                    "example": "2026-01-02 09:30:00"
+                },
+                "view_count": {
+                    "description": "累计曝光",
+                    "type": "integer",
+                    "example": 1024
+                },
+                "width": {
+                    "description": "建议宽度(px)",
+                    "type": "integer",
+                    "example": 750
+                }
+            }
+        },
         "common_schema.CommonAlbumListResp": {
             "type": "object",
             "properties": {
@@ -12436,10 +13520,6 @@
         "iot_schema.DeviceDataResp": {
             "type": "object",
             "properties": {
-                "protocol": {
-                    "description": "接入协议",
-                    "type": "string"
-                },
                 "ts": {
                     "description": "采集时间(毫秒)",
                     "type": "integer"
@@ -12849,6 +13929,7 @@
             "type": "object",
             "required": [
                 "category_id",
+                "code",
                 "device_type",
                 "name",
                 "offline_timeout",
@@ -12858,6 +13939,12 @@
                 "category_id": {
                     "description": "分类ID",
                     "type": "string"
+                },
+                "code": {
+                    "description": "产品编码",
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
                 },
                 "device_type": {
                     "description": "节点类型",
@@ -13050,6 +14137,7 @@
             "type": "object",
             "required": [
                 "category_id",
+                "code",
                 "device_type",
                 "id",
                 "name",
@@ -13060,6 +14148,12 @@
                 "category_id": {
                     "description": "分类ID",
                     "type": "string"
+                },
+                "code": {
+                    "description": "产品编码",
+                    "type": "string",
+                    "maxLength": 64,
+                    "minLength": 1
                 },
                 "device_type": {
                     "description": "节点类型",
@@ -13128,6 +14222,10 @@
                 },
                 "category_name": {
                     "description": "分类名称",
+                    "type": "string"
+                },
+                "code": {
+                    "description": "产品编码",
                     "type": "string"
                 },
                 "create_time": {
@@ -13496,87 +14594,6 @@
                 "data": {},
                 "message": {
                     "type": "string"
-                }
-            }
-        },
-        "schema.SystemCornResp": {
-            "type": "object",
-            "properties": {
-                "corn_expr": {
-                    "description": "corn表达式",
-                    "type": "string"
-                },
-                "create_time": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "created_by": {
-                    "description": "创建人",
-                    "type": "string"
-                },
-                "created_by_user": {
-                    "description": "创建人",
-                    "type": "string"
-                },
-                "id": {
-                    "description": "ID",
-                    "type": "string"
-                },
-                "status": {
-                    "description": "状态",
-                    "type": "number"
-                },
-                "task_code": {
-                    "description": "任务编码",
-                    "type": "string"
-                },
-                "task_name": {
-                    "description": "任务名称",
-                    "type": "string"
-                },
-                "update_time": {
-                    "description": "更新时间",
-                    "type": "string"
-                }
-            }
-        },
-        "schema.UserProtocolResp": {
-            "type": "object",
-            "properties": {
-                "content": {
-                    "description": "协议内容",
-                    "type": "string"
-                },
-                "create_time": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "created_by": {
-                    "description": "创建人id",
-                    "type": "string"
-                },
-                "created_by_user": {
-                    "description": "创建人",
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "tag": {
-                    "description": "标识",
-                    "type": "string"
-                },
-                "title": {
-                    "description": "标题",
-                    "type": "string"
-                },
-                "update_time": {
-                    "description": "更新时间",
-                    "type": "string"
-                },
-                "version": {
-                    "description": "版本",
-                    "type": "number"
                 }
             }
         },
@@ -14048,6 +15065,47 @@
                 }
             }
         },
+        "system_schema.SystemCornResp": {
+            "type": "object",
+            "properties": {
+                "corn_expr": {
+                    "description": "corn表达式",
+                    "type": "string"
+                },
+                "create_time": {
+                    "description": "创建时间",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "创建人",
+                    "type": "string"
+                },
+                "created_by_user": {
+                    "description": "创建人",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "ID",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态",
+                    "type": "number"
+                },
+                "task_code": {
+                    "description": "任务编码",
+                    "type": "string"
+                },
+                "task_name": {
+                    "description": "任务名称",
+                    "type": "string"
+                },
+                "update_time": {
+                    "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
         "system_schema.SystemLogLoginResp": {
             "type": "object",
             "properties": {
@@ -14313,6 +15371,46 @@
                 },
                 "status": {
                     "type": "integer"
+                }
+            }
+        },
+        "user_schema.UserProtocolResp": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "description": "协议内容",
+                    "type": "string"
+                },
+                "create_time": {
+                    "description": "创建时间",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "创建人id",
+                    "type": "string"
+                },
+                "created_by_user": {
+                    "description": "创建人",
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "tag": {
+                    "description": "标识",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "标题",
+                    "type": "string"
+                },
+                "update_time": {
+                    "description": "更新时间",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "版本",
+                    "type": "number"
                 }
             }
         }

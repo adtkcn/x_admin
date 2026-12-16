@@ -7,7 +7,7 @@ import (
 	"errors"
 	"image"
 	"image/png"
-	"io/ioutil"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -110,7 +110,7 @@ func parseAndroidManifest(xmlFile *zip.File) (*androidManifest, error) {
 	}
 	defer rc.Close()
 
-	buf, err := ioutil.ReadAll(rc)
+	buf, err := io.ReadAll(rc)
 	if err != nil {
 		return nil, err
 	}
@@ -176,7 +176,7 @@ func parseIpaFile(plistFile *zip.File) (*AppInfo, error) {
 	}
 	defer rc.Close()
 
-	buf, err := ioutil.ReadAll(rc)
+	buf, err := io.ReadAll(rc)
 	if err != nil {
 		return nil, err
 	}
