@@ -54,23 +54,23 @@ type SystemAuthMenuSortReq struct {
 
 // SystemAuthMenuResp 系统菜单返回信息
 type SystemAuthMenuResp struct {
-	ID         string                `json:"id"`                 // 主键
-	Pid        string                `json:"pid"`                // 上级菜单
-	MenuType   string                `json:"menu_type"`          // 权限类型: [M=目录, C=菜单, A=按钮]
-	MenuName   string                `json:"menu_name"`          // 菜单名称
-	MenuIcon   string                `json:"menu_icon"`          // 菜单图标
-	MenuSort   uint16                `json:"menu_sort"`          // 菜单排序
-	Perms      string                `json:"perms"`              // 权限标识
-	Paths      string                `json:"paths"`              // 路由地址
-	Component  string                `json:"component"`          // 前端组件
-	Selected   string                `json:"selected"`           // 选中路径
-	Params     string                `json:"params"`             // 路由参数
-	IsCache    uint8                 `json:"is_cache"`           // 是否缓存: [0=否, 1=是]
-	IsShow     uint8                 `json:"is_show"`            // 是否显示: [0=否, 1=是]
-	IsDisable  uint8                 `json:"is_disable"`         // 是否禁用: [0=否, 1=是]
-	CreateTime x_null.Time           `json:"create_time"`        // 创建时间
-	UpdateTime x_null.Time           `json:"update_time"`        // 更新时间
-	Children   []*SystemAuthMenuResp `json:"children,omitempty"` // 子集
+	ID         string                `json:"id"`                               // 主键
+	Pid        string                `json:"pid"`                              // 上级菜单
+	MenuType   string                `json:"menu_type" enums:"M,C,A"`          // 权限类型: [M=目录, C=菜单, A=按钮]
+	MenuName   string                `json:"menu_name"`                        // 菜单名称
+	MenuIcon   string                `json:"menu_icon"`                        // 菜单图标
+	MenuSort   uint16                `json:"menu_sort"`                        // 菜单排序
+	Perms      string                `json:"perms"`                            // 权限标识
+	Paths      string                `json:"paths"`                            // 路由地址
+	Component  string                `json:"component"`                        // 前端组件
+	Selected   string                `json:"selected"`                         // 选中路径
+	Params     string                `json:"params"`                           // 路由参数
+	IsCache    uint8                 `json:"is_cache" enums:"0,1"`             // 是否缓存: [0=否, 1=是]
+	IsShow     uint8                 `json:"is_show" enums:"0,1"`              // 是否显示: [0=否, 1=是]
+	IsDisable  uint8                 `json:"is_disable" enums:"0,1"`           // 是否禁用: [0=否, 1=是]
+	CreateTime x_null.Time           `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time           `json:"update_time" swaggertype:"string"` // 更新时间
+	Children   []*SystemAuthMenuResp `json:"children,omitempty"`               // 子集
 }
 
 func (n *SystemAuthMenuResp) GetID() string       { return n.ID }

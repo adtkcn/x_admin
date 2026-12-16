@@ -92,12 +92,9 @@ func (hd *MonitorProjectHandler) Detail(c *gin.Context) {
 // @Summary	监控项目新增
 // @Tags		monitor_project-监控项目
 // @Produce	json
-// @Param		token			header		string				true	"token"
-// @Param		project_key		body		string				false	"项目uuid"
-// @Param		project_name	body		string				false	"项目名称"
-// @Param		project_type	body		string				false	"项目类型go java web node php 等"
-// @Param		status			body		number				false	"是否启用: 0=否, 1=是"
-// @Success	200				{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		MonitorProjectAddReq			true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/monitor_project/add [post]
 func (hd *MonitorProjectHandler) Add(c *gin.Context) {
 	var addReq MonitorProjectAddReq
@@ -111,13 +108,9 @@ func (hd *MonitorProjectHandler) Add(c *gin.Context) {
 // @Summary	监控项目编辑
 // @Tags		monitor_project-监控项目
 // @Produce	json
-// @Param		token			header		string				true	"token"
-// @Param		id				body		string				false	"项目id"
-// @Param		project_key		body		string				false	"项目uuid"
-// @Param		project_name	body		string				false	"项目名称"
-// @Param		project_type	body		string				false	"项目类型go java web node php 等"
-// @Param		status			body		number				false	"是否启用: 0=否, 1=是"
-// @Success	200				{object}	response.Response	"成功"
+// @Param		token	header		string					true	"token"
+// @Param		data	body		MonitorProjectEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response		"成功"
 // @Router		/api/admin/monitor_project/edit [post]
 func (hd *MonitorProjectHandler) Edit(c *gin.Context) {
 	var editReq MonitorProjectEditReq

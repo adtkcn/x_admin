@@ -67,33 +67,25 @@ func (ph PostHandler) Detail(c *gin.Context) {
 // @Summary		岗位新增
 // @Description	新增岗位
 // @Tags			system_post-岗位
-// @Param			token	header		string				true	"token"
-// @Param			name	body		string				true	"岗位名称"
-// @Param			code	body		string				false	"岗位编码"
-// @Param			remarks	body		string				false	"岗位备注"
-// @Param			is_stop	body		uint8				false	"是否停用: [0=否, 1=是]"
-// @Param			sort	body		int					false	"排序"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthPostAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/post/add [post]
 func (ph PostHandler) Add(c *gin.Context) {
 	var addReq system_schema.SystemAuthPostAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.PostService.Add(addReq))
+	createId, e := system_service.PostService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		岗位编辑
 // @Description	编辑岗位
 // @Tags			system_post-岗位
-// @Param			token	header		string				true	"token"
-// @Param			id		body		string				true	"主键"
-// @Param			name	body		string				true	"岗位名称"
-// @Param			code	body		string				false	"岗位编码"
-// @Param			remarks	body		string				false	"岗位备注"
-// @Param			is_stop	body		uint8				false	"是否停用: [0=否, 1=是]"
-// @Param			sort	body		int					false	"排序"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthPostEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/post/edit [post]
 func (ph PostHandler) Edit(c *gin.Context) {
 	var editReq system_schema.SystemAuthPostEditReq

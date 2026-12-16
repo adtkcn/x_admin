@@ -5,7 +5,7 @@ import "github.com/adtkcn/x_null"
 // SystemAuthDeptListReq 部门列表参数
 type SystemAuthDeptListReq struct {
 	Name   string `json:"name" form:"name"`                                       // 部门名称
-	IsStop int8   `json:"isStop" form:"isStop,default=-1" binding:"oneof=-1 0 1"` // 是否停用: [0=否, 1=是]
+	IsStop int8   `json:"isStop" form:"isStop,default=-1" binding:"oneof=-1 0 1"` // 是否停用: [0=否, 1=是] (-1=全部/不筛选)
 }
 
 // SystemAuthDeptDetailReq 部门详情参数
@@ -48,14 +48,14 @@ type SystemAuthDeptSortReq struct {
 
 // SystemAuthDeptResp 系统部门返回信息
 type SystemAuthDeptResp struct {
-	ID         string      `json:"id"`          // 主键
-	Pid        string      `json:"pid"`         // 部门父级
-	Name       string      `json:"name"`        // 部门名称
-	DutyId     string      `json:"duty_id"`     // 负责人id
-	Duty       string      `json:"duty"`        // 负责人
-	Mobile     string      `json:"mobile"`      // 联系电话
-	Sort       uint16      `json:"sort"`        // 排序编号
-	IsStop     uint8       `json:"is_stop"`     // 是否停用: [0=否, 1=是]
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Pid        string      `json:"pid"`                              // 部门父级
+	Name       string      `json:"name"`                             // 部门名称
+	DutyId     string      `json:"duty_id"`                          // 负责人id
+	Duty       string      `json:"duty"`                             // 负责人
+	Mobile     string      `json:"mobile"`                           // 联系电话
+	Sort       uint16      `json:"sort"`                             // 排序编号
+	IsStop     uint8       `json:"is_stop" enums:"0,1"`              // 是否停用: [0=否, 1=是]
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }

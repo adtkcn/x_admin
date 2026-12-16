@@ -35,12 +35,12 @@ type DeviceSpaceSortReq struct {
 }
 
 type DeviceSpaceResp struct {
-	ID         string      `json:"id"`          // 主键
-	Pid        string      `json:"pid"`         // 上级区域
-	Name       string      `json:"name"`        // 区域名称
-	Sort       uint16      `json:"sort"`        // 排序
-	GeoJson    string      `json:"geojson"`     // 区域范围GeoJSON
-	Remark     string      `json:"remark"`      // 备注
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Pid        string      `json:"pid"`                              // 上级区域
+	Name       string      `json:"name"`                             // 区域名称
+	Sort       uint16      `json:"sort"`                             // 排序
+	GeoJson    string      `json:"geojson"`                          // 区域范围GeoJSON
+	Remark     string      `json:"remark"`                           // 备注
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }

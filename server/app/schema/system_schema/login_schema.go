@@ -22,13 +22,13 @@ type SystemLoginReq struct {
 
 // SystemLogLoginResp 登录日志返回信息
 type SystemLogLoginResp struct {
-	ID         string      `json:"id"`          // 主键
-	Email      string      `json:"email"`       // 登录邮箱
-	Ip         string      `json:"ip"`          // 来源IP
-	Os         string      `json:"os"`          // 操作系统
-	Browser    string      `json:"browser"`     // 浏览器
-	Status     int         `json:"status"`      // 操作状态: [1=成功, 2=失败]
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
+	ID         string      `json:"id"`                               // 主键
+	Email      string      `json:"email"`                            // 登录邮箱
+	Ip         string      `json:"ip"`                               // 来源IP
+	Os         string      `json:"os"`                               // 操作系统
+	Browser    string      `json:"browser"`                          // 浏览器
+	Status     int         `json:"status" enums:"1,2"`               // 操作状态: [1=成功, 2=失败]
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
 }
 
 // SystemForgotPwdSendCodeReq 忘记密码-发送验证码请求

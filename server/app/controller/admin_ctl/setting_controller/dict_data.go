@@ -50,37 +50,25 @@ func (ddh DictDataHandler) Detail(c *gin.Context) {
 // @Summary		字典数据新增
 // @Description	新增字典数据
 // @Tags			setting_dictData-字典数据
-// @Param			token	header		string				true	"token"
-// @Param			type_id	body		string				true	"类型ID"
-// @Param			name	body		string				true	"键"
-// @Param			value	body		string				true	"值"
-// @Param			color	body		string				false	"颜色"
-// @Param			remark	body		string				false	"备注"
-// @Param			sort	body		int					false	"排序"
-// @Param			status	body		int8				false	"状态: 0=停用,1=启用"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string									true	"token"
+// @Param			data	body		setting_schema.SettingDictDataAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}			"成功"
 // @Router			/api/admin/setting/dictData/add [post]
 func (ddh DictDataHandler) Add(c *gin.Context) {
 	var addReq setting_schema.SettingDictDataAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictDataService.Add(addReq))
+	createId, e := setting_service.DictDataService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		字典数据编辑
 // @Description	编辑字典数据
 // @Tags			setting_dictData-字典数据
-// @Param			token	header		string				true	"token"
-// @Param			id		body		string				true	"主键"
-// @Param			type_id	body		string				true	"类型ID"
-// @Param			name	body		string				true	"键"
-// @Param			value	body		string				true	"值"
-// @Param			color	body		string				false	"颜色"
-// @Param			remark	body		string				false	"备注"
-// @Param			sort	body		int					false	"排序"
-// @Param			status	body		int8				false	"状态: 0=停用,1=启用"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string									true	"token"
+// @Param			data	body		setting_schema.SettingDictDataEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/setting/dictData/edit [post]
 func (ddh DictDataHandler) Edit(c *gin.Context) {
 	var editReq setting_schema.SettingDictDataEditReq

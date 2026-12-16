@@ -92,26 +92,26 @@ type SystemAuthAdminResp struct {
 	RoleIds []string `json:"role_ids" gorm:"-"`     // 角色ID列表
 	Role    string   `json:"role" excel:"name:角色;"` // 角色名称(逗号分隔)
 
-	IsDisable     uint8       `json:"is_disable" excel:"name:是否禁用;"`        // 是否禁用: [0=否, 1=是]
-	LastLoginIp   string      `json:"last_login_ip" excel:"name:最后登录IP;"`   // 最后登录IP
-	LastLoginTime x_null.Time `json:"last_login_time" excel:"name:最后登录时间;"` // 最后登录时间
-	CreateTime    x_null.Time `json:"create_time" excel:"name:创建时间;"`       // 创建时间
-	UpdateTime    x_null.Time `json:"update_time" excel:"name:更新时间;"`       // 更新时间
+	IsDisable     uint8       `json:"is_disable" excel:"name:是否禁用;" enums:"0,1"`                 // 是否禁用: [0=否, 1=是]
+	LastLoginIp   string      `json:"last_login_ip" excel:"name:最后登录IP;"`                        // 最后登录IP
+	LastLoginTime x_null.Time `json:"last_login_time" excel:"name:最后登录时间;" swaggertype:"string"` // 最后登录时间
+	CreateTime    x_null.Time `json:"create_time" excel:"name:创建时间;" swaggertype:"string"`       // 创建时间
+	UpdateTime    x_null.Time `json:"update_time" excel:"name:更新时间;" swaggertype:"string"`       // 更新时间
 }
 
 // SystemAuthAdminSelfOneResp 当前管理员返回部分信息
 type SystemAuthAdminSelfOneResp struct {
-	ID            string      `json:"id"`              // 主键
-	Email         string      `json:"email"`           // 邮箱(账号)
-	Nickname      string      `json:"nickname"`        // 昵称
-	Avatar        string      `json:"avatar"`          // 头像
-	Role          string      `json:"role"`            // 角色
-	Dept          string      `json:"dept"`            // 部门
-	IsDisable     uint8       `json:"is_disable"`      // 是否禁用: [0=否, 1=是]
-	LastLoginIp   string      `json:"last_login_ip"`   // 最后登录IP
-	LastLoginTime x_null.Time `json:"last_login_time"` // 最后登录时间
-	CreateTime    x_null.Time `json:"create_time"`     // 创建时间
-	UpdateTime    x_null.Time `json:"update_time"`     // 更新时间
+	ID            string      `json:"id"`                                   // 主键
+	Email         string      `json:"email"`                                // 邮箱(账号)
+	Nickname      string      `json:"nickname"`                             // 昵称
+	Avatar        string      `json:"avatar"`                               // 头像
+	Role          string      `json:"role"`                                 // 角色
+	Dept          string      `json:"dept"`                                 // 部门
+	IsDisable     uint8       `json:"is_disable" enums:"0,1"`               // 是否禁用: [0=否, 1=是]
+	LastLoginIp   string      `json:"last_login_ip"`                        // 最后登录IP
+	LastLoginTime x_null.Time `json:"last_login_time" swaggertype:"string"` // 最后登录时间
+	CreateTime    x_null.Time `json:"create_time" swaggertype:"string"`     // 创建时间
+	UpdateTime    x_null.Time `json:"update_time" swaggertype:"string"`     // 更新时间
 }
 
 // SystemAuthAdminSelfResp 当前系统管理员返回信息

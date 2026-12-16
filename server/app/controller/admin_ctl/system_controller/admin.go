@@ -145,42 +145,25 @@ func (ah AdminHandler) Detail(c *gin.Context) {
 // @Summary		管理员新增
 // @Description	新增管理员
 // @Tags			system_admin-管理员
-// @Param			token		header		string				true	"token"
-// @Param			dept_id		body		string				false	"部门ID"
-// @Param			post_id		body		string				false	"岗位ID"
-// @Param			role_ids	body		[]string			false	"角色ID列表"
-// @Param			email		body		string				true	"邮箱(账号)"
-// @Param			nickname	body		string				true	"昵称"
-// @Param			password	body		string				true	"密码"
-// @Param			avatar		body		string				false	"头像"
-// @Param			sort		body		int					false	"排序"
-// @Param			is_disable	body		uint8				false	"是否禁用: [0=否, 1=是]"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthAdminAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/admin/add [post]
 func (ah AdminHandler) Add(c *gin.Context) {
 	var addReq system_schema.SystemAuthAdminAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
 		return
 	}
-	err := system_service.AdminService.Add(addReq)
-	response.JSON(c, nil, err)
+	createId, err := system_service.AdminService.Add(addReq)
+	response.JSON(c, createId, err)
 }
 
 // @Summary		管理员编辑
 // @Description	编辑管理员信息
 // @Tags			system_admin-管理员
-// @Param			token		header		string				true	"token"
-// @Param			id			body		string				true	"主键"
-// @Param			dept_id		body		string				false	"部门ID"
-// @Param			post_id		body		string				false	"岗位ID"
-// @Param			role_ids	body		[]string			false	"角色ID列表"
-// @Param			email		body		string				true	"邮箱(账号)"
-// @Param			nickname	body		string				true	"昵称"
-// @Param			password	body		string				false	"密码"
-// @Param			avatar		body		string				false	"头像"
-// @Param			sort		body		int					false	"排序"
-// @Param			is_disable	body		uint8				false	"是否禁用: [0=否, 1=是]"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string									true	"token"
+// @Param			data	body		system_schema.SystemAuthAdminEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/system/admin/edit [post]
 func (ah AdminHandler) Edit(c *gin.Context) {
 	var editReq system_schema.SystemAuthAdminEditReq

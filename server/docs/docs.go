@@ -53,7 +53,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -244,7 +256,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -585,30 +609,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "文件哈希记录ID",
-                        "name": "file_hash_id",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "目标分类ID",
-                        "name": "cid",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "文件展示名",
-                        "name": "file_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/common_schema.CommonAlbumAddFromFileReq"
                         }
                     }
                 ],
@@ -650,20 +656,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "父类目ID",
-                        "name": "pid",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "类目名称",
-                        "name": "name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/common_schema.CommonCateAddReq"
                         }
                     }
                 ],
@@ -671,7 +669,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -1237,51 +1247,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "模板",
-                        "name": "template_id",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人id",
-                        "name": "apply_user_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人昵称",
-                        "name": "apply_user_nickname",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程名称",
-                        "name": "flow_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单值",
-                        "name": "form_value",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "状态：1待提交，2审批中，3审批完成，4审批失败",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/flow_schema.FlowApplyAddReq"
                         }
                     }
                 ],
@@ -1289,7 +1260,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -1396,35 +1379,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "申请id",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程名称",
-                        "name": "flow_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单值",
-                        "name": "form_value",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "状态：1待提交，2审批中，3审批完成，4审批失败",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/flow_schema.FlowApplyEditReq"
                         }
                     }
                 ],
@@ -1591,99 +1551,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "申请id",
-                        "name": "apply_id",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "模板id",
-                        "name": "template_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人id",
-                        "name": "apply_user_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人昵称",
-                        "name": "apply_user_nickname",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "审批人id",
-                        "name": "approver_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "审批用户昵称",
-                        "name": "approver_nickname",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点",
-                        "name": "node_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点名称",
-                        "name": "node_label",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点类型",
-                        "name": "node_type",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单值",
-                        "name": "form_value",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "通过状态：1待处理，2通过，3拒绝",
-                        "name": "pass_status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "通过备注",
-                        "name": "pass_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/flow_schema.FlowHistoryAddReq"
                         }
                     }
                 ],
@@ -1691,7 +1564,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -1888,107 +1773,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "历史id",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请id",
-                        "name": "apply_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "模板id",
-                        "name": "template_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人id",
-                        "name": "apply_user_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "申请人昵称",
-                        "name": "apply_user_nickname",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "审批人id",
-                        "name": "approver_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "审批用户昵称",
-                        "name": "approver_nickname",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点",
-                        "name": "node_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点名称",
-                        "name": "node_label",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "节点类型",
-                        "name": "node_type",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单值",
-                        "name": "form_value",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "通过状态：1待处理，2通过，3拒绝",
-                        "name": "pass_status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "通过备注",
-                        "name": "pass_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/flow_schema.FlowHistoryEditReq"
                         }
                     }
                 ],
@@ -2319,51 +2109,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "流程名称",
-                        "name": "flow_name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程分类",
-                        "name": "flow_group",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "流程描述",
-                        "name": "flow_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单配置",
-                        "name": "flow_form_data",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程配置",
-                        "name": "flow_process_data",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程配置list数据",
-                        "name": "flow_process_data_list",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/flow_schema.FlowTemplateAddReq"
                         }
                     }
                 ],
@@ -2371,7 +2122,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -2466,59 +2229,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "模板id",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程名称",
-                        "name": "flow_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程分类",
-                        "name": "flow_group",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "流程描述",
-                        "name": "flow_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表单配置",
-                        "name": "flow_form_data",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程配置",
-                        "name": "flow_process_data",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "流程配置list数据",
-                        "name": "flow_process_data_list",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/flow_schema.FlowTemplateEditReq"
                         }
                     }
                 ],
@@ -2851,133 +2567,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表名",
-                        "name": "table_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "实体名称",
-                        "name": "entity_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "表描述",
-                        "name": "table_comment",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "作者名称",
-                        "name": "author_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "备注信息",
-                        "name": "remarks",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "生成模板方式: [crud=单表, tree=树表]",
-                        "name": "gen_tpl",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "模块名",
-                        "name": "module_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "功能名",
-                        "name": "function_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "树表主键",
-                        "name": "tree_primary",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "树表父键",
-                        "name": "tree_parent",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "树表名称",
-                        "name": "tree_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "子表名称",
-                        "name": "sub_table_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "子表外键",
-                        "name": "sub_table_fk",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字段列表",
-                        "name": "columns",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/generator_schema.EditColumn"
-                            }
+                            "$ref": "#/definitions/generator_schema.EditTableReq"
                         }
                     }
                 ],
@@ -3355,7 +2950,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -3769,7 +3376,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -3995,7 +3614,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -4266,7 +3897,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -4492,7 +4135,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -5805,35 +5460,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "项目uuid",
-                        "name": "project_key",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "项目名称",
-                        "name": "project_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "项目类型go java web node php 等",
-                        "name": "project_type",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否启用: 0=否, 1=是",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
+                            "$ref": "#/definitions/monitor_schema.MonitorProjectAddReq"
                         }
                     }
                 ],
@@ -5841,7 +5473,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -5984,43 +5628,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "项目id",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "项目uuid",
-                        "name": "project_key",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "项目名称",
-                        "name": "project_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "项目类型go java web node php 等",
-                        "name": "project_type",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否启用: 0=否, 1=是",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
+                            "$ref": "#/definitions/monitor_schema.MonitorProjectEditReq"
                         }
                     }
                 ],
@@ -6412,62 +6025,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "类型ID",
-                        "name": "type_id",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "键",
-                        "name": "name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "值",
-                        "name": "value",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "颜色",
-                        "name": "color",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "备注",
-                        "name": "remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "状态: 0=停用,1=启用",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/setting_schema.SettingDictDataAddReq"
                         }
                     }
                 ],
@@ -6475,7 +6038,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -6646,71 +6221,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "类型ID",
-                        "name": "type_id",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "键",
-                        "name": "name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "值",
-                        "name": "value",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "颜色",
-                        "name": "color",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "备注",
-                        "name": "remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "状态: 0=停用,1=启用",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/setting_schema.SettingDictDataEditReq"
                         }
                     }
                 ],
@@ -6740,38 +6256,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "字典名称",
-                        "name": "dict_name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典类型",
-                        "name": "dict_type",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典备注",
-                        "name": "dict_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典状态: 0/1",
-                        "name": "dict_status",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/setting_schema.SettingDictTypeAddReq"
                         }
                     }
                 ],
@@ -6779,7 +6269,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -6925,47 +6427,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典名称",
-                        "name": "dict_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典类型",
-                        "name": "dict_type",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典备注",
-                        "name": "dict_remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "字典状态: 0/1",
-                        "name": "dict_status",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/setting_schema.SettingDictTypeEditReq"
                         }
                     }
                 ],
@@ -7234,81 +6701,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "部门ID",
-                        "name": "dept_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位ID",
-                        "name": "post_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "角色ID列表",
-                        "name": "role_ids",
-                        "in": "body",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    {
-                        "description": "邮箱(账号)",
-                        "name": "email",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "昵称",
-                        "name": "nickname",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "密码",
-                        "name": "password",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "头像",
-                        "name": "avatar",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthAdminAddReq"
                         }
                     }
                 ],
@@ -7316,7 +6714,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -7453,89 +6863,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "部门ID",
-                        "name": "dept_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位ID",
-                        "name": "post_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "角色ID列表",
-                        "name": "role_ids",
-                        "in": "body",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    {
-                        "description": "邮箱(账号)",
-                        "name": "email",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "昵称",
-                        "name": "nickname",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "密码",
-                        "name": "password",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "头像",
-                        "name": "avatar",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthAdminEditReq"
                         }
                     }
                 ],
@@ -7928,60 +7261,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "部门父级",
-                        "name": "pid",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "部门名称",
-                        "name": "name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "负责人id",
-                        "name": "duty_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "负责人",
-                        "name": "duty",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "联系电话",
-                        "name": "mobile",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否停用: [0=否, 1=是]",
-                        "name": "is_stop",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "排序编号",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthDeptAddReq"
                         }
                     }
                 ],
@@ -7989,7 +7274,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -8132,69 +7429,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "部门父级",
-                        "name": "pid",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "部门名称",
-                        "name": "name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "负责人id",
-                        "name": "duty_id",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "负责人",
-                        "name": "duty",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "联系电话",
-                        "name": "mobile",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否停用: [0=否, 1=是]",
-                        "name": "is_stop",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "排序编号",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthDeptEditReq"
                         }
                     }
                 ],
@@ -8717,109 +7957,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "上级菜单",
-                        "name": "pid",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "权限类型: [M=目录, C=菜单, A=按钮]",
-                        "name": "menu_type",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单名称",
-                        "name": "menu_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单图标",
-                        "name": "menu_icon",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单排序",
-                        "name": "menu_sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "权限标识",
-                        "name": "perms",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "路由地址",
-                        "name": "paths",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "前端组件",
-                        "name": "component",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "选中路径",
-                        "name": "selected",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "路由参数",
-                        "name": "params",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否缓存: [0=否, 1=是]",
-                        "name": "is_cache",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否显示: [0=否, 1=是]",
-                        "name": "is_show",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthMenuAddReq"
                         }
                     }
                 ],
@@ -8827,7 +7970,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -8929,118 +8084,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "上级菜单",
-                        "name": "pid",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "权限类型: [M=目录, C=菜单, A=按钮]",
-                        "name": "menu_type",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单名称",
-                        "name": "menu_name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单图标",
-                        "name": "menu_icon",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "菜单排序",
-                        "name": "menu_sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "权限标识",
-                        "name": "perms",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "路由地址",
-                        "name": "paths",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "前端组件",
-                        "name": "component",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "选中路径",
-                        "name": "selected",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "路由参数",
-                        "name": "params",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否缓存: [0=否, 1=是]",
-                        "name": "is_cache",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否显示: [0=否, 1=是]",
-                        "name": "is_show",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthMenuEditReq"
                         }
                     }
                 ],
@@ -9473,44 +8522,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "岗位名称",
-                        "name": "name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位编码",
-                        "name": "code",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位备注",
-                        "name": "remarks",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否停用: [0=否, 1=是]",
-                        "name": "is_stop",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthPostAddReq"
                         }
                     }
                 ],
@@ -9518,7 +8535,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -9661,53 +8690,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位名称",
-                        "name": "name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位编码",
-                        "name": "code",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "岗位备注",
-                        "name": "remarks",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "是否停用: [0=否, 1=是]",
-                        "name": "is_stop",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
+                            "$ref": "#/definitions/system_schema.SystemAuthPostEditReq"
                         }
                     }
                 ],
@@ -9820,44 +8808,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "角色名称",
-                        "name": "name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "角色排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "角色备注",
-                        "name": "remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "关联菜单",
-                        "name": "menuIds",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/system_schema.SystemAuthRoleAddReq"
                         }
                     }
                 ],
@@ -9865,7 +8821,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -10008,53 +8976,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "主键",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "角色名称",
-                        "name": "name",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "角色排序",
-                        "name": "sort",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "是否禁用: [0=否, 1=是]",
-                        "name": "is_disable",
-                        "in": "body",
-                        "schema": {
-                            "type": "integer"
-                        }
-                    },
-                    {
-                        "description": "角色备注",
-                        "name": "remark",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "关联菜单",
-                        "name": "menuIds",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/system_schema.SystemAuthRoleEditReq"
                         }
                     }
                 ],
@@ -10150,35 +9077,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "任务名称",
-                        "name": "task_name",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "任务编码",
-                        "name": "task_code",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "corn表达式",
-                        "name": "corn_expr",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "状态",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
+                            "$ref": "#/definitions/system_schema.SystemCornAddReq"
                         }
                     }
                 ],
@@ -10186,7 +9090,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -10328,43 +9244,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "taskid",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "任务名称",
-                        "name": "task_name",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "任务编码",
-                        "name": "task_code",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "corn表达式",
-                        "name": "corn_expr",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "状态",
-                        "name": "status",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
+                            "$ref": "#/definitions/system_schema.SystemCornEditReq"
                         }
                     }
                 ],
@@ -10782,8 +9667,39 @@ const docTemplate = `{
         },
         "/api/admin/user/edit": {
             "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "user-用户"
+                ],
                 "summary": "用户编辑",
-                "responses": {}
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "token",
+                        "name": "token",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "编辑参数",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/user_schema.UserEditReq"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "成功",
+                        "schema": {
+                            "$ref": "#/definitions/response.Response"
+                        }
+                    }
+                }
             }
         },
         "/api/admin/user/kick": {
@@ -10819,35 +9735,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "标识",
-                        "name": "tag",
+                        "description": "新增参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "版本",
-                        "name": "version",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "description": "标题",
-                        "name": "title",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "协议内容",
-                        "name": "content",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/user_schema.UserProtocolAddReq"
                         }
                     }
                 ],
@@ -10855,7 +9748,19 @@ const docTemplate = `{
                     "200": {
                         "description": "成功",
                         "schema": {
-                            "$ref": "#/definitions/response.Response"
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/response.Response"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     }
                 }
@@ -10997,43 +9902,12 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "description": "id",
-                        "name": "id",
+                        "description": "编辑参数",
+                        "name": "data",
                         "in": "body",
+                        "required": true,
                         "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "标识",
-                        "name": "tag",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "版本",
-                        "name": "version",
-                        "in": "body",
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "description": "标题",
-                        "name": "title",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "description": "协议内容",
-                        "name": "content",
-                        "in": "body",
-                        "schema": {
-                            "type": "string"
+                            "$ref": "#/definitions/user_schema.UserProtocolEditReq"
                         }
                     }
                 ],
@@ -12699,7 +11573,11 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "状态 1启用 0停用",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "title": {
                     "description": "素材标题",
@@ -12783,6 +11661,12 @@ const docTemplate = `{
                 "type": {
                     "description": "展示类型",
                     "type": "string",
+                    "enum": [
+                        "banner",
+                        "popup",
+                        "splash",
+                        "text"
+                    ],
                     "example": "banner"
                 },
                 "width": {
@@ -12938,6 +11822,10 @@ const docTemplate = `{
                 "status": {
                     "description": "状态 1启用 0停用",
                     "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ],
                     "example": 1
                 },
                 "type": {
@@ -12959,6 +11847,28 @@ const docTemplate = `{
                     "description": "建议宽度(px)",
                     "type": "integer",
                     "example": 750
+                }
+            }
+        },
+        "common_schema.CommonAlbumAddFromFileReq": {
+            "type": "object",
+            "required": [
+                "cid",
+                "file_hash_id",
+                "file_name"
+            ],
+            "properties": {
+                "cid": {
+                    "description": "目标相册分类ID",
+                    "type": "string"
+                },
+                "file_hash_id": {
+                    "description": "已上传文件的哈希记录ID",
+                    "type": "string"
+                },
+                "file_name": {
+                    "description": "文件展示名",
+                    "type": "string"
                 }
             }
         },
@@ -13000,6 +11910,25 @@ const docTemplate = `{
                 "uri": {
                     "description": "Path       string      ` + "`" + `json:\"path\"` + "`" + `         // 访问地址（GET /api/uploads/:id）",
                     "type": "string"
+                }
+            }
+        },
+        "common_schema.CommonCateAddReq": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "description": "分类名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "pid": {
+                    "description": "父级ID",
+                    "type": "string",
+                    "minLength": 0
                 }
             }
         },
@@ -13057,6 +11986,56 @@ const docTemplate = `{
                 }
             }
         },
+        "flow_schema.FlowApplyAddReq": {
+            "type": "object",
+            "properties": {
+                "apply_user_id": {
+                    "description": "申请人id",
+                    "type": "string"
+                },
+                "apply_user_nickname": {
+                    "description": "申请人昵称",
+                    "type": "string"
+                },
+                "flow_name": {
+                    "description": "流程名称",
+                    "type": "string"
+                },
+                "form_value": {
+                    "description": "表单值",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态：1待提交，2审批中，3审批完成，4审批失败",
+                    "type": "integer"
+                },
+                "template_id": {
+                    "description": "模板",
+                    "type": "string"
+                }
+            }
+        },
+        "flow_schema.FlowApplyEditReq": {
+            "type": "object",
+            "properties": {
+                "flow_name": {
+                    "description": "流程名称",
+                    "type": "string"
+                },
+                "form_value": {
+                    "description": "表单值",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "申请id",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态：1待提交，2审批中，3审批完成，4审批失败",
+                    "type": "integer"
+                }
+            }
+        },
         "flow_schema.FlowApplyResp": {
             "type": "object",
             "properties": {
@@ -13101,11 +12080,18 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
+                    "description": "申请id",
                     "type": "string"
                 },
                 "status": {
                     "description": "状态：1待提交，2审批中，3审批完成，4审批失败",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        2,
+                        3,
+                        4
+                    ]
                 },
                 "template_id": {
                     "description": "模板",
@@ -13113,6 +12099,116 @@ const docTemplate = `{
                 },
                 "update_time": {
                     "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
+        "flow_schema.FlowHistoryAddReq": {
+            "type": "object",
+            "properties": {
+                "apply_id": {
+                    "description": "申请id",
+                    "type": "string"
+                },
+                "apply_user_id": {
+                    "description": "申请人id",
+                    "type": "string"
+                },
+                "apply_user_nickname": {
+                    "description": "申请人昵称",
+                    "type": "string"
+                },
+                "approver_id": {
+                    "description": "审批人id",
+                    "type": "string"
+                },
+                "approver_nickname": {
+                    "description": "审批用户昵称",
+                    "type": "string"
+                },
+                "form_value": {
+                    "description": "表单值",
+                    "type": "string"
+                },
+                "node_id": {
+                    "description": "节点",
+                    "type": "string"
+                },
+                "node_label": {
+                    "description": "节点名称",
+                    "type": "string"
+                },
+                "node_type": {
+                    "description": "节点类型",
+                    "type": "string"
+                },
+                "pass_remark": {
+                    "description": "通过备注",
+                    "type": "string"
+                },
+                "pass_status": {
+                    "description": "通过状态：1待处理，2通过，3拒绝",
+                    "type": "integer"
+                },
+                "template_id": {
+                    "description": "模板id",
+                    "type": "string"
+                }
+            }
+        },
+        "flow_schema.FlowHistoryEditReq": {
+            "type": "object",
+            "properties": {
+                "apply_id": {
+                    "description": "申请id",
+                    "type": "string"
+                },
+                "apply_user_id": {
+                    "description": "申请人id",
+                    "type": "string"
+                },
+                "apply_user_nickname": {
+                    "description": "申请人昵称",
+                    "type": "string"
+                },
+                "approver_id": {
+                    "description": "审批人id",
+                    "type": "string"
+                },
+                "approver_nickname": {
+                    "description": "审批用户昵称",
+                    "type": "string"
+                },
+                "form_value": {
+                    "description": "表单值",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "历史id",
+                    "type": "string"
+                },
+                "node_id": {
+                    "description": "节点",
+                    "type": "string"
+                },
+                "node_label": {
+                    "description": "节点名称",
+                    "type": "string"
+                },
+                "node_type": {
+                    "description": "节点类型",
+                    "type": "string"
+                },
+                "pass_remark": {
+                    "description": "通过备注",
+                    "type": "string"
+                },
+                "pass_status": {
+                    "description": "通过状态：1待处理，2通过，3拒绝",
+                    "type": "integer"
+                },
+                "template_id": {
+                    "description": "模板id",
                     "type": "string"
                 }
             }
@@ -13154,7 +12250,11 @@ const docTemplate = `{
                 },
                 "is_show": {
                     "description": "是否显示：0隐藏，1显示",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "node_id": {
                     "description": "节点",
@@ -13165,8 +12265,15 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "node_type": {
-                    "description": "节点类型",
-                    "type": "string"
+                    "description": "节点类型：bpmn:startEvent / bpmn:userTask / bpmn:notifyTask / bpmn:exclusiveGateway / bpmn:endEvent",
+                    "type": "string",
+                    "enum": [
+                        "bpmn:startEvent",
+                        "bpmn:userTask",
+                        "bpmn:notifyTask",
+                        "bpmn:exclusiveGateway",
+                        "bpmn:endEvent"
+                    ]
                 },
                 "pass_remark": {
                     "description": "通过备注",
@@ -13174,7 +12281,12 @@ const docTemplate = `{
                 },
                 "pass_status": {
                     "description": "通过状态：1待处理，2通过，3拒绝",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        2,
+                        3
+                    ]
                 },
                 "template_id": {
                     "description": "模板id",
@@ -13182,6 +12294,68 @@ const docTemplate = `{
                 },
                 "update_time": {
                     "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
+        "flow_schema.FlowTemplateAddReq": {
+            "type": "object",
+            "properties": {
+                "flow_form_data": {
+                    "description": "表单配置",
+                    "type": "string"
+                },
+                "flow_group": {
+                    "description": "流程分类",
+                    "type": "integer"
+                },
+                "flow_name": {
+                    "description": "流程名称",
+                    "type": "string"
+                },
+                "flow_process_data": {
+                    "description": "流程配置",
+                    "type": "string"
+                },
+                "flow_process_data_list": {
+                    "description": "流程配置list数据",
+                    "type": "string"
+                },
+                "flow_remark": {
+                    "description": "流程描述",
+                    "type": "string"
+                }
+            }
+        },
+        "flow_schema.FlowTemplateEditReq": {
+            "type": "object",
+            "properties": {
+                "flow_form_data": {
+                    "description": "表单配置",
+                    "type": "string"
+                },
+                "flow_group": {
+                    "description": "流程分类",
+                    "type": "integer"
+                },
+                "flow_name": {
+                    "description": "流程名称",
+                    "type": "string"
+                },
+                "flow_process_data": {
+                    "description": "流程配置",
+                    "type": "string"
+                },
+                "flow_process_data_list": {
+                    "description": "流程配置list数据",
+                    "type": "string"
+                },
+                "flow_remark": {
+                    "description": "流程描述",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "模板id",
                     "type": "string"
                 }
             }
@@ -13214,6 +12388,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
+                    "description": "模板id",
                     "type": "string"
                 }
             }
@@ -13379,6 +12554,99 @@ const docTemplate = `{
                 }
             }
         },
+        "generator_schema.EditTableReq": {
+            "type": "object",
+            "required": [
+                "columns",
+                "entity_name",
+                "function_name",
+                "id",
+                "module_name",
+                "table_comment",
+                "table_name"
+            ],
+            "properties": {
+                "author_name": {
+                    "description": "作者名称",
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "columns": {
+                    "description": "字段列表",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/generator_schema.EditColumn"
+                    }
+                },
+                "entity_name": {
+                    "description": "实体名称",
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                },
+                "function_name": {
+                    "description": "生成功能名",
+                    "type": "string",
+                    "maxLength": 60,
+                    "minLength": 1
+                },
+                "gen_tpl": {
+                    "description": "生成模板方式: [crud=单表, tree=树表]",
+                    "type": "string",
+                    "enum": [
+                        "crud",
+                        "tree"
+                    ]
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "module_name": {
+                    "description": "生成模块名",
+                    "type": "string",
+                    "maxLength": 60,
+                    "minLength": 1
+                },
+                "remarks": {
+                    "description": "备注信息",
+                    "type": "string",
+                    "maxLength": 60
+                },
+                "sub_table_fk": {
+                    "description": "子表外键",
+                    "type": "string"
+                },
+                "sub_table_name": {
+                    "description": "子表名称",
+                    "type": "string"
+                },
+                "table_comment": {
+                    "description": "表描述",
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                },
+                "table_name": {
+                    "description": "表名称",
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 1
+                },
+                "tree_name": {
+                    "description": "树表名称",
+                    "type": "string"
+                },
+                "tree_parent": {
+                    "description": "树表父键",
+                    "type": "string"
+                },
+                "tree_primary": {
+                    "description": "树表主键",
+                    "type": "string"
+                }
+            }
+        },
         "generator_schema.GenTableResp": {
             "type": "object",
             "properties": {
@@ -13445,7 +12713,12 @@ const docTemplate = `{
                 },
                 "severity": {
                     "description": "级别: -1=故障, 1=轻微, 2=严重(数值即危害序,3+预留)",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        -1,
+                        1,
+                        2
+                    ]
                 },
                 "sn": {
                     "description": "设备编号",
@@ -13461,7 +12734,11 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "状态: 1=告警中, 0=已恢复",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "triggered_at": {
                     "description": "首次触发时间",
@@ -13613,6 +12890,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ts": {
+                    "description": "心跳时间戳(毫秒)",
                     "type": "integer"
                 }
             }
@@ -13621,18 +12899,23 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "id": {
+                    "description": "设备主键",
                     "type": "string"
                 },
                 "latitude": {
+                    "description": "纬度",
                     "type": "number"
                 },
                 "longitude": {
+                    "description": "经度",
                     "type": "number"
                 },
                 "name": {
+                    "description": "设备名称",
                     "type": "string"
                 },
                 "product_id": {
+                    "description": "产品ID",
                     "type": "string"
                 },
                 "severity": {
@@ -13640,14 +12923,20 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "sn": {
+                    "description": "设备编号",
                     "type": "string"
                 },
                 "space_id": {
+                    "description": "区域ID",
                     "type": "string"
                 },
                 "status": {
                     "description": "0=离线 1=在线",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 }
             }
         },
@@ -13708,7 +12997,12 @@ const docTemplate = `{
                 },
                 "product_node_type": {
                     "description": "所属产品节点类型: DEVICE/GATEWAY/EDGE",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "DEVICE",
+                        "GATEWAY",
+                        "EDGE"
+                    ]
                 },
                 "remark": {
                     "description": "备注",
@@ -13728,7 +13022,11 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "在线状态（系统自动维护）",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "update_time": {
                     "description": "更新时间",
@@ -13877,12 +13175,15 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "device_id": {
+                    "description": "设备ID",
                     "type": "string"
                 },
                 "last_offline_time": {
+                    "description": "最后离线时间",
                     "type": "string"
                 },
                 "last_online_time": {
+                    "description": "最后上线时间",
                     "type": "string"
                 },
                 "last_seen_ms": {
@@ -13902,6 +13203,7 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "sn": {
+                    "description": "设备编号",
                     "type": "string"
                 },
                 "updated_at": {
@@ -14243,7 +13545,12 @@ const docTemplate = `{
                 },
                 "device_type": {
                     "description": "节点类型: DEVICE=直连设备, GATEWAY=网关设备, EDGE=边缘主机",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "DEVICE",
+                        "GATEWAY",
+                        "EDGE"
+                    ]
                 },
                 "id": {
                     "description": "主键",
@@ -14251,7 +13558,11 @@ const docTemplate = `{
                 },
                 "is_stop": {
                     "description": "是否停用",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "name": {
                     "description": "产品名称",
@@ -14263,7 +13574,13 @@ const docTemplate = `{
                 },
                 "protocol": {
                     "description": "接入协议",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "mqtt",
+                        "tcp",
+                        "http",
+                        "ws"
+                    ]
                 },
                 "remark": {
                     "description": "备注",
@@ -14391,7 +13708,11 @@ const docTemplate = `{
                 },
                 "is_stop": {
                     "description": "是否停用",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "name": {
                     "description": "规则链名称",
@@ -14423,7 +13744,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "client_id": {
-                    "description": "客户端id",
+                    "description": "sdk客户端id",
                     "type": "string"
                 },
                 "country": {
@@ -14447,8 +13768,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_delete": {
-                    "description": "是否删除",
-                    "type": "integer"
+                    "description": "是否删除: 0=否, 1=是",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "operator": {
                     "description": "运营商",
@@ -14459,7 +13784,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "project_key": {
-                    "description": "项目key",
+                    "description": "项目key(项目uuid)",
                     "type": "string"
                 },
                 "province": {
@@ -14467,7 +13792,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "ua": {
-                    "description": "用户代理",
+                    "description": "用户代理(ua)",
                     "type": "string"
                 },
                 "update_time": {
@@ -14488,7 +13813,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "client_id": {
-                    "description": "客户端id",
+                    "description": "sdk客户端id",
                     "type": "string"
                 },
                 "create_time": {
@@ -14496,7 +13821,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "event_type": {
-                    "description": "事件类型",
+                    "description": "事件类型(SDK上报)",
                     "type": "string"
                 },
                 "id": {
@@ -14504,11 +13829,15 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_delete": {
-                    "description": "是否删除",
-                    "type": "integer"
+                    "description": "是否删除: 0=否, 1=是",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "md5": {
-                    "description": "md5值",
+                    "description": "错误指纹(md5)",
                     "type": "string"
                 },
                 "message": {
@@ -14520,7 +13849,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "project_key": {
-                    "description": "项目key",
+                    "description": "项目key(项目uuid)",
                     "type": "string"
                 },
                 "stack": {
@@ -14537,6 +13866,55 @@ const docTemplate = `{
                 }
             }
         },
+        "monitor_schema.MonitorProjectAddReq": {
+            "type": "object",
+            "properties": {
+                "project_key": {
+                    "description": "项目key(项目uuid)",
+                    "type": "string"
+                },
+                "project_name": {
+                    "description": "项目名称",
+                    "type": "string"
+                },
+                "project_type": {
+                    "description": "项目类型(go/java/web/node/php等)",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "是否启用: 0=否, 1=是",
+                    "type": "integer"
+                }
+            }
+        },
+        "monitor_schema.MonitorProjectEditReq": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "description": "项目ID",
+                    "type": "string"
+                },
+                "project_key": {
+                    "description": "项目key(项目uuid)",
+                    "type": "string"
+                },
+                "project_name": {
+                    "description": "项目名称",
+                    "type": "string"
+                },
+                "project_type": {
+                    "description": "项目类型(go/java/web/node/php等)",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "是否启用: 0=否, 1=是",
+                    "type": "integer"
+                }
+            }
+        },
         "monitor_schema.MonitorProjectResp": {
             "type": "object",
             "properties": {
@@ -14549,11 +13927,15 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "is_delete": {
-                    "description": "是否删除",
-                    "type": "integer"
+                    "description": "是否删除: 0=否, 1=是",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "project_key": {
-                    "description": "项目key",
+                    "description": "项目key(项目uuid)",
                     "type": "string"
                 },
                 "project_name": {
@@ -14561,12 +13943,16 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "project_type": {
-                    "description": "项目类型",
+                    "description": "项目类型(go/java/web/node/php等)",
                     "type": "string"
                 },
                 "status": {
-                    "description": "状态",
-                    "type": "integer"
+                    "description": "是否启用: 0=否, 1=是",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "update_time": {
                     "description": "更新时间",
@@ -14619,6 +14005,105 @@ const docTemplate = `{
                 }
             }
         },
+        "setting_schema.SettingDictDataAddReq": {
+            "type": "object",
+            "required": [
+                "name",
+                "type_id",
+                "value"
+            ],
+            "properties": {
+                "color": {
+                    "description": "颜色",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "键",
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "remark": {
+                    "description": "备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "sort": {
+                    "description": "排序",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "status": {
+                    "description": "状态: 0=停用,1=启用",
+                    "type": "integer",
+                    "enum": [
+                        -1,
+                        0,
+                        1
+                    ]
+                },
+                "type_id": {
+                    "description": "类型",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "值",
+                    "type": "string",
+                    "maxLength": 200
+                }
+            }
+        },
+        "setting_schema.SettingDictDataEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "type_id",
+                "value"
+            ],
+            "properties": {
+                "color": {
+                    "description": "颜色",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "键",
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "remark": {
+                    "description": "备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "sort": {
+                    "description": "排序",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "status": {
+                    "description": "状态: 0=停用,1=启用",
+                    "type": "integer",
+                    "enum": [
+                        -1,
+                        0,
+                        1
+                    ]
+                },
+                "type_id": {
+                    "description": "类型",
+                    "type": "string"
+                },
+                "value": {
+                    "description": "值",
+                    "type": "string",
+                    "maxLength": 200
+                }
+            }
+        },
         "setting_schema.SettingDictDataResp": {
             "type": "object",
             "properties": {
@@ -14647,8 +14132,12 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "status": {
-                    "description": "状态: [0=停用, 1=禁用]",
-                    "type": "integer"
+                    "description": "状态: [0=停用, 1=启用]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "type_id": {
                     "description": "类型",
@@ -14660,6 +14149,77 @@ const docTemplate = `{
                 },
                 "value": {
                     "description": "值",
+                    "type": "string"
+                }
+            }
+        },
+        "setting_schema.SettingDictTypeAddReq": {
+            "type": "object",
+            "required": [
+                "dict_name",
+                "dict_status",
+                "dict_type"
+            ],
+            "properties": {
+                "dict_name": {
+                    "description": "字典名称",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "dict_remark": {
+                    "description": "字典备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "dict_status": {
+                    "description": "字典状态: 0/1",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "dict_type": {
+                    "description": "字典类型",
+                    "type": "string",
+                    "maxLength": 200
+                }
+            }
+        },
+        "setting_schema.SettingDictTypeEditReq": {
+            "type": "object",
+            "required": [
+                "dict_name",
+                "dict_status",
+                "dict_type",
+                "id"
+            ],
+            "properties": {
+                "dict_name": {
+                    "description": "字典名称",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "dict_remark": {
+                    "description": "字典备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "dict_status": {
+                    "description": "字典状态: 0/1",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "dict_type": {
+                    "description": "字典类型",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "id": {
+                    "description": "主键",
                     "type": "string"
                 }
             }
@@ -14681,7 +14241,11 @@ const docTemplate = `{
                 },
                 "dict_status": {
                     "description": "字典状态",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "dict_type": {
                     "description": "字典类型",
@@ -14702,7 +14266,11 @@ const docTemplate = `{
             "properties": {
                 "enabled": {
                     "description": "当前开关：0关闭 1开启",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "key": {
                     "description": "渠道标识：site/email/app 等",
@@ -14711,6 +14279,126 @@ const docTemplate = `{
                 "label": {
                     "description": "渠道展示名称",
                     "type": "string"
+                }
+            }
+        },
+        "system_schema.SystemAuthAdminAddReq": {
+            "type": "object",
+            "required": [
+                "email",
+                "nickname",
+                "password"
+            ],
+            "properties": {
+                "avatar": {
+                    "description": "头像",
+                    "type": "string"
+                },
+                "dept_id": {
+                    "description": "部门ID",
+                    "type": "string"
+                },
+                "email": {
+                    "description": "邮箱(账号)",
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 5
+                },
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "nickname": {
+                    "description": "昵称",
+                    "type": "string",
+                    "maxLength": 32,
+                    "minLength": 2
+                },
+                "password": {
+                    "description": "密码",
+                    "type": "string"
+                },
+                "post_id": {
+                    "description": "岗位ID",
+                    "type": "string"
+                },
+                "role_ids": {
+                    "description": "角色ID列表",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "sort": {
+                    "description": "排序",
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "system_schema.SystemAuthAdminEditReq": {
+            "type": "object",
+            "required": [
+                "email",
+                "id",
+                "nickname"
+            ],
+            "properties": {
+                "avatar": {
+                    "description": "头像",
+                    "type": "string"
+                },
+                "dept_id": {
+                    "description": "部门ID",
+                    "type": "string"
+                },
+                "email": {
+                    "description": "邮箱(账号)",
+                    "type": "string",
+                    "maxLength": 200,
+                    "minLength": 5
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "nickname": {
+                    "description": "昵称",
+                    "type": "string",
+                    "maxLength": 32,
+                    "minLength": 2
+                },
+                "password": {
+                    "description": "密码",
+                    "type": "string"
+                },
+                "post_id": {
+                    "description": "岗位ID",
+                    "type": "string"
+                },
+                "role_ids": {
+                    "description": "角色ID列表",
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "sort": {
+                    "description": "排序",
+                    "type": "integer",
+                    "minimum": 0
                 }
             }
         },
@@ -14743,7 +14431,11 @@ const docTemplate = `{
                 },
                 "is_disable": {
                     "description": "是否禁用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "last_login_ip": {
                     "description": "最后登录IP",
@@ -14807,7 +14499,11 @@ const docTemplate = `{
                 },
                 "is_disable": {
                     "description": "是否禁用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "last_login_ip": {
                     "description": "最后登录IP",
@@ -14851,6 +14547,104 @@ const docTemplate = `{
                 }
             }
         },
+        "system_schema.SystemAuthDeptAddReq": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "duty": {
+                    "description": "负责人",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "duty_id": {
+                    "description": "负责人id",
+                    "type": "string"
+                },
+                "isStop": {
+                    "description": "是否停用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "mobile": {
+                    "description": "联系电话",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "部门名称",
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                },
+                "pid": {
+                    "description": "部门父级",
+                    "type": "string"
+                },
+                "sort": {
+                    "description": "排序编号",
+                    "type": "integer",
+                    "maximum": 9999,
+                    "minimum": 0
+                }
+            }
+        },
+        "system_schema.SystemAuthDeptEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "name"
+            ],
+            "properties": {
+                "duty": {
+                    "description": "负责人",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "duty_id": {
+                    "description": "负责人id",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "isStop": {
+                    "description": "是否停用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "mobile": {
+                    "description": "联系电话",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "部门名称",
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                },
+                "pid": {
+                    "description": "部门父级",
+                    "type": "string",
+                    "minLength": 0
+                },
+                "sort": {
+                    "description": "排序编号",
+                    "type": "integer",
+                    "maximum": 9999,
+                    "minimum": 0
+                }
+            }
+        },
         "system_schema.SystemAuthDeptResp": {
             "type": "object",
             "properties": {
@@ -14872,7 +14666,11 @@ const docTemplate = `{
                 },
                 "is_stop": {
                     "description": "是否停用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "mobile": {
                     "description": "联系电话",
@@ -14893,6 +14691,183 @@ const docTemplate = `{
                 "update_time": {
                     "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "system_schema.SystemAuthMenuAddReq": {
+            "type": "object",
+            "required": [
+                "menu_name"
+            ],
+            "properties": {
+                "component": {
+                    "description": "前端组件",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "is_cache": {
+                    "description": "是否缓存: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "is_show": {
+                    "description": "是否显示: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "menu_icon": {
+                    "description": "菜单图标",
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "menu_name": {
+                    "description": "菜单名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "menu_sort": {
+                    "description": "菜单排序",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "menu_type": {
+                    "description": "权限类型: [M=目录, C=菜单, A=按钮]",
+                    "type": "string",
+                    "enum": [
+                        "M",
+                        "C",
+                        "A"
+                    ]
+                },
+                "params": {
+                    "description": "路由参数",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "paths": {
+                    "description": "路由地址",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "perms": {
+                    "description": "权限标识",
+                    "type": "string",
+                    "maxLength": 10000
+                },
+                "pid": {
+                    "description": "上级菜单",
+                    "type": "string"
+                },
+                "selected": {
+                    "description": "选中路径",
+                    "type": "string",
+                    "maxLength": 200
+                }
+            }
+        },
+        "system_schema.SystemAuthMenuEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "menu_name"
+            ],
+            "properties": {
+                "component": {
+                    "description": "前端组件",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "is_cache": {
+                    "description": "是否缓存: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "is_show": {
+                    "description": "是否显示: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "menu_icon": {
+                    "description": "菜单图标",
+                    "type": "string",
+                    "maxLength": 100
+                },
+                "menu_name": {
+                    "description": "菜单名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "menu_sort": {
+                    "description": "菜单排序",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "menu_type": {
+                    "description": "权限类型: [M=目录, C=菜单, A=按钮]",
+                    "type": "string",
+                    "enum": [
+                        "M",
+                        "C",
+                        "A"
+                    ]
+                },
+                "params": {
+                    "description": "路由参数",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "paths": {
+                    "description": "路由地址",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "perms": {
+                    "description": "权限标识",
+                    "type": "string",
+                    "maxLength": 10000
+                },
+                "pid": {
+                    "description": "上级菜单",
+                    "type": "string"
+                },
+                "selected": {
+                    "description": "选中路径",
+                    "type": "string",
+                    "maxLength": 200
                 }
             }
         },
@@ -14920,15 +14895,27 @@ const docTemplate = `{
                 },
                 "is_cache": {
                     "description": "是否缓存: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "is_disable": {
                     "description": "是否禁用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "is_show": {
                     "description": "是否显示: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "menu_icon": {
                     "description": "菜单图标",
@@ -14944,7 +14931,12 @@ const docTemplate = `{
                 },
                 "menu_type": {
                     "description": "权限类型: [M=目录, C=菜单, A=按钮]",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "M",
+                        "C",
+                        "A"
+                    ]
                 },
                 "params": {
                     "description": "路由参数",
@@ -14972,6 +14964,87 @@ const docTemplate = `{
                 }
             }
         },
+        "system_schema.SystemAuthPostAddReq": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "code": {
+                    "description": "岗位编码",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "is_stop": {
+                    "description": "是否停用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "name": {
+                    "description": "岗位名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "remarks": {
+                    "description": "岗位备注",
+                    "type": "string",
+                    "maxLength": 250
+                },
+                "sort": {
+                    "description": "排序编号",
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "system_schema.SystemAuthPostEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "name"
+            ],
+            "properties": {
+                "code": {
+                    "description": "岗位编码",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "is_stop": {
+                    "description": "是否停用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "name": {
+                    "description": "岗位名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "remarks": {
+                    "description": "岗位备注",
+                    "type": "string",
+                    "maxLength": 250
+                },
+                "sort": {
+                    "description": "排序编号",
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
         "system_schema.SystemAuthPostResp": {
             "type": "object",
             "properties": {
@@ -14989,7 +15062,11 @@ const docTemplate = `{
                 },
                 "is_stop": {
                     "description": "是否停用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "name": {
                     "description": "岗位名称",
@@ -15009,6 +15086,83 @@ const docTemplate = `{
                 }
             }
         },
+        "system_schema.SystemAuthRoleAddReq": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "menuIds": {
+                    "description": "关联菜单",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "角色名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "remark": {
+                    "description": "角色备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "sort": {
+                    "description": "角色排序",
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "system_schema.SystemAuthRoleEditReq": {
+            "type": "object",
+            "required": [
+                "id",
+                "name"
+            ],
+            "properties": {
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "is_disable": {
+                    "description": "是否禁用: [0=否, 1=是]",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                },
+                "menuIds": {
+                    "description": "关联菜单",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "角色名称",
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 1
+                },
+                "remark": {
+                    "description": "角色备注",
+                    "type": "string",
+                    "maxLength": 200
+                },
+                "sort": {
+                    "description": "角色排序",
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
         "system_schema.SystemAuthRoleResp": {
             "type": "object",
             "properties": {
@@ -15022,7 +15176,11 @@ const docTemplate = `{
                 },
                 "is_disable": {
                     "description": "是否禁用: [0=否, 1=是]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "member": {
                     "description": "成员数量",
@@ -15074,6 +15232,52 @@ const docTemplate = `{
                 }
             }
         },
+        "system_schema.SystemCornAddReq": {
+            "type": "object",
+            "properties": {
+                "corn_expr": {
+                    "description": "corn表达式",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态",
+                    "type": "integer"
+                },
+                "task_code": {
+                    "description": "任务编码",
+                    "type": "string"
+                },
+                "task_name": {
+                    "description": "任务名称",
+                    "type": "string"
+                }
+            }
+        },
+        "system_schema.SystemCornEditReq": {
+            "type": "object",
+            "properties": {
+                "corn_expr": {
+                    "description": "corn表达式",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态",
+                    "type": "integer"
+                },
+                "task_code": {
+                    "description": "任务编码",
+                    "type": "string"
+                },
+                "task_name": {
+                    "description": "任务名称",
+                    "type": "string"
+                }
+            }
+        },
         "system_schema.SystemCornResp": {
             "type": "object",
             "properties": {
@@ -15099,7 +15303,7 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "状态",
-                    "type": "number"
+                    "type": "integer"
                 },
                 "task_code": {
                     "description": "任务编码",
@@ -15144,7 +15348,11 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "操作状态: [1=成功, 2=失败]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        2
+                    ]
                 }
             }
         },
@@ -15193,7 +15401,11 @@ const docTemplate = `{
                 },
                 "status": {
                     "description": "执行状态: [1=成功, 2=失败]",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        2
+                    ]
                 },
                 "task_time": {
                     "description": "执行耗时",
@@ -15205,7 +15417,12 @@ const docTemplate = `{
                 },
                 "type": {
                     "description": "请求类型: GET/POST/PUT",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "GET",
+                        "POST",
+                        "PUT"
+                    ]
                 },
                 "url": {
                     "description": "请求地址",
@@ -15243,7 +15460,11 @@ const docTemplate = `{
                 },
                 "is_read": {
                     "description": "0未读 1已读",
-                    "type": "integer"
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 },
                 "read_time": {
                     "description": "阅读时间",
@@ -15263,7 +15484,14 @@ const docTemplate = `{
                 },
                 "type": {
                     "description": "通知类型",
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                        "success",
+                        "danger",
+                        "primary",
+                        "info",
+                        "warning"
+                    ]
                 },
                 "url": {
                     "description": "跳转URL",
@@ -15275,6 +15503,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "channels": {
+                    "description": "渠道开关列表",
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/system_schema.NoticeChannelSetting"
@@ -15311,6 +15540,7 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "access_token": {
+                    "description": "访问令牌",
                     "type": "string"
                 },
                 "expires_in": {
@@ -15326,6 +15556,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "refresh_token": {
+                    "description": "刷新令牌",
                     "type": "string"
                 },
                 "user_id": {
@@ -15338,13 +15569,58 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "create_time": {
+                    "description": "创建时间",
                     "type": "string"
                 },
                 "identifier": {
+                    "description": "标识（第三方账号id）",
                     "type": "string"
                 },
                 "identity_type": {
+                    "description": "认证类型：wechat_mini/wechat_mp/wechat_app/qq",
+                    "type": "string",
+                    "enum": [
+                        "wechat_mini",
+                        "wechat_mp",
+                        "wechat_app",
+                        "qq"
+                    ]
+                }
+            }
+        },
+        "user_schema.UserEditReq": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "avatar": {
+                    "description": "头像",
                     "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "nickname": {
+                    "description": "昵称",
+                    "type": "string"
+                },
+                "phone": {
+                    "description": "手机号",
+                    "type": "string"
+                },
+                "phone_code": {
+                    "description": "手机区号",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "状态: 0正常 1禁用",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
                 }
             }
         },
@@ -15352,33 +15628,93 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "avatar": {
+                    "description": "头像",
                     "type": "string"
                 },
                 "create_time": {
+                    "description": "创建时间",
                     "type": "string"
                 },
                 "email": {
+                    "description": "邮箱",
                     "type": "string"
                 },
                 "id": {
+                    "description": "用户id",
                     "type": "string"
                 },
                 "last_login_ip": {
+                    "description": "最后登录ip",
                     "type": "string"
                 },
                 "last_login_time": {
+                    "description": "最后登录时间",
                     "type": "string"
                 },
                 "nickname": {
+                    "description": "昵称",
                     "type": "string"
                 },
                 "phone": {
+                    "description": "手机号",
                     "type": "string"
                 },
                 "phone_code": {
+                    "description": "区号",
                     "type": "string"
                 },
                 "status": {
+                    "description": "状态：0正常，1禁用",
+                    "type": "integer",
+                    "enum": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        },
+        "user_schema.UserProtocolAddReq": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "description": "协议内容",
+                    "type": "string"
+                },
+                "tag": {
+                    "description": "标识",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "标题",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "版本",
+                    "type": "integer"
+                }
+            }
+        },
+        "user_schema.UserProtocolEditReq": {
+            "type": "object",
+            "properties": {
+                "content": {
+                    "description": "协议内容",
+                    "type": "string"
+                },
+                "id": {
+                    "description": "主键",
+                    "type": "string"
+                },
+                "tag": {
+                    "description": "标识",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "标题",
+                    "type": "string"
+                },
+                "version": {
+                    "description": "版本",
                     "type": "integer"
                 }
             }
@@ -15403,6 +15739,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "id": {
+                    "description": "主键",
                     "type": "string"
                 },
                 "tag": {
@@ -15419,7 +15756,7 @@ const docTemplate = `{
                 },
                 "version": {
                     "description": "版本",
-                    "type": "number"
+                    "type": "integer"
                 }
             }
         }

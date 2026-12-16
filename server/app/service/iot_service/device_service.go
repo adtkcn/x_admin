@@ -226,19 +226,19 @@ func fillOfflineTimeout(timeout int, productTimeout int) int {
 }
 
 // Add 新增设备：校验产品/区域/网关绑定、sn 唯一，自动生成接入凭证
-func (s deviceService) Add(addReq iot_schema.DeviceAddReq) (e error) {
+func (s deviceService) Add(addReq iot_schema.DeviceAddReq) (createId string, e error) {
 	var product iot_model.IotProduct
 	if r := s.db.Where("id = ?", addReq.ProductId).Limit(1).Find(&product); r.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("所属产品不存在!")
+		return "", response.AssertArgumentError.SetMessage("所属产品不存在!")
 	}
 	if addReq.SpaceId != "" {
 		var space iot_model.IotDeviceSpace
 		if r := s.db.Where("id = ?", addReq.SpaceId).Limit(1).Find(&space); r.RowsAffected == 0 {
-			return response.AssertArgumentError.SetMessage("所属区域不存在!")
+			return "", response.AssertArgumentError.SetMessage("所属区域不存在!")
 		}
 	}
 	if r := s.db.Where("sn = ?", addReq.Sn).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("设备编号已存在!")
+		return "", response.AssertArgumentError.SetMessage("设备编号已存在!")
 	}
 	if e = s.checkGateway("", addReq.GatewayId); e != nil {
 		return
@@ -248,6 +248,10 @@ func (s deviceService) Add(addReq iot_schema.DeviceAddReq) (e error) {
 	device.OfflineTimeout = fillOfflineTimeout(addReq.OfflineTimeout, product.OfflineTimeout)
 	device.AccessToken = strings.ReplaceAll(util.ToolsUtil.MakeUuidV7(), "-", "")
 	e = response.CheckErr(s.db.Create(&device).Error, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = device.ID
 	return
 }
 

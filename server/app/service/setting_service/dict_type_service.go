@@ -17,7 +17,7 @@ type ISettingDictTypeService interface {
 	All() (res []setting_schema.SettingDictTypeResp, e error)
 	List(page request.PageReq, listReq setting_schema.SettingDictTypeListReq) (res response.PageResp, e error)
 	Detail(id string) (res setting_schema.SettingDictTypeResp, e error)
-	Add(addReq setting_schema.SettingDictTypeAddReq) (e error)
+	Add(addReq setting_schema.SettingDictTypeAddReq) (createId string, e error)
 	Edit(editReq setting_schema.SettingDictTypeEditReq) (e error)
 	Del(delReq setting_schema.SettingDictTypeDelReq) (e error)
 }
@@ -93,17 +93,21 @@ func (dtSrv settingDictTypeService) Detail(id string) (res setting_schema.Settin
 }
 
 // Add 字典类型新增
-func (dtSrv settingDictTypeService) Add(addReq setting_schema.SettingDictTypeAddReq) (e error) {
+func (dtSrv settingDictTypeService) Add(addReq setting_schema.SettingDictTypeAddReq) (createId string, e error) {
 	if r := dtSrv.db.Where("dict_name = ?", addReq.DictName).First(&setting_model.DictType{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("字典名称已存在！")
+		return "", response.AssertArgumentError.SetMessage("字典名称已存在！")
 	}
 	if r := dtSrv.db.Where("dict_type = ?", addReq.DictType).First(&setting_model.DictType{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("字典类型已存在！")
+		return "", response.AssertArgumentError.SetMessage("字典类型已存在！")
 	}
 	var dt setting_model.DictType
 	convert_util.Copy(&dt, addReq)
 	err := dtSrv.db.Create(&dt).Error
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = dt.ID
 	return
 }
 

@@ -62,16 +62,17 @@ func (h PositionHandler) Detail(c *gin.Context) {
 // @Summary		广告位新增
 // @Description	新增广告位
 // @Tags			ad-广告位
-// @Param			token	header		string						true	"token"
-// @Param			data	body		ad_schema.PositionAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response			"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		ad_schema.PositionAddReq		true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/ad/position/add [post]
 func (h PositionHandler) Add(c *gin.Context) {
 	var req ad_schema.PositionAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.PositionService.Add(req))
+	createId, e := ad_service.PositionService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		广告位编辑

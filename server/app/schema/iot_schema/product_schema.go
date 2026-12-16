@@ -22,10 +22,10 @@ func NodeTypeSupportsGateway(nodeType string) bool {
 }
 
 type ProductListReq struct {
-	Code       x_null.String `json:"code" form:"code"`               // 产品编码(模糊)
-	Name       x_null.String `json:"name" form:"name"`               // 产品名称(模糊)
-	CategoryId x_null.String `json:"category_id" form:"category_id"` // 分类ID(含子分类)
-	IsStop     x_null.String `json:"is_stop" form:"is_stop"`         // 是否停用: 0正常 1停用，不传=全部
+	Code       x_null.String `json:"code" form:"code" swaggertype:"string"`               // 产品编码(模糊)
+	Name       x_null.String `json:"name" form:"name" swaggertype:"string"`               // 产品名称(模糊)
+	CategoryId x_null.String `json:"category_id" form:"category_id" swaggertype:"string"` // 分类ID(含子分类)
+	IsStop     x_null.String `json:"is_stop" form:"is_stop" swaggertype:"string"`         // 是否停用: 0正常 1停用，不传=全部
 	request.PageReq
 }
 
@@ -65,19 +65,19 @@ type ProductDetailReq struct {
 }
 
 type ProductResp struct {
-	ID             string      `json:"id"`              // 主键
-	Code           string      `json:"code"`            // 产品编码
-	Name           string      `json:"name"`            // 产品名称
-	CategoryId     string      `json:"category_id"`     // 分类ID
-	CategoryName   string      `json:"category_name"`   // 分类名称
-	DeviceType     string      `json:"device_type"`     // 节点类型: DEVICE=直连设备, GATEWAY=网关设备, EDGE=边缘主机
-	Protocol       string      `json:"protocol"`        // 接入协议
-	OfflineTimeout int         `json:"offline_timeout"` // 离线判定时长(秒)，作为其下设备未自定义时的取值
-	ThingModel     string      `json:"thing_model"`     // 物模型JSON
-	RuleChainId    string      `json:"rule_chain_id"`   // 引用的可视化规则链ID
-	RuleChainName  string      `json:"rule_chain_name"` // 规则链名称(回填)
-	Remark         string      `json:"remark"`          // 备注
-	IsStop         uint8       `json:"is_stop"`         // 是否停用
-	CreateTime     x_null.Time `json:"create_time"`     // 创建时间
-	UpdateTime     x_null.Time `json:"update_time"`     // 更新时间
+	ID             string      `json:"id"`                                      // 主键
+	Code           string      `json:"code"`                                    // 产品编码
+	Name           string      `json:"name"`                                    // 产品名称
+	CategoryId     string      `json:"category_id"`                             // 分类ID
+	CategoryName   string      `json:"category_name"`                           // 分类名称
+	DeviceType     string      `json:"device_type" enums:"DEVICE,GATEWAY,EDGE"` // 节点类型: DEVICE=直连设备, GATEWAY=网关设备, EDGE=边缘主机
+	Protocol       string      `json:"protocol" enums:"mqtt,tcp,http,ws"`       // 接入协议
+	OfflineTimeout int         `json:"offline_timeout"`                         // 离线判定时长(秒)，作为其下设备未自定义时的取值
+	ThingModel     string      `json:"thing_model"`                             // 物模型JSON
+	RuleChainId    string      `json:"rule_chain_id"`                           // 引用的可视化规则链ID
+	RuleChainName  string      `json:"rule_chain_name"`                         // 规则链名称(回填)
+	Remark         string      `json:"remark"`                                  // 备注
+	IsStop         uint8       `json:"is_stop" enums:"0,1"`                     // 是否停用
+	CreateTime     x_null.Time `json:"create_time" swaggertype:"string"`        // 创建时间
+	UpdateTime     x_null.Time `json:"update_time" swaggertype:"string"`        // 更新时间
 }

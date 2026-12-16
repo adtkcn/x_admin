@@ -90,7 +90,7 @@ func (service systemAuthDeptService) getDeptDescendantIds(id string) (descendant
 }
 
 // Add 部门新增
-func (service systemAuthDeptService) Add(addReq system_schema.SystemAuthDeptAddReq) (e error) {
+func (service systemAuthDeptService) Add(addReq system_schema.SystemAuthDeptAddReq) (createId string, e error) {
 	if addReq.Pid != "" {
 
 		// 校验上级部门是否存在
@@ -100,13 +100,16 @@ func (service systemAuthDeptService) Add(addReq system_schema.SystemAuthDeptAddR
 			return
 		}
 		if r.RowsAffected == 0 {
-			return response.AssertArgumentError.SetMessage("上级部门不存在!")
+			return "", response.AssertArgumentError.SetMessage("上级部门不存在!")
 		}
 	}
 	var dept system_model.SystemAuthDept
 	convert_util.Copy(&dept, addReq)
 	err := service.db.Create(&dept).Error
-	e = response.CheckErr(err, "添加失败")
+	if e = response.CheckErr(err, "添加失败"); e != nil {
+		return
+	}
+	createId = dept.ID
 	return
 }
 

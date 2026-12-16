@@ -6,8 +6,8 @@ import "github.com/adtkcn/x_null"
 
 // RuleChainListReq 规则链列表参数（查询条件用 x_null.String，不传/空串=不筛选）
 type RuleChainListReq struct {
-	Name   x_null.String `json:"name" form:"name"`       // 规则链名称(模糊)
-	IsStop x_null.String `json:"is_stop" form:"is_stop"` // 是否停用: 0正常 1停用，不传=全部
+	Name   x_null.String `json:"name" form:"name" swaggertype:"string"`       // 规则链名称(模糊)
+	IsStop x_null.String `json:"is_stop" form:"is_stop" swaggertype:"string"` // 是否停用: 0正常 1停用，不传=全部
 }
 
 // RuleChainAddReq 规则链新增参数
@@ -41,14 +41,14 @@ type RuleChainDetailReq struct {
 
 // RuleChainResp 规则链返回信息
 type RuleChainResp struct {
-	ID         string      `json:"id"`          // 主键
-	Name       string      `json:"name"`        // 规则链名称
-	Remark     string      `json:"remark"`      // 备注
-	GraphData  string      `json:"graph_data"`  // 规则链图JSON(仅供绘图)
-	TreeData   string      `json:"tree_data"`   // 执行树JSON
-	IsStop     uint8       `json:"is_stop"`     // 是否停用
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Name       string      `json:"name"`                             // 规则链名称
+	Remark     string      `json:"remark"`                           // 备注
+	GraphData  string      `json:"graph_data"`                       // 规则链图JSON(仅供绘图)
+	TreeData   string      `json:"tree_data"`                        // 执行树JSON
+	IsStop     uint8       `json:"is_stop" enums:"0,1"`              // 是否停用
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // ============ 规则链节点属性契约（前端提交执行树，后端按命名空间收纳各节点属性） ============
@@ -78,42 +78,42 @@ type RcTriggerProps struct {
 // RcScriptProps 单脚本节点（解码/过滤/布尔共用）：script 为空则该级透传。
 // 各脚本节点统一约定函数名 run(values, sn)（解码返对象、过滤/布尔返 true 继续、false 丢弃/剪枝）。
 type RcScriptProps struct {
-	Script string `json:"script"`
+	Script string `json:"script"` // 脚本内容(goja run(values, sn))
 }
 
 // RcAlarmProps 告警：脚本返回级别(0=不告警)，duration/recover 为状态机参数。
 type RcAlarmProps struct {
-	Script   string `json:"script"`
+	Script   string `json:"script"`   // 脚本内容(返回告警级别，0=不告警)
 	Duration int    `json:"duration"` // 持续时长(秒)，0=命中即告
 	Recover  int    `json:"recover"`  // 恢复确认时长(秒)，0=恢复正常即收；>0 需连续正常满该秒才收尾
 }
 
 // RcNotifyProps 通知节点（对齐审批流 NotifyTask，便于后续扩展 sms 等）。
 type RcNotifyProps struct {
-	ServiceType    string   `json:"service_type"` // site/email/webhook
-	ServiceContent string   `json:"service_content"`
-	ReceiverId     []string `json:"receiver_id"`
-	EmailTo        []string `json:"email_to"`
-	WebhookUrl     string   `json:"webhook_url"`
+	ServiceType    string   `json:"service_type" enums:"site,email,webhook"` // site/email/webhook
+	ServiceContent string   `json:"service_content"`                         // 通知内容模板
+	ReceiverId     []string `json:"receiver_id"`                             // 站内通知接收人ID列表
+	EmailTo        []string `json:"email_to"`                                // 邮件接收地址列表
+	WebhookUrl     string   `json:"webhook_url"`                             // webhook 回调地址
 }
 
 // RcNodeProps 节点私有属性：按命名空间收纳各类型那一份，未使用的不进 JSON。
 // 并行/状态快照/历史存储无配置，不进属性表。
 type RcNodeProps struct {
-	Trigger *RcTriggerProps `json:"rule_trigger,omitempty"`
-	Decode  *RcScriptProps  `json:"rule_decode,omitempty"`
-	Filter  *RcScriptProps  `json:"rule_filter,omitempty"`
-	Bool    *RcScriptProps  `json:"rule_bool,omitempty"`
-	Alarm   *RcAlarmProps   `json:"rule_alarm,omitempty"`
-	Notify  *RcNotifyProps  `json:"rule_notify,omitempty"`
+	Trigger *RcTriggerProps `json:"rule_trigger,omitempty"` // 触发器属性
+	Decode  *RcScriptProps  `json:"rule_decode,omitempty"`  // 解码节点属性
+	Filter  *RcScriptProps  `json:"rule_filter,omitempty"`  // 过滤节点属性
+	Bool    *RcScriptProps  `json:"rule_bool,omitempty"`    // 布尔节点属性
+	Alarm   *RcAlarmProps   `json:"rule_alarm,omitempty"`   // 告警节点属性
+	Notify  *RcNotifyProps  `json:"rule_notify,omitempty"`  // 通知节点属性
 }
 
 // RuleTreeNode 规则链执行树节点（前端由图以「输入」为根展开后直传，后端直接反序列化下钻）：
 // label 取节点文字，properties 已剔除 width/height 等绘图字段；扇入节点按路径各留一份副本。
 type RuleTreeNode struct {
-	ID         string          `json:"id"`
-	Type       string          `json:"type"`
-	Label      string          `json:"label"`
-	Properties RcNodeProps     `json:"properties"`
-	Children   []*RuleTreeNode `json:"children,omitempty"`
+	ID         string          `json:"id"`                                                                                                                       // 节点ID
+	Type       string          `json:"type" enums:"rule:trigger,rule:decode,rule:filter,rule:parallel,rule:bool,rule:alarm,rule:state,rule:history,rule:notify"` // 节点类型(rule:trigger/decode/filter/parallel/bool/alarm/state/history/notify)
+	Label      string          `json:"label"`                                                                                                                    // 节点显示名称
+	Properties RcNodeProps     `json:"properties"`                                                                                                               // 节点私有属性
+	Children   []*RuleTreeNode `json:"children,omitempty"`                                                                                                       // 子节点列表
 }

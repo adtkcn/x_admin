@@ -4,23 +4,23 @@ import "github.com/adtkcn/x_null"
 
 // SystemAuthRoleSimpleResp 系统角色返回简单信息
 type SystemAuthRoleSimpleResp struct {
-	ID         string      `json:"id"`          // 主键
-	Name       string      `json:"name"`        // 角色名称
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Name       string      `json:"name"`                             // 角色名称
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // SystemAuthRoleResp 系统角色返回信息
 type SystemAuthRoleResp struct {
-	ID         string      `json:"id"`          // 主键
-	Name       string      `json:"name"`        // 角色名称
-	Remark     string      `json:"remark"`      // 角色备注
-	Menus      []string    `json:"menus"`       // 关联菜单
-	Member     int64       `json:"member"`      // 成员数量
-	Sort       uint16      `json:"sort"`        // 角色排序
-	IsDisable  uint8       `json:"is_disable"`  // 是否禁用: [0=否, 1=是]
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Name       string      `json:"name"`                             // 角色名称
+	Remark     string      `json:"remark"`                           // 角色备注
+	Menus      []string    `json:"menus"`                            // 关联菜单
+	Member     int64       `json:"member"`                           // 成员数量
+	Sort       uint16      `json:"sort"`                             // 角色排序
+	IsDisable  uint8       `json:"is_disable" enums:"0,1"`           // 是否禁用: [0=否, 1=是]
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 //

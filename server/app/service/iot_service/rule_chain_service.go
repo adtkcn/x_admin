@@ -96,13 +96,17 @@ func checkTree(treeRaw string) error {
 }
 
 // Add 新增规则链
-func (s ruleChainService) Add(addReq iot_schema.RuleChainAddReq) (e error) {
+func (s ruleChainService) Add(addReq iot_schema.RuleChainAddReq) (createId string, e error) {
 	if e = checkTree(addReq.TreeData); e != nil {
 		return
 	}
 	var row iot_model.IotRuleChain
 	convert_util.Copy(&row, addReq)
 	e = response.CheckErr(s.db.Create(&row).Error, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = row.ID
 	return
 }
 

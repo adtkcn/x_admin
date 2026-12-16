@@ -51,16 +51,17 @@ func (h ItemHandler) Detail(c *gin.Context) {
 // @Summary		广告素材新增
 // @Description	新增广告素材
 // @Tags			ad-广告素材
-// @Param			token	header		string					true	"token"
-// @Param			data	body		ad_schema.ItemAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response		"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		ad_schema.ItemAddReq			true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/ad/position/item/add [post]
 func (h ItemHandler) Add(c *gin.Context) {
 	var req ad_schema.ItemAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.Add(req))
+	createId, e := ad_service.ItemService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		广告素材编辑

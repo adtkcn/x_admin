@@ -60,33 +60,25 @@ func (rh RoleHandler) Detail(c *gin.Context) {
 // @Summary		新增角色
 // @Description	新增角色
 // @Tags			system_role-角色
-// @Param			token		header		string				true	"token"
-// @Param			name		body		string				true	"角色名称"
-// @Param			sort		body		int					false	"角色排序"
-// @Param			is_disable	body		uint8				false	"是否禁用: [0=否, 1=是]"
-// @Param			remark		body		string				false	"角色备注"
-// @Param			menuIds		body		string				false	"关联菜单"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthRoleAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/role/add [post]
 func (rh RoleHandler) Add(c *gin.Context) {
 	var addReq system_schema.SystemAuthRoleAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.RoleService.Add(addReq))
+	createId, e := system_service.RoleService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		编辑角色
 // @Description	编辑角色
 // @Tags			system_role-角色
-// @Param			token		header		string				true	"token"
-// @Param			id			body		string				true	"主键"
-// @Param			name		body		string				true	"角色名称"
-// @Param			sort		body		int					false	"角色排序"
-// @Param			is_disable	body		uint8				false	"是否禁用: [0=否, 1=是]"
-// @Param			remark		body		string				false	"角色备注"
-// @Param			menuIds		body		string				false	"关联菜单"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthRoleEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/role/edit [post]
 func (rh RoleHandler) Edit(c *gin.Context) {
 	var editReq system_schema.SystemAuthRoleEditReq

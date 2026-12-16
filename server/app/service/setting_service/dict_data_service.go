@@ -16,7 +16,7 @@ type ISettingDictDataService interface {
 	All(allReq setting_schema.SettingDictDataListReq) (res []setting_schema.SettingDictDataResp, e error)
 	// List(page request.PageReq, listReq SettingDictDataListReq) (res response.PageResp, e error)
 	Detail(id string) (res setting_schema.SettingDictDataResp, e error)
-	Add(addReq setting_schema.SettingDictDataAddReq) (e error)
+	Add(addReq setting_schema.SettingDictDataAddReq) (createId string, e error)
 	Edit(editReq setting_schema.SettingDictDataEditReq) (e error)
 	Del(delReq setting_schema.SettingDictDataDelReq) (e error)
 }
@@ -73,14 +73,18 @@ func (ddSrv settingDictDataService) Detail(id string) (res setting_schema.Settin
 }
 
 // Add 字典数据新增
-func (ddSrv settingDictDataService) Add(addReq setting_schema.SettingDictDataAddReq) (e error) {
+func (ddSrv settingDictDataService) Add(addReq setting_schema.SettingDictDataAddReq) (createId string, e error) {
 	if r := ddSrv.db.Where("name = ?", addReq.Name).First(&setting_model.DictData{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("字典数据已存在！")
+		return "", response.AssertArgumentError.SetMessage("字典数据已存在！")
 	}
 	var dd setting_model.DictData
 	convert_util.Copy(&dd, addReq)
 	err := ddSrv.db.Create(&dd).Error
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = dd.ID
 	return
 }
 

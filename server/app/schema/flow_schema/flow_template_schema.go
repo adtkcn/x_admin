@@ -12,7 +12,7 @@ type FlowTemplateListReq struct {
 
 // FlowTemplateDetailReq 流程模板详情参数
 type FlowTemplateDetailReq struct {
-	Id string `json:"id" form:"id"` //
+	Id string `json:"id" form:"id"` // 模板id
 }
 
 // FlowTemplateAddReq 流程模板新增参数
@@ -28,7 +28,7 @@ type FlowTemplateAddReq struct {
 
 // FlowTemplateEditReq 流程模板新增参数
 type FlowTemplateEditReq struct {
-	Id                  string `json:"id" form:"id"`                                         //
+	Id                  string `json:"id" form:"id"`                                         // 模板id
 	FlowName            string `json:"flow_name" form:"flow_name"`                           // 流程名称
 	FlowGroup           int    `json:"flow_group" form:"flow_group"`                         // 流程分类
 	FlowRemark          string `json:"flow_remark" form:"flow_remark"`                       // 流程描述
@@ -40,12 +40,12 @@ type FlowTemplateEditReq struct {
 
 // FlowTemplateDelReq 流程模板新增参数
 type FlowTemplateDelReq struct {
-	Id string `json:"id" form:"id"` //
+	Id string `json:"id" form:"id"` // 模板id
 }
 
 // FlowTemplateResp 流程模板返回信息
 type FlowTemplateResp struct {
-	Id                  string `json:"id"`                     //
+	Id                  string `json:"id"`                     // 模板id
 	FlowName            string `json:"flow_name"`              // 流程名称
 	FlowGroup           int    `json:"flow_group"`             // 流程分类
 	FlowRemark          string `json:"flow_remark"`            // 流程描述

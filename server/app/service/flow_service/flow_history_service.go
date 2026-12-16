@@ -138,11 +138,15 @@ func (service flowHistoryService) Detail(id string) (res flow_schema.FlowHistory
 }
 
 // Add 流程历史新增
-func (service flowHistoryService) Add(addReq flow_schema.FlowHistoryAddReq) (e error) {
+func (service flowHistoryService) Add(addReq flow_schema.FlowHistoryAddReq) (createId string, e error) {
 	var obj flow_model.FlowHistory
 	convert_util.Copy(&obj, addReq)
 	err := service.db.Create(&obj).Error
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = obj.Id
 	return
 }
 

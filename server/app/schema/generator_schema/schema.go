@@ -60,8 +60,8 @@ type EditColumn struct {
 	HtmlType    string      `json:"html_type" form:"html_type" binding:"required,max=30"`   // 表单类型
 	DictType    string      `json:"dict_type" form:"dict_type" binding:"required,max=200"`  // 字典类型
 	ListAllApi  string      `json:"list_all_api" form:"list_all_api" binding:"max=200"`     // 下拉框数据来源listAll
-	CreateTime  x_null.Time `json:"create_time" form:"create_time"`                         // 创建时间
-	UpdateTime  x_null.Time `json:"update_time" form:"update_time"`                         // 更新时间
+	CreateTime  x_null.Time `json:"create_time" form:"create_time" swaggertype:"string"`    // 创建时间
+	UpdateTime  x_null.Time `json:"update_time" form:"update_time" swaggertype:"string"`    // 更新时间
 }
 
 // EditTableReq 编辑表结构参数
@@ -106,37 +106,37 @@ type DownloadReq struct {
 
 // DbTableResp 数据表返回信息
 type DbTableResp struct {
-	TableName    string      `json:"table_name"`    // 表的名称
-	TableComment string      `json:"table_comment"` // 表的描述
-	CreateTime   x_null.Time `json:"create_time"`   // 创建时间
-	UpdateTime   x_null.Time `json:"update_time"`   // 更新时间
+	TableName    string      `json:"table_name"`                       // 表的名称
+	TableComment string      `json:"table_comment"`                    // 表的描述
+	CreateTime   x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime   x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // GenTableResp 生成表返回信息
 type GenTableResp struct {
 	ID string `json:"id"` // 主键
 
-	TableName    string      `json:"table_name"`    // 表名称
-	TableComment string      `json:"table_comment"` // 表描述
-	CreateTime   x_null.Time `json:"create_time"`   // 创建时间
-	UpdateTime   x_null.Time `json:"update_time"`   // 更新时间
+	TableName    string      `json:"table_name"`                       // 表名称
+	TableComment string      `json:"table_comment"`                    // 表描述
+	CreateTime   x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime   x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // GenTableBaseResp 生成表基本返回信息
 type GenTableBaseResp struct {
-	ID           string      `json:"id"`            // 主键
-	TableName    string      `json:"table_name"`    // 表的名称
-	TableComment string      `json:"table_comment"` // 表的描述
-	EntityName   string      `json:"entity_name"`   // 实体名称
-	AuthorName   string      `json:"author_name"`   // 作者名称
-	Remarks      string      `json:"remarks"`       // 备注信息
-	CreateTime   x_null.Time `json:"create_time"`   // 创建时间
-	UpdateTime   x_null.Time `json:"update_time"`   // 更新时间
+	ID           string      `json:"id"`                               // 主键
+	TableName    string      `json:"table_name"`                       // 表的名称
+	TableComment string      `json:"table_comment"`                    // 表的描述
+	EntityName   string      `json:"entity_name"`                      // 实体名称
+	AuthorName   string      `json:"author_name"`                      // 作者名称
+	Remarks      string      `json:"remarks"`                          // 备注信息
+	CreateTime   x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime   x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // GenTableGenResp 生成表生成返回信息
 type GenTableGenResp struct {
-	GenTpl string `json:"gen_tpl"` // 生成模板方式: [crud=单表, tree=树表]
+	GenTpl string `json:"gen_tpl" enums:"crud,tree"` // 生成模板方式: [crud=单表, tree=树表]
 
 	ModuleName   string `json:"module_name"`    // 生成模块名
 	FunctionName string `json:"function_name"`  // 生成功能名
@@ -159,19 +159,19 @@ type GenColumnResp struct {
 	GoType        string `json:"go_type"`        // Go类型
 	GoField       string `json:"go_field"`       // Go字段
 
-	IsPk        uint8       `json:"is_pk"`
-	IsIncrement uint8       `json:"is_increment"`
-	IsRequired  uint8       `json:"is_required"`  // 是否必填
-	IsInsert    uint8       `json:"is_insert"`    // 是否为插入字段
-	IsEdit      uint8       `json:"is_edit"`      // 是否编辑字段
-	IsList      uint8       `json:"is_list"`      // 是否列表字段
-	IsQuery     uint8       `json:"is_query"`     // 是否查询字段
-	QueryType   string      `json:"query_type"`   // 查询方式: [等于、不等于、大于、小于、范围]
-	HtmlType    string      `json:"html_type"`    // 显示类型: [文本框、文本域、下拉框、复选框、单选框、日期控件]
-	DictType    string      `json:"dict_type"`    // 字典类型
-	ListAllApi  string      `json:"list_all_api"` // 下拉框数据来源listAll
-	CreateTime  x_null.Time `json:"create_time"`  // 创建时间
-	UpdateTime  x_null.Time `json:"update_time"`  // 更新时间
+	IsPk        uint8       `json:"is_pk" enums:"0,1"`                // 是否主键: [0=否, 1=是]
+	IsIncrement uint8       `json:"is_increment" enums:"0,1"`         // 是否自增: [0=否, 1=是]
+	IsRequired  uint8       `json:"is_required" enums:"0,1"`          // 是否必填
+	IsInsert    uint8       `json:"is_insert" enums:"0,1"`            // 是否为插入字段
+	IsEdit      uint8       `json:"is_edit" enums:"0,1"`              // 是否编辑字段
+	IsList      uint8       `json:"is_list" enums:"0,1"`              // 是否列表字段
+	IsQuery     uint8       `json:"is_query" enums:"0,1"`             // 是否查询字段
+	QueryType   string      `json:"query_type"`                       // 查询方式: [等于、不等于、大于、小于、范围]
+	HtmlType    string      `json:"html_type"`                        // 显示类型: [文本框、文本域、下拉框、复选框、单选框、日期控件]
+	DictType    string      `json:"dict_type"`                        // 字典类型
+	ListAllApi  string      `json:"list_all_api"`                     // 下拉框数据来源listAll
+	CreateTime  x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime  x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // GenTableDetailResp 生成表详情返回信息

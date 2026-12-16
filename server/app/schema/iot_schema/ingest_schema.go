@@ -18,15 +18,15 @@ const (
 
 // DeviceAuthInfo 设备鉴权结果：接入层与处理层共用的最小上下文，缓存于 Redis 以免高频查库
 type DeviceAuthInfo struct {
-	DeviceId       string `json:"device_id"`
-	Sn             string `json:"sn"`
-	Name           string `json:"name"`
-	ProductId      string `json:"product_id"`
-	SpaceId        string `json:"space_id"`
-	Status         uint8  `json:"status"`
-	Protocol       string `json:"protocol"`        // 产品接入协议: mqtt/tcp/http/ws
-	ProductStop    bool   `json:"product_stop"`    // 产品是否停用
-	OfflineTimeout int    `json:"offline_timeout"` // 生效的离线判定时长(秒)，已按 设备>产品>兜底值 回退
+	DeviceId       string `json:"device_id"`                         // 设备ID
+	Sn             string `json:"sn"`                                // 设备编号
+	Name           string `json:"name"`                              // 设备名称
+	ProductId      string `json:"product_id"`                        // 产品ID
+	SpaceId        string `json:"space_id"`                          // 区域ID
+	Status         uint8  `json:"status"`                            // 设备在线状态（系统维护）
+	Protocol       string `json:"protocol" enums:"mqtt,tcp,http,ws"` // 产品接入协议: mqtt/tcp/http/ws
+	ProductStop    bool   `json:"product_stop"`                      // 产品是否停用
+	OfflineTimeout int    `json:"offline_timeout"`                   // 生效的离线判定时长(秒)，已按 设备>产品>兜底值 回退
 }
 
 // DeviceTelemetryReq 属性上报请求体
@@ -39,22 +39,22 @@ type DeviceTelemetryReq struct {
 
 // DeviceHeartbeatReq 心跳请求体
 type DeviceHeartbeatReq struct {
-	Ts int64 `json:"ts"`
+	Ts int64 `json:"ts"` // 心跳时间戳(毫秒)
 }
 
 // IngestMsg 投递到 core.Queue 的标准报文信封：接入层与处理层解耦的唯一契约。
 // 后续 MQTT/TCP/WS 接入只需产出同样的信封。
 type IngestMsg struct {
-	MsgType        string         `json:"msg_type"`        // telemetry/heartbeat
-	DeviceId       string         `json:"device_id"`       //
-	Sn             string         `json:"sn"`              //
-	ProductId      string         `json:"product_id"`      //
-	SpaceId        string         `json:"space_id"`        //
-	Protocol       string         `json:"protocol"`        // 接入协议 http/mqtt/tcp/ws
-	OfflineTimeout int            `json:"offline_timeout"` // 设备生效的离线判定时长(秒)，随鉴权信息带下
-	Values         map[string]any `json:"values,omitempty"`
-	Ts             int64          `json:"ts"`          // 采集时间(毫秒)
-	ReceivedAt     int64          `json:"received_at"` // 服务端接收时间(毫秒)
+	MsgType        string         `json:"msg_type" enums:"telemetry,heartbeat"` // telemetry/heartbeat
+	DeviceId       string         `json:"device_id"`                            // 设备ID
+	Sn             string         `json:"sn"`                                   // 设备编号
+	ProductId      string         `json:"product_id"`                           // 产品ID
+	SpaceId        string         `json:"space_id"`                             // 区域ID
+	Protocol       string         `json:"protocol" enums:"http,mqtt,tcp,ws"`    // 接入协议 http/mqtt/tcp/ws
+	OfflineTimeout int            `json:"offline_timeout"`                      // 设备生效的离线判定时长(秒)，随鉴权信息带下
+	Values         map[string]any `json:"values,omitempty"`                     // 属性键值：identifier -> 值
+	Ts             int64          `json:"ts"`                                   // 采集时间(毫秒)
+	ReceivedAt     int64          `json:"received_at"`                          // 服务端接收时间(毫秒)
 }
 
 // DeviceStateReq 运行态回读请求
@@ -78,17 +78,17 @@ type DeviceDataResp struct {
 
 // DeviceStateResp 设备运行态快照（管理端回读，数据源为 Redis）
 type DeviceStateResp struct {
-	DeviceId       string            `json:"device_id"`
-	Sn             string            `json:"sn"`
-	Name           string            `json:"name"`            // 设备名称（由控制器从库侧回填，Redis 不存）
-	Online         bool              `json:"online"`          // 在线判定窗口内是否收到过报文
-	OfflineTimeout int               `json:"offline_timeout"` // 生效的离线判定时长(秒)
-	LastSeenMs     int64             `json:"last_seen_ms"`    // 最后一条报文的服务端接收时间(毫秒)
-	Values         map[string]string `json:"values"`          // 最新属性快照 identifier -> 值(字符串化)
-	UpdatedAt      string            `json:"updated_at"`      // 最后报文时间的可读格式（与 last_seen_ms 同源）
-	DBStatus       uint8             `json:"db_status"`       // 库中在线状态（由定时扫描与上报共同维护）
-	LastOnline     x_null.Time       `json:"last_online_time"`
-	LastOffline    x_null.Time       `json:"last_offline_time"`
+	DeviceId       string            `json:"device_id"`                              // 设备ID
+	Sn             string            `json:"sn"`                                     // 设备编号
+	Name           string            `json:"name"`                                   // 设备名称（由控制器从库侧回填，Redis 不存）
+	Online         bool              `json:"online"`                                 // 在线判定窗口内是否收到过报文
+	OfflineTimeout int               `json:"offline_timeout"`                        // 生效的离线判定时长(秒)
+	LastSeenMs     int64             `json:"last_seen_ms"`                           // 最后一条报文的服务端接收时间(毫秒)
+	Values         map[string]string `json:"values"`                                 // 最新属性快照 identifier -> 值(字符串化)
+	UpdatedAt      string            `json:"updated_at"`                             // 最后报文时间的可读格式（与 last_seen_ms 同源）
+	DBStatus       uint8             `json:"db_status"`                              // 库中在线状态（由定时扫描与上报共同维护）
+	LastOnline     x_null.Time       `json:"last_online_time" swaggertype:"string"`  // 最后上线时间
+	LastOffline    x_null.Time       `json:"last_offline_time" swaggertype:"string"` // 最后离线时间
 }
 
 // ScopeValues 按物模型 identifier 白名单裁剪属性，是“落库/存快照只保留已建模属性”约束的唯一实现，

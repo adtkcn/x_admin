@@ -67,31 +67,25 @@ func (dth DictTypeHandler) Detail(c *gin.Context) {
 // @Summary		字典类型新增
 // @Description	新增字典类型
 // @Tags			setting_dict_type-字典类型
-// @Param			token		header		string				true	"token"
-// @Param			dict_name	body		string				true	"字典名称"
-// @Param			dict_type	body		string				true	"字典类型"
-// @Param			dict_remark	body		string				false	"字典备注"
-// @Param			dict_status	body		int8				true	"字典状态: 0/1"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string									true	"token"
+// @Param			data	body		setting_schema.SettingDictTypeAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}			"成功"
 // @Router			/api/admin/setting/dict_type/add [post]
 func (dth DictTypeHandler) Add(c *gin.Context) {
 	var addReq setting_schema.SettingDictTypeAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictTypeService.Add(addReq))
+	createId, e := setting_service.DictTypeService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		字典类型编辑
 // @Description	编辑字典类型
 // @Tags			setting_dict_type-字典类型
-// @Param			token		header		string				true	"token"
-// @Param			id			body		string				true	"主键"
-// @Param			dict_name	body		string				true	"字典名称"
-// @Param			dict_type	body		string				true	"字典类型"
-// @Param			dict_remark	body		string				false	"字典备注"
-// @Param			dict_status	body		int8				true	"字典状态: 0/1"
-// @Success		200			{object}	response.Response	"成功"
+// @Param			token	header		string									true	"token"
+// @Param			data	body		setting_schema.SettingDictTypeEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/setting/dict_type/edit [post]
 func (dth DictTypeHandler) Edit(c *gin.Context) {
 	var editReq setting_schema.SettingDictTypeEditReq

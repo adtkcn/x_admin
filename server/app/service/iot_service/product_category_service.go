@@ -65,7 +65,7 @@ func (s productCategoryService) getDescendantIds(id string) (descendantIds []str
 }
 
 // Add 新增分类
-func (s productCategoryService) Add(addReq iot_schema.ProductCategoryAddReq) (e error) {
+func (s productCategoryService) Add(addReq iot_schema.ProductCategoryAddReq) (createId string, e error) {
 	if addReq.Pid != "" {
 		var parent iot_model.IotProductCategory
 		r := s.db.Where("id = ?", addReq.Pid).Limit(1).Find(&parent)
@@ -73,12 +73,16 @@ func (s productCategoryService) Add(addReq iot_schema.ProductCategoryAddReq) (e 
 			return
 		}
 		if r.RowsAffected == 0 {
-			return response.AssertArgumentError.SetMessage("上级分类不存在!")
+			return "", response.AssertArgumentError.SetMessage("上级分类不存在!")
 		}
 	}
 	var cate iot_model.IotProductCategory
 	convert_util.Copy(&cate, addReq)
 	e = response.CheckErr(s.db.Create(&cate).Error, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = cate.ID
 	return
 }
 

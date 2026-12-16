@@ -65,7 +65,7 @@ func (s deviceSpaceService) getDescendantIds(id string) (descendantIds []string,
 }
 
 // Add 新增区域
-func (s deviceSpaceService) Add(addReq iot_schema.DeviceSpaceAddReq) (e error) {
+func (s deviceSpaceService) Add(addReq iot_schema.DeviceSpaceAddReq) (createId string, e error) {
 	if addReq.Pid != "" {
 		var parent iot_model.IotDeviceSpace
 		r := s.db.Where("id = ?", addReq.Pid).Limit(1).Find(&parent)
@@ -73,12 +73,16 @@ func (s deviceSpaceService) Add(addReq iot_schema.DeviceSpaceAddReq) (e error) {
 			return
 		}
 		if r.RowsAffected == 0 {
-			return response.AssertArgumentError.SetMessage("上级区域不存在!")
+			return "", response.AssertArgumentError.SetMessage("上级区域不存在!")
 		}
 	}
 	var space iot_model.IotDeviceSpace
 	convert_util.Copy(&space, addReq)
 	e = response.CheckErr(s.db.Create(&space).Error, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = space.ID
 	return
 }
 

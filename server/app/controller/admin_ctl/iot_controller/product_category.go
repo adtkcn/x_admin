@@ -44,14 +44,15 @@ func (h ProductCategoryHandler) Detail(c *gin.Context) {
 // @Tags			iot_productCategory-产品分类
 // @Param			token	header		string								true	"token"
 // @Param			data	body		iot_schema.ProductCategoryAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response					"成功"
+// @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/iot/productCategory/add [post]
 func (h ProductCategoryHandler) Add(c *gin.Context) {
 	var req iot_schema.ProductCategoryAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductCategoryService.Add(req))
+	createId, e := iot_service.ProductCategoryService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		产品分类编辑

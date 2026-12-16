@@ -75,13 +75,16 @@ func (s positionService) Detail(id string) (res ad_schema.PositionResp, e error)
 
 // Add 新增广告位：编码全局唯一
 // 唯一索引会命中软删记录，故查重走 Unscoped，避免占用编码时落到数据库报错而非友好提示
-func (s positionService) Add(addReq ad_schema.PositionAddReq) (e error) {
+func (s positionService) Add(addReq ad_schema.PositionAddReq) (createId string, e error) {
 	if r := s.db.Unscoped().Where("code = ?", addReq.Code).Limit(1).Find(&ad_model.AdPosition{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("广告位编码已存在(含已删除记录)!")
+		return "", response.AssertArgumentError.SetMessage("广告位编码已存在(含已删除记录)!")
 	}
 	var position ad_model.AdPosition
 	convert_util.Copy(&position, addReq)
 	e = response.CheckErr(s.db.Create(&position).Error, "添加失败")
+	if e == nil {
+		createId = position.ID
+	}
 	return
 }
 

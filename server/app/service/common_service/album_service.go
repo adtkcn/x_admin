@@ -209,13 +209,13 @@ func (albSrv albumService) CateList(adminId string, listReq common_schema.Common
 }
 
 // CateAdd 分类新增
-func (albSrv albumService) CateAdd(adminId string, addReq common_schema.CommonCateAddReq) (e error) {
+func (albSrv albumService) CateAdd(adminId string, addReq common_schema.CommonCateAddReq) (createId string, e error) {
 
 	var cate common_model.AlbumCate
 	// 查询分类是否存在
 	albSrv.db.Where("admin_id = ? AND pid=? AND name = ?", adminId, addReq.Pid, addReq.Name).First(&cate)
 	if cate.ID != "" {
-		return response.AssertArgumentError.SetMessage("分类已存在！")
+		return "", response.AssertArgumentError.SetMessage("分类已存在！")
 	}
 
 	convert_util.Copy(&cate, addReq)
@@ -223,6 +223,9 @@ func (albSrv albumService) CateAdd(adminId string, addReq common_schema.CommonCa
 
 	err := albSrv.db.Create(&cate).Error
 	e = response.CheckErr(err, "分类添加失败")
+	if e == nil {
+		createId = cate.ID
+	}
 	return
 }
 

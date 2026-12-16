@@ -67,16 +67,17 @@ func (h ProductHandler) Detail(c *gin.Context) {
 // @Summary		产品新增
 // @Description	新增产品
 // @Tags			iot_product-产品
-// @Param			token	header		string						true	"token"
-// @Param			data	body		iot_schema.ProductAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response			"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		iot_schema.ProductAddReq		true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/product/add [post]
 func (h ProductHandler) Add(c *gin.Context) {
 	var req iot_schema.ProductAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductService.Add(req))
+	createId, e := iot_service.ProductService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		产品编辑

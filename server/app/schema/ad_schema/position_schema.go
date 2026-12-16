@@ -9,9 +9,9 @@ import (
 // ============ 广告位 ============
 // 查询条件统一用 x_null 类型：不传/空值均视为“不筛选”，无需哨兵值
 type PositionListReq struct {
-	Keyword x_null.String `json:"keyword" form:"keyword"` // 编码/名称(模糊)
-	Type    x_null.String `json:"type" form:"type"`       // 展示类型
-	Status  x_null.String `json:"status" form:"status"`   // 状态: 0停用 1启用
+	Keyword x_null.String `json:"keyword" form:"keyword" swaggertype:"string"` // 编码/名称(模糊)
+	Type    x_null.String `json:"type" form:"type" swaggertype:"string"`       // 展示类型
+	Status  x_null.String `json:"status" form:"status" swaggertype:"string"`   // 状态: 0停用 1启用
 	request.PageReq
 }
 
@@ -52,7 +52,7 @@ type PositionResp struct {
 	Width      x_null.Int64 `json:"width" swaggertype:"integer" example:"750"`                      // 建议宽度(px)
 	Height     x_null.Int64 `json:"height" swaggertype:"integer" example:"300"`                     // 建议高度(px)
 	Remark     string       `json:"remark" example:"首页顶部轮播"`                                        // 备注
-	Status     x_null.Int64 `json:"status" swaggertype:"integer" example:"1"`                       // 状态 1启用 0停用
+	Status     x_null.Int64 `json:"status" swaggertype:"integer" example:"1" enums:"0,1"`           // 状态 1启用 0停用
 	ViewCount  x_null.Int64 `json:"view_count" swaggertype:"integer" example:"1024"`                // 累计曝光
 	ClickCount x_null.Int64 `json:"click_count" swaggertype:"integer" example:"128"`                // 累计点击
 	CreateTime x_null.Time  `json:"create_time" swaggertype:"string" example:"2026-01-01 12:00:00"` // 创建时间
@@ -62,12 +62,12 @@ type PositionResp struct {
 // ============ C端取数 ============
 // PositionAdResp 按广告位编码的公开取数结果：位置元信息 + 在投素材列表
 type PositionAdResp struct {
-	Code   string        `json:"code" example:"home_banner"`                 // 广告位编码
-	Name   string        `json:"name" example:"首页轮播图"`                       // 广告位名称
-	Type   string        `json:"type" example:"banner"`                      // 展示类型
-	Width  x_null.Int64  `json:"width" swaggertype:"integer" example:"750"`  // 建议宽度(px)
-	Height x_null.Int64  `json:"height" swaggertype:"integer" example:"300"` // 建议高度(px)
-	Items  []ItemWebResp `json:"items"`                                      // 在投素材列表
+	Code   string        `json:"code" example:"home_banner"`                             // 广告位编码
+	Name   string        `json:"name" example:"首页轮播图"`                                   // 广告位名称
+	Type   string        `json:"type" example:"banner" enums:"banner,popup,splash,text"` // 展示类型
+	Width  x_null.Int64  `json:"width" swaggertype:"integer" example:"750"`              // 建议宽度(px)
+	Height x_null.Int64  `json:"height" swaggertype:"integer" example:"300"`             // 建议高度(px)
+	Items  []ItemWebResp `json:"items"`                                                  // 在投素材列表
 }
 
 // ItemWebResp C端素材展示字段（不暴露归属/启停等管理列）

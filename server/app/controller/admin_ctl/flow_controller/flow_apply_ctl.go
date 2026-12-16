@@ -64,14 +64,9 @@ func (hd FlowApplyHandler) Detail(c *gin.Context) {
 // @Summary	申请流程新增
 // @Tags		flow_apply-申请流程
 // @Produce	json
-// @Param		token				header		string				true	"token"
-// @Param		template_id			body		string				false	"模板"
-// @Param		apply_user_id		body		string				false	"申请人id"
-// @Param		apply_user_nickname	body		string				false	"申请人昵称"
-// @Param		flow_name			body		string				false	"流程名称"
-// @Param		form_value			body		string				false	"表单值"
-// @Param		status				body		int					false	"状态：1待提交，2审批中，3审批完成，4审批失败"
-// @Success	200					{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		FlowApplyAddReq					true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_apply/add [post]
 func (hd FlowApplyHandler) Add(c *gin.Context) {
 	var addReq FlowApplyAddReq
@@ -85,18 +80,16 @@ func (hd FlowApplyHandler) Add(c *gin.Context) {
 	addReq.ApplyUserId = adminId
 	addReq.Status = 1
 
-	response.JSON(c, nil, flow_service.ApplyService.Add(addReq))
+	createId, e := flow_service.ApplyService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary	申请流程编辑
 // @Tags		flow_apply-申请流程
 // @Produce	json
-// @Param		token		header		string				true	"token"
-// @Param		id			body		string				false	"申请id"
-// @Param		flow_name	body		string				false	"流程名称"
-// @Param		form_value	body		string				false	"表单值"
-// @Param		status		body		int					false	"状态：1待提交，2审批中，3审批完成，4审批失败"
-// @Success	200			{object}	response.Response	"成功"
+// @Param		token	header		string				true	"token"
+// @Param		data	body		FlowApplyEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_apply/edit [post]
 func (hd FlowApplyHandler) Edit(c *gin.Context) {
 	var editReq FlowApplyEditReq

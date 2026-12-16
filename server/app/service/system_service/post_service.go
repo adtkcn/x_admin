@@ -87,18 +87,21 @@ func (service systemAuthPostService) Detail(id string) (res system_schema.System
 }
 
 // Add 部门新增
-func (service systemAuthPostService) Add(addReq system_schema.SystemAuthPostAddReq) (e error) {
+func (service systemAuthPostService) Add(addReq system_schema.SystemAuthPostAddReq) (createId string, e error) {
 	r := service.db.Where("(code = ? OR name = ?)", addReq.Code, addReq.Name).Limit(1).Find(&system_model.SystemAuthPost{})
 	if e = response.CheckErr(r.Error, "Add Find err"); e != nil {
 		return
 	}
 	if r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该岗位已存在!")
+		return "", response.AssertArgumentError.SetMessage("该岗位已存在!")
 	}
 	var post system_model.SystemAuthPost
 	convert_util.Copy(&post, addReq)
 	err := service.db.Create(&post).Error
-	e = response.CheckErr(err, "添加失败")
+	if e = response.CheckErr(err, "添加失败"); e != nil {
+		return
+	}
+	createId = post.ID
 	return
 }
 

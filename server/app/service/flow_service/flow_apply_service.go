@@ -102,12 +102,12 @@ func (service flowApplyService) Detail(id string) (res flow_schema.FlowApplyResp
 }
 
 // Add 申请流程新增
-func (service flowApplyService) Add(addReq flow_schema.FlowApplyAddReq) (e error) {
+func (service flowApplyService) Add(addReq flow_schema.FlowApplyAddReq) (createId string, e error) {
 	var obj flow_model.FlowApply
 	flow_template_resp, err := TemplateService.Detail(addReq.TemplateId)
 	// Detail 内部已包装语义化业务错误，此处直接透传，不做二次包装
 	if err != nil {
-		return err
+		return "", err
 	}
 	convert_util.Copy(&obj, addReq)
 	// obj.FlowName = flow_template_resp.FlowName
@@ -119,6 +119,10 @@ func (service flowApplyService) Add(addReq flow_schema.FlowApplyAddReq) (e error
 
 	err = service.db.Create(&obj).Error
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = obj.Id
 	return
 }
 

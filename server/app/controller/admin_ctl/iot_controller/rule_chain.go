@@ -66,16 +66,17 @@ func (h RuleChainHandler) Detail(c *gin.Context) {
 // @Summary		规则链新增
 // @Description	新增可视化规则链
 // @Tags			iot_rule_chain-规则链
-// @Param			token	header		string						true	"token"
-// @Param			data	body		iot_schema.RuleChainAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response			"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		iot_schema.RuleChainAddReq		true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/ruleChain/add [post]
 func (h RuleChainHandler) Add(c *gin.Context) {
 	var req iot_schema.RuleChainAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.RuleChainService.Add(req))
+	createId, e := iot_service.RuleChainService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		规则链编辑

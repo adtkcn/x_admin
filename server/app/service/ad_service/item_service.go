@@ -68,10 +68,10 @@ func (s itemService) Detail(id string) (res ad_schema.ItemResp, e error) {
 }
 
 // Add 新增素材：归属广告位必须存在，并按广告位展示类型校验必填项
-func (s itemService) Add(addReq ad_schema.ItemAddReq) (e error) {
+func (s itemService) Add(addReq ad_schema.ItemAddReq) (createId string, e error) {
 	var position ad_model.AdPosition
 	if r := s.db.Where("id = ?", addReq.PositionId).Limit(1).Find(&position); r.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("所属广告位不存在!")
+		return "", response.AssertArgumentError.SetMessage("所属广告位不存在!")
 	}
 	if e = checkItemByType(position.Type, addReq.Image); e != nil {
 		return
@@ -79,6 +79,9 @@ func (s itemService) Add(addReq ad_schema.ItemAddReq) (e error) {
 	var item ad_model.AdPositionItem
 	convert_util.Copy(&item, addReq)
 	e = response.CheckErr(s.db.Create(&item).Error, "添加失败")
+	if e == nil {
+		createId = item.ID
+	}
 	return
 }
 

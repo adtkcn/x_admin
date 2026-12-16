@@ -64,22 +64,22 @@ type FlowHistoryDelReq struct {
 
 // FlowHistoryResp 流程历史返回信息
 type FlowHistoryResp struct {
-	Id                string      `json:"id"`                  // 历史id
-	ApplyId           string      `json:"apply_id"`            // 申请id
-	TemplateId        string      `json:"template_id"`         // 模板id
-	ApplyUserId       string      `json:"apply_user_id"`       // 申请人id
-	ApplyUserNickname string      `json:"apply_user_nickname"` // 申请人昵称
-	ApproverId        string      `json:"approver_id"`         // 审批人id
-	ApproverNickname  string      `json:"approver_nickname"`   // 审批用户昵称
-	NodeId            string      `json:"node_id"`             // 节点
-	NodeType          string      `json:"node_type"`           // 节点类型
-	NodeLabel         string      `json:"node_label"`          // 节点名称
-	FormValue         string      `json:"form_value"`          // 表单值
-	PassStatus        int         `json:"pass_status"`         // 通过状态：1待处理，2通过，3拒绝
-	PassRemark        string      `json:"pass_remark"`         // 通过备注
-	IsShow            int         `json:"is_show"`             // 是否显示：0隐藏，1显示
-	UpdateTime        x_null.Time `json:"update_time"`         // 更新时间
-	CreateTime        x_null.Time `json:"create_time"`         // 创建时间
+	Id                string      `json:"id"`                                                                                                  // 历史id
+	ApplyId           string      `json:"apply_id"`                                                                                            // 申请id
+	TemplateId        string      `json:"template_id"`                                                                                         // 模板id
+	ApplyUserId       string      `json:"apply_user_id"`                                                                                       // 申请人id
+	ApplyUserNickname string      `json:"apply_user_nickname"`                                                                                 // 申请人昵称
+	ApproverId        string      `json:"approver_id"`                                                                                         // 审批人id
+	ApproverNickname  string      `json:"approver_nickname"`                                                                                   // 审批用户昵称
+	NodeId            string      `json:"node_id"`                                                                                             // 节点
+	NodeType          string      `json:"node_type" enums:"bpmn:startEvent,bpmn:userTask,bpmn:notifyTask,bpmn:exclusiveGateway,bpmn:endEvent"` // 节点类型：bpmn:startEvent / bpmn:userTask / bpmn:notifyTask / bpmn:exclusiveGateway / bpmn:endEvent
+	NodeLabel         string      `json:"node_label"`                                                                                          // 节点名称
+	FormValue         string      `json:"form_value"`                                                                                          // 表单值
+	PassStatus        int         `json:"pass_status" enums:"1,2,3"`                                                                           // 通过状态：1待处理，2通过，3拒绝
+	PassRemark        string      `json:"pass_remark"`                                                                                         // 通过备注
+	IsShow            int         `json:"is_show" enums:"0,1"`                                                                                 // 是否显示：0隐藏，1显示
+	UpdateTime        x_null.Time `json:"update_time" swaggertype:"string"`                                                                    // 更新时间
+	CreateTime        x_null.Time `json:"create_time" swaggertype:"string"`                                                                    // 创建时间
 }
 
 // 流程节点类型常量，统一使用 BPMN 标准类型标识，避免散落的字符串字面量拼写错误
@@ -104,9 +104,9 @@ const (
 
 // GatewayCondition 网关流转条件
 type GatewayCondition struct {
-	Id        string `json:"id"`        // 表单项 id
-	Condition string `json:"condition"` // 判断符：== != >= <= include
-	Value     string `json:"value"`     // 比较值
+	Id        string `json:"id"`                                    // 表单项 id
+	Condition string `json:"condition" enums:"==,!=,>=,<=,include"` // 判断符：== != >= <= include
+	Value     string `json:"value"`                                 // 比较值
 }
 
 // 各节点类型私有属性（独立 struct，互不干扰，新增节点类型只加这里）。
@@ -119,25 +119,25 @@ type StartEventProps struct {
 
 // UserTaskProps 审批节点私有属性
 type UserTaskProps struct {
-	FieldAuth map[string]int `json:"field_auth"` // 表单项权限：1读写 2只读 3隐藏
-	UserType  int            `json:"user_type"`  // 1指定部门、岗位 2用户部门负责人 3指定审批人
-	UserId    string         `json:"user_id"`
-	DeptId    string         `json:"dept_id"`
-	PostId    string         `json:"post_id"`
+	FieldAuth map[string]int `json:"field_auth"`              // 表单项权限：1读写 2只读 3隐藏（键为表单项id）
+	UserType  int            `json:"user_type" enums:"1,2,3"` // 审批人类型：1指定部门、岗位 2用户部门负责人 3指定审批人
+	UserId    string         `json:"user_id"`                 // 指定审批人id（user_type=3 时有效）
+	DeptId    string         `json:"dept_id"`                 // 指定部门id
+	PostId    string         `json:"post_id"`                 // 指定岗位id
 }
 
 // NotifyTaskProps 通知节点私有属性
 type NotifyTaskProps struct {
-	ServiceType    string   `json:"service_type"`    // site=站内消息 email=邮件 webhook=回调
-	ServiceContent string   `json:"service_content"` // 消息内容
-	ReceiverId     []string `json:"receiver_id"`     // 站内消息接收人 admin_id 列表，为空则默认通知申请人
-	EmailTo        []string `json:"email_to"`        // 邮件收件邮箱数组（手填 + 用户邮箱）
-	WebhookUrl     string   `json:"webhook_url"`     // webhook 场景：回调地址
+	ServiceType    string   `json:"service_type" enums:"site,email,webhook"` // 通知方式：site=站内消息 email=邮件 webhook=回调
+	ServiceContent string   `json:"service_content"`                         // 消息内容
+	ReceiverId     []string `json:"receiver_id"`                             // 站内消息接收人 admin_id 列表，为空则默认通知申请人
+	EmailTo        []string `json:"email_to"`                                // 邮件收件邮箱数组（手填 + 用户邮箱）
+	WebhookUrl     string   `json:"webhook_url"`                             // webhook 场景：回调地址
 }
 
 // GatewayProps 排他网关节点私有属性
 type GatewayProps struct {
-	Gateway []GatewayCondition `json:"gateway"`
+	Gateway []GatewayCondition `json:"gateway"` // 网关流转条件列表
 }
 
 // EndEventProps 结束节点私有属性（无配置项）
@@ -147,22 +147,22 @@ type EndEventProps struct{}
 // 按节点类型命名空间 key 收纳各自那一份独立 struct，与前端 properties 结构一致；
 // 指针类型 + omitempty：未使用的命名空间不出现在 JSON 里，新增节点类型只加一个字段，不污染其他节点。
 type NodeProps struct {
-	StartEvent       *StartEventProps `json:"start_event,omitempty"`
-	UserTask         *UserTaskProps   `json:"user_task,omitempty"`
-	NotifyTask       *NotifyTaskProps `json:"notify_task,omitempty"`
-	ExclusiveGateway *GatewayProps    `json:"exclusive_gateway,omitempty"`
-	EndEvent         *EndEventProps   `json:"end_event,omitempty"`
+	StartEvent       *StartEventProps `json:"start_event,omitempty"`       // 开始节点私有属性
+	UserTask         *UserTaskProps   `json:"user_task,omitempty"`         // 审批节点私有属性
+	NotifyTask       *NotifyTaskProps `json:"notify_task,omitempty"`       // 通知节点私有属性
+	ExclusiveGateway *GatewayProps    `json:"exclusive_gateway,omitempty"` // 排他网关节点私有属性
+	EndEvent         *EndEventProps   `json:"end_event,omitempty"`         // 结束节点私有属性
 }
 
 // FlowTree 流程节点树结构
 type FlowTree struct {
-	Id string `json:"id"`
+	Id string `json:"id"` // 节点id
 	// 父节点 id，根节点为空字符；前端保证全为字符串，
 	// 旧数据中的数字 0 需洗数据后再使用本结构解析
 	Pid      string      `json:"pid"`
-	Label    string      `json:"label"`
-	Type     string      `json:"type"` // bpmn:startEvent / bpmn:userTask / ...
-	Props    NodeProps   `json:"props"`
+	Label    string      `json:"label"` // 节点名称
+	Type     string      `json:"type"`  // bpmn:startEvent / bpmn:userTask / ...
+	Props    NodeProps   `json:"props"` // 节点私有属性
 	Children *[]FlowTree `json:"children"`
 }
 type NextNodeReq struct {

@@ -89,11 +89,9 @@ func (ah AlbumHandler) AlbumDel(c *gin.Context) {
 // @Summary		相册文件挂载（从已上传文件）
 // @Description	把上传后登记的文件（file_hash_id）挂载到相册分类：新建相册行并关联文件引用
 // @Tags			common_album-相册管理
-// @Param			token			header		string														true	"token"
-// @Param			file_hash_id	body		string														true	"文件哈希记录ID"
-// @Param			cid				body		string														true	"目标分类ID"
-// @Param			file_name		body		string														true	"文件展示名"
-// @Success		200				{object}	response.Response{data=common_schema.CommonAlbumListResp}	"成功"
+// @Param			token	header		string														true	"token"
+// @Param			data	body		common_schema.CommonAlbumAddFromFileReq						true	"新增参数"
+// @Success		200		{object}	response.Response{data=common_schema.CommonAlbumListResp}	"成功"
 // @Router			/api/admin/common/album/albumAddFromFile [post]
 func (ah AlbumHandler) AlbumAddFromFile(c *gin.Context) {
 	var req common_schema.CommonAlbumAddFromFileReq
@@ -125,10 +123,9 @@ func (ah AlbumHandler) CateList(c *gin.Context) {
 // @Summary		类目新增
 // @Description	新增相册类目
 // @Tags			common_album-相册管理
-// @Param			token	header		string				true	"token"
-// @Param			pid		body		string				false	"父类目ID"
-// @Param			name	body		string				true	"类目名称"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		common_schema.CommonCateAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/common/album/cateAdd [post]
 func (ah AlbumHandler) CateAdd(c *gin.Context) {
 	var addReq common_schema.CommonCateAddReq
@@ -136,7 +133,8 @@ func (ah AlbumHandler) CateAdd(c *gin.Context) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
-	response.JSON(c, nil, common_service.AlbumService.CateAdd(adminId, addReq))
+	createId, e := common_service.AlbumService.CateAdd(adminId, addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		类目重命名

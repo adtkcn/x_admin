@@ -8,8 +8,8 @@ type MonitorErrorListAddReq struct {
 	ClientId string `json:"client_id"` // 客户端id
 	UserId   string `json:"user_id"`   // 用户id
 
-	Width  x_null.Int64 `json:"width"`  // 屏幕
-	Height x_null.Int64 `json:"height"` // 屏幕高度
+	Width  x_null.Int64 `json:"width" swaggertype:"integer"`  // 屏幕
+	Height x_null.Int64 `json:"height" swaggertype:"integer"` // 屏幕高度
 
 	Country  string `json:"country"`  // 国家
 	Province string `json:"province"` // 省份

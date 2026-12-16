@@ -83,47 +83,25 @@ func (hd FlowHistoryHandler) Detail(c *gin.Context) {
 // @Summary	流程历史新增
 // @Tags		flow_history-流程历史
 // @Produce	json
-// @Param		token				header		string				true	"token"
-// @Param		apply_id			body		string				false	"申请id"
-// @Param		template_id			body		string				false	"模板id"
-// @Param		apply_user_id		body		string				false	"申请人id"
-// @Param		apply_user_nickname	body		string				false	"申请人昵称"
-// @Param		approver_id			body		string				false	"审批人id"
-// @Param		approver_nickname	body		string				false	"审批用户昵称"
-// @Param		node_id				body		string				false	"节点"
-// @Param		node_label			body		string				false	"节点名称"
-// @Param		node_type			body		string				false	"节点类型"
-// @Param		form_value			body		string				false	"表单值"
-// @Param		pass_status			body		int					false	"通过状态：1待处理，2通过，3拒绝"
-// @Param		pass_remark			body		string				false	"通过备注"
-// @Success	200					{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		flow_schema.FlowHistoryAddReq	true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_history/add [post]
 func (hd FlowHistoryHandler) Add(c *gin.Context) {
 	var addReq flow_schema.FlowHistoryAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.HistoryService.Add(addReq))
+	createId, e := flow_service.HistoryService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary	流程历史编辑
 // @Tags		flow_history-流程历史
 // @Produce	json
-// @Param		token				header		string				true	"token"
-// @Param		id					body		string				false	"历史id"
-// @Param		apply_id			body		string				false	"申请id"
-// @Param		template_id			body		string				false	"模板id"
-// @Param		apply_user_id		body		string				false	"申请人id"
-// @Param		apply_user_nickname	body		string				false	"申请人昵称"
-// @Param		approver_id			body		string				false	"审批人id"
-// @Param		approver_nickname	body		string				false	"审批用户昵称"
-// @Param		node_id				body		string				false	"节点"
-// @Param		node_label			body		string				false	"节点名称"
-// @Param		node_type			body		string				false	"节点类型"
-// @Param		form_value			body		string				false	"表单值"
-// @Param		pass_status			body		int					false	"通过状态：1待处理，2通过，3拒绝"
-// @Param		pass_remark			body		string				false	"通过备注"
-// @Success	200					{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		flow_schema.FlowHistoryEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/flow/flow_history/edit [post]
 func (hd FlowHistoryHandler) Edit(c *gin.Context) {
 	var editReq flow_schema.FlowHistoryEditReq

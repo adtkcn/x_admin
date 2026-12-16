@@ -25,16 +25,16 @@ type SystemNoticeDelReq struct {
 
 // SystemNoticeResp 通知返回信息
 type SystemNoticeResp struct {
-	ID         string      `json:"id"`          // 主键
-	Type       string      `json:"type"`        // 通知类型
-	Title      string      `json:"title"`       // 标题
-	Content    string      `json:"content"`     // 正文
-	ReceiverID string      `json:"receiver_id"` // 接收人ID
-	SenderID   string      `json:"sender_id"`   // 发送人ID
-	URL        string      `json:"url"`         // 跳转URL
-	IsRead     uint8       `json:"is_read"`     // 0未读 1已读
-	ReadTime   x_null.Time `json:"read_time"`   // 阅读时间
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
+	ID         string      `json:"id"`                                               // 主键
+	Type       string      `json:"type" enums:"success,danger,primary,info,warning"` // 通知类型
+	Title      string      `json:"title"`                                            // 标题
+	Content    string      `json:"content"`                                          // 正文
+	ReceiverID string      `json:"receiver_id"`                                      // 接收人ID
+	SenderID   string      `json:"sender_id"`                                        // 发送人ID
+	URL        string      `json:"url"`                                              // 跳转URL
+	IsRead     uint8       `json:"is_read" enums:"0,1"`                              // 0未读 1已读
+	ReadTime   x_null.Time `json:"read_time" swaggertype:"string"`                   // 阅读时间
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"`                 // 创建时间
 }
 
 // SystemNoticeUnreadCountResp 未读数量响应
@@ -44,15 +44,15 @@ type SystemNoticeUnreadCountResp struct {
 
 // NoticeChannelSetting 单个渠道的当前开关状态
 type NoticeChannelSetting struct {
-	Key     string `json:"key"`     // 渠道标识：site/email/app 等
-	Label   string `json:"label"`   // 渠道展示名称
-	Enabled uint8  `json:"enabled"` // 当前开关：0关闭 1开启
+	Key     string `json:"key"`                 // 渠道标识：site/email/app 等
+	Label   string `json:"label"`               // 渠道展示名称
+	Enabled uint8  `json:"enabled" enums:"0,1"` // 当前开关：0关闭 1开启
 }
 
 // SystemNoticeSettingResp 通知偏好响应
 // Channels 为后端定义的渠道清单（含当前开关状态），前端按此渲染
 type SystemNoticeSettingResp struct {
-	Channels []NoticeChannelSetting `json:"channels"`
+	Channels []NoticeChannelSetting `json:"channels"` // 渠道开关列表
 }
 
 // SystemNoticeSettingSaveReq 保存通知偏好参数：channel(渠道) -> is_enabled(开关)

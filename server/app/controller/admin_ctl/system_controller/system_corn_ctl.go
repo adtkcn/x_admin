@@ -102,12 +102,9 @@ func (hd *SystemCornHandler) Detail(c *gin.Context) {
 // @Summary	定时任务新增
 // @Tags		system_corn-定时任务
 // @Produce	json
-// @Param		token		header		string				true	"token"
-// @Param		task_name	body		string				false	"任务名称"
-// @Param		task_code	body		string				false	"任务编码"
-// @Param		corn_expr	body		string				false	"corn表达式"
-// @Param		status		body		number				false	"状态"
-// @Success	200			{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		system_schema.SystemCornAddReq	true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/system_corn/add [post]
 func (hd *SystemCornHandler) Add(c *gin.Context) {
 	var addReq system_schema.SystemCornAddReq
@@ -122,13 +119,9 @@ func (hd *SystemCornHandler) Add(c *gin.Context) {
 // @Summary	定时任务编辑
 // @Tags		system_corn-定时任务
 // @Produce	json
-// @Param		token		header		string				true	"token"
-// @Param		id			body		string				false	"taskid"
-// @Param		task_name	body		string				false	"任务名称"
-// @Param		task_code	body		string				false	"任务编码"
-// @Param		corn_expr	body		string				false	"corn表达式"
-// @Param		status		body		number				false	"状态"
-// @Success	200			{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		system_schema.SystemCornEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/system_corn/edit [post]
 func (hd *SystemCornHandler) Edit(c *gin.Context) {
 	var editReq system_schema.SystemCornEditReq

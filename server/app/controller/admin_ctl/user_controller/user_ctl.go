@@ -40,6 +40,11 @@ func (hd *UserHandler) Detail(c *gin.Context) {
 }
 
 // @Summary	用户编辑
+// @Tags		user-用户
+// @Produce	json
+// @Param		token	header		string					true	"token"
+// @Param		data	body		user_schema.UserEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response		"成功"
 // @Router		/api/admin/user/edit [post]
 func (hd *UserHandler) Edit(c *gin.Context) {
 	var editReq user_schema.UserEditReq

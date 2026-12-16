@@ -112,10 +112,10 @@ func (roleSrv systemAuthRoleService) getMemberCnt(roleId string) (count int64) {
 }
 
 // Add 新增角色
-func (roleSrv systemAuthRoleService) Add(addReq system_schema.SystemAuthRoleAddReq) (e error) {
+func (roleSrv systemAuthRoleService) Add(addReq system_schema.SystemAuthRoleAddReq) (createId string, e error) {
 	var role system_model.SystemAuthRole
 	if r := roleSrv.db.Where("name = ?", strings.Trim(addReq.Name, " ")).First(&role); r.RowsAffected > 0 {
-		return errors.New("角色名称已存在!")
+		return "", errors.New("角色名称已存在!")
 	}
 	convert_util.Copy(&role, addReq)
 	role.Name = strings.Trim(addReq.Name, " ")
@@ -130,6 +130,10 @@ func (roleSrv systemAuthRoleService) Add(addReq system_schema.SystemAuthRoleAddR
 		return te
 	})
 	e = response.CheckErr(err, "Add Transaction err")
+	if e != nil {
+		return
+	}
+	createId = role.ID
 	return
 }
 

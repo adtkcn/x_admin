@@ -93,11 +93,15 @@ func (service flowTemplateService) Detail(id string) (res flow_schema.FlowTempla
 }
 
 // Add 流程模板新增
-func (service flowTemplateService) Add(addReq flow_schema.FlowTemplateAddReq) (e error) {
+func (service flowTemplateService) Add(addReq flow_schema.FlowTemplateAddReq) (createId string, e error) {
 	var obj flow_model.FlowTemplate
 	convert_util.Copy(&obj, addReq)
 	err := service.db.Create(&obj).Error
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = obj.Id
 	return
 }
 

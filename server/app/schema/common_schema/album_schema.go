@@ -80,18 +80,18 @@ type CommonAlbumListResp struct {
 	Name       string `json:"name"`         // 文件名称
 	FileHashId string `json:"file_hash_id"` // 文件哈希ID（访问 key 主体）
 	// Path       string      `json:"path"`         // 访问地址（GET /api/uploads/:id）
-	Uri        string      `json:"uri"`         // 访问地址（GET /api/uploads/:id），与 path 一致
-	Ext        string      `json:"ext"`         // 文件扩展
-	Size       string      `json:"size"`        // 文件大小
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	Uri        string      `json:"uri"`                              // 访问地址（GET /api/uploads/:id），与 path 一致
+	Ext        string      `json:"ext"`                              // 文件扩展
+	Size       string      `json:"size"`                             // 文件大小
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }
 
 // CommonCateListResp 相册分类列表返回信息
 type CommonCateListResp struct {
-	ID         string      `json:"id"`          // 主键
-	Pid        string      `json:"pid"`         // 父级ID
-	Name       string      `json:"name"`        // 分类名称
-	CreateTime x_null.Time `json:"create_time"` // 创建时间
-	UpdateTime x_null.Time `json:"update_time"` // 更新时间
+	ID         string      `json:"id"`                               // 主键
+	Pid        string      `json:"pid"`                              // 父级ID
+	Name       string      `json:"name"`                             // 分类名称
+	CreateTime x_null.Time `json:"create_time" swaggertype:"string"` // 创建时间
+	UpdateTime x_null.Time `json:"update_time" swaggertype:"string"` // 更新时间
 }

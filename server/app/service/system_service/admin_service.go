@@ -438,14 +438,14 @@ func (adminSrv systemAuthAdminService) Detail(id string) (res system_schema.Syst
 }
 
 // Add 管理员新增
-func (adminSrv systemAuthAdminService) Add(addReq system_schema.SystemAuthAdminAddReq) (e error) {
+func (adminSrv systemAuthAdminService) Add(addReq system_schema.SystemAuthAdminAddReq) (createId string, e error) {
 	// 检查 email 是否已存在
 	var existAdmin system_model.SystemAuthAdmin
 	err := adminSrv.db.Where("email = ?", addReq.Email).First(&existAdmin).Error
 	if err == nil {
-		return errors.New("账号已存在换一个吧！")
+		return "", errors.New("账号已存在换一个吧！")
 	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
-		return response.CheckErr(err, "Add Find err")
+		return "", response.CheckErr(err, "Add Find err")
 	}
 
 	// 批量验证角色是否存在及是否被禁用
@@ -453,11 +453,11 @@ func (adminSrv systemAuthAdminService) Add(addReq system_schema.SystemAuthAdminA
 		var roles []system_model.SystemAuthRole
 		adminSrv.db.Where("id IN ?", addReq.RoleIds).Find(&roles)
 		if len(roles) != len(addReq.RoleIds) {
-			return errors.New("包含无效的角色!")
+			return "", errors.New("包含无效的角色!")
 		}
 		for _, role := range roles {
 			if role.IsDisable > 0 {
-				return errors.New("角色[" + role.Name + "]已被禁用!")
+				return "", errors.New("角色[" + role.Name + "]已被禁用!")
 			}
 		}
 	}
@@ -465,7 +465,7 @@ func (adminSrv systemAuthAdminService) Add(addReq system_schema.SystemAuthAdminA
 	var sysAdmin system_model.SystemAuthAdmin
 	passwdLen := len(addReq.Password)
 	if passwdLen != 32 {
-		return errors.New("密码格式不正确")
+		return "", errors.New("密码格式不正确")
 	}
 	salt := util.ToolsUtil.RandomString(5)
 	convert_util.Copy(&sysAdmin, addReq)
@@ -487,6 +487,10 @@ func (adminSrv systemAuthAdminService) Add(addReq system_schema.SystemAuthAdminA
 		return nil
 	})
 	e = response.CheckErr(err, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = sysAdmin.ID
 	return
 }
 

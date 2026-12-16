@@ -61,16 +61,17 @@ func (h DeviceHandler) Detail(c *gin.Context) {
 // @Summary		设备新增
 // @Description	新增设备(自动生成接入凭证)
 // @Tags			iot_device-设备
-// @Param			token	header		string					true	"token"
-// @Param			data	body		iot_schema.DeviceAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response		"成功"
+// @Param			token	header		string							true	"token"
+// @Param			data	body		iot_schema.DeviceAddReq			true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/device/add [post]
 func (h DeviceHandler) Add(c *gin.Context) {
 	var req iot_schema.DeviceAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.DeviceService.Add(req))
+	createId, e := iot_service.DeviceService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		设备编辑

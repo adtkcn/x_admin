@@ -44,14 +44,15 @@ func (h DeviceSpaceHandler) Detail(c *gin.Context) {
 // @Tags			iot_deviceSpace-设备区域
 // @Param			token	header		string							true	"token"
 // @Param			data	body		iot_schema.DeviceSpaceAddReq	true	"新增参数"
-// @Success		200		{object}	response.Response				"成功"
+// @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/deviceSpace/add [post]
 func (h DeviceSpaceHandler) Add(c *gin.Context) {
 	var req iot_schema.DeviceSpaceAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.DeviceSpaceService.Add(req))
+	createId, e := iot_service.DeviceSpaceService.Add(req)
+	response.JSON(c, createId, e)
 }
 
 // @Summary		设备区域编辑

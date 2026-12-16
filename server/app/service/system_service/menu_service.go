@@ -85,13 +85,14 @@ func (menuSrv systemAuthMenuService) Detail(id string) (res system_schema.System
 	return
 }
 
-func (menuSrv systemAuthMenuService) Add(addReq system_schema.SystemAuthMenuAddReq) (e error) {
+func (menuSrv systemAuthMenuService) Add(addReq system_schema.SystemAuthMenuAddReq) (createId string, e error) {
 	var menu system_model.SystemAuthMenu
 	convert_util.Copy(&menu, addReq)
 	err := menuSrv.db.Create(&menu).Error
 	if e = response.CheckErr(err, "添加失败"); e != nil {
 		return
 	}
+	createId = menu.ID
 	return
 }
 

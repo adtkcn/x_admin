@@ -59,38 +59,25 @@ func (dh DeptHandler) Detail(c *gin.Context) {
 // @Summary		部门新增
 // @Description	新增部门
 // @Tags			system_dept-部门
-// @Param			token	header		string				true	"token"
-// @Param			pid		body		string				false	"部门父级"
-// @Param			name	body		string				true	"部门名称"
-// @Param			duty_id	body		string				false	"负责人id"
-// @Param			duty	body		string				false	"负责人"
-// @Param			mobile	body		string				false	"联系电话"
-// @Param			is_stop	body		uint8				false	"是否停用: [0=否, 1=是]"
-// @Param			sort	body		int					false	"排序编号"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthDeptAddReq	true	"新增参数"
+// @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/dept/add [post]
 func (dh DeptHandler) Add(c *gin.Context) {
 	var addReq system_schema.SystemAuthDeptAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
 		return
 	}
-	err := system_service.DeptService.Add(addReq)
-	response.JSON(c, nil, err)
+	createId, err := system_service.DeptService.Add(addReq)
+	response.JSON(c, createId, err)
 }
 
 // @Summary		部门编辑
 // @Description	编辑部门
 // @Tags			system_dept-部门
-// @Param			token	header		string				true	"token"
-// @Param			id		body		string				true	"主键"
-// @Param			pid		body		string				false	"部门父级"
-// @Param			name	body		string				true	"部门名称"
-// @Param			duty_id	body		string				false	"负责人id"
-// @Param			duty	body		string				false	"负责人"
-// @Param			mobile	body		string				false	"联系电话"
-// @Param			is_stop	body		uint8				false	"是否停用: [0=否, 1=是]"
-// @Param			sort	body		int					false	"排序编号"
-// @Success		200		{object}	response.Response	"成功"
+// @Param			token	header		string								true	"token"
+// @Param			data	body		system_schema.SystemAuthDeptEditReq	true	"编辑参数"
+// @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/dept/edit [post]
 func (dh DeptHandler) Edit(c *gin.Context) {
 	var editReq system_schema.SystemAuthDeptEditReq

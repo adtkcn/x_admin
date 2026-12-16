@@ -145,7 +145,7 @@ func thingIdentifiers(thing string) map[string]bool {
 }
 
 // Add 新增产品
-func (s productService) Add(addReq iot_schema.ProductAddReq) (e error) {
+func (s productService) Add(addReq iot_schema.ProductAddReq) (createId string, e error) {
 	if e = checkThingModel(addReq.ThingModel); e != nil {
 		return
 	}
@@ -160,12 +160,16 @@ func (s productService) Add(addReq iot_schema.ProductAddReq) (e error) {
 			return
 		}
 		if r.RowsAffected == 0 {
-			return response.AssertArgumentError.SetMessage("所属分类不存在!")
+			return "", response.AssertArgumentError.SetMessage("所属分类不存在!")
 		}
 	}
 	var product iot_model.IotProduct
 	convert_util.Copy(&product, addReq)
 	e = response.CheckErr(s.db.Create(&product).Error, "添加失败")
+	if e != nil {
+		return
+	}
+	createId = product.ID
 	return
 }
 

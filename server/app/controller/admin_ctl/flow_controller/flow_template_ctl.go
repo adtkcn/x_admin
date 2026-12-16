@@ -67,35 +67,25 @@ func (hd FlowTemplateHandler) Detail(c *gin.Context) {
 // @Summary	流程模板新增
 // @Tags		flow_template-流程模板
 // @Produce	json
-// @Param		token					header		string				true	"token"
-// @Param		flow_name				body		string				false	"流程名称"
-// @Param		flow_group				body		int					false	"流程分类"
-// @Param		flow_remark				body		string				false	"流程描述"
-// @Param		flow_form_data			body		string				false	"表单配置"
-// @Param		flow_process_data		body		string				false	"流程配置"
-// @Param		flow_process_data_list	body		string				false	"流程配置list数据"
-// @Success	200						{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		FlowTemplateAddReq				true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_template/add [post]
 func (hd FlowTemplateHandler) Add(c *gin.Context) {
 	var addReq FlowTemplateAddReq
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.TemplateService.Add(addReq))
+	createId, e := flow_service.TemplateService.Add(addReq)
+	response.JSON(c, createId, e)
 }
 
 // @Summary	流程模板编辑
 // @Tags		flow_template-流程模板
 // @Produce	json
-// @Param		token					header		string				true	"token"
-// @Param		id						body		string				false	"模板id"
-// @Param		flow_name				body		string				false	"流程名称"
-// @Param		flow_group				body		int					false	"流程分类"
-// @Param		flow_remark				body		string				false	"流程描述"
-// @Param		flow_form_data			body		string				false	"表单配置"
-// @Param		flow_process_data		body		string				false	"流程配置"
-// @Param		flow_process_data_list	body		string				false	"流程配置list数据"
-// @Success	200						{object}	response.Response	"成功"
+// @Param		token	header		string				true	"token"
+// @Param		data	body		FlowTemplateEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_template/edit [post]
 func (hd FlowTemplateHandler) Edit(c *gin.Context) {
 	var editReq FlowTemplateEditReq

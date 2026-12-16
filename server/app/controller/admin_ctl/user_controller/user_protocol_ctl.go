@@ -96,12 +96,9 @@ func (hd *UserProtocolHandler) Detail(c *gin.Context) {
 // @Summary	用户协议新增
 // @Tags		user_protocol-用户协议
 // @Produce	json
-// @Param		token	header		string				true	"token"
-// @Param		tag		body		string				false	"标识"
-// @Param		version	body		number				false	"版本"
-// @Param		title	body		string				false	"标题"
-// @Param		content	body		string				false	"协议内容"
-// @Success	200		{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		user_schema.UserProtocolAddReq	true	"新增参数"
+// @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/user_protocol/add [post]
 func (hd *UserProtocolHandler) Add(c *gin.Context) {
 	var addReq user_schema.UserProtocolAddReq
@@ -118,13 +115,9 @@ func (hd *UserProtocolHandler) Add(c *gin.Context) {
 // @Summary	用户协议编辑
 // @Tags		user_protocol-用户协议
 // @Produce	json
-// @Param		token	header		string				true	"token"
-// @Param		id		body		string				false	"id"
-// @Param		tag		body		string				false	"标识"
-// @Param		version	body		number				false	"版本"
-// @Param		title	body		string				false	"标题"
-// @Param		content	body		string				false	"协议内容"
-// @Success	200		{object}	response.Response	"成功"
+// @Param		token	header		string							true	"token"
+// @Param		data	body		user_schema.UserProtocolEditReq	true	"编辑参数"
+// @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/user_protocol/edit [post]
 func (hd *UserProtocolHandler) Edit(c *gin.Context) {
 	var editReq user_schema.UserProtocolEditReq
