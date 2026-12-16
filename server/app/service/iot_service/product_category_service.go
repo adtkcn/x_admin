@@ -73,7 +73,7 @@ func (s productCategoryService) Add(addReq iot_schema.ProductCategoryAddReq) (cr
 			return
 		}
 		if r.RowsAffected == 0 {
-			return "", response.AssertArgumentError.SetMessage("上级分类不存在!")
+			return "", errors.New("上级分类不存在!")
 		}
 	}
 	var cate iot_model.IotProductCategory
@@ -93,7 +93,7 @@ func (s productCategoryService) Edit(editReq iot_schema.ProductCategoryEditReq) 
 		return
 	}
 	if editReq.ID == editReq.Pid {
-		return response.AssertArgumentError.SetMessage("上级分类不能是自己!")
+		return errors.New("上级分类不能是自己!")
 	}
 	if editReq.Pid != "" {
 		descendantIds, dErr := s.getDescendantIds(editReq.ID)
@@ -102,7 +102,7 @@ func (s productCategoryService) Edit(editReq iot_schema.ProductCategoryEditReq) 
 		}
 		for _, dId := range descendantIds {
 			if dId == editReq.Pid {
-				return response.AssertArgumentError.SetMessage("上级分类不能是自己的子级!")
+				return errors.New("上级分类不能是自己的子级!")
 			}
 		}
 	}
@@ -114,10 +114,10 @@ func (s productCategoryService) Edit(editReq iot_schema.ProductCategoryEditReq) 
 // Del 删除分类：存在子分类或已被产品引用时禁止删除
 func (s productCategoryService) Del(id string) (e error) {
 	if r := s.db.Where("pid = ?", id).Limit(1).Find(&iot_model.IotProductCategory{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("请先删除子级分类!")
+		return errors.New("请先删除子级分类!")
 	}
 	if r := s.db.Where("category_id = ?", id).Limit(1).Find(&iot_model.IotProduct{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该分类已被产品使用,请先移除!")
+		return errors.New("该分类已被产品使用,请先移除!")
 	}
 	result := s.db.Where("id = ?", id).Delete(&iot_model.IotProductCategory{})
 	if result.Error != nil {

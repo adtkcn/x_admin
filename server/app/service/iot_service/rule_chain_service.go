@@ -84,10 +84,10 @@ func (s ruleChainService) Detail(id string) (res iot_schema.RuleChainResp, e err
 func checkTree(treeRaw string) error {
 	var root iot_schema.RuleTreeNode
 	if err := json.Unmarshal([]byte(treeRaw), &root); err != nil {
-		return response.AssertArgumentError.SetMessage("规则链执行树结构不合法!")
+		return errors.New("规则链执行树结构不合法!")
 	}
 	if root.Type != iot_schema.RcNodeTrigger {
-		return response.AssertArgumentError.SetMessage("规则链执行树必须以「输入」节点为根!")
+		return errors.New("规则链执行树必须以「输入」节点为根!")
 	}
 	return nil
 }
@@ -132,7 +132,7 @@ func (s ruleChainService) Del(id string) (e error) {
 		return
 	}
 	if refCount > 0 {
-		return response.AssertArgumentError.SetMessage("该规则链已被产品引用,请先解除引用!")
+		return errors.New("该规则链已被产品引用,请先解除引用!")
 	}
 	result := s.db.Where("id = ?", id).Delete(&iot_model.IotRuleChain{})
 	if result.Error != nil {

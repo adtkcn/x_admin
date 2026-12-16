@@ -21,7 +21,7 @@ type DictTypeHandler struct{}
 // @Router			/api/admin/setting/dict_type/all [get]
 func (dth DictTypeHandler) All(c *gin.Context) {
 	res, err := setting_service.DictTypeService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		字典类型列表
@@ -45,7 +45,7 @@ func (dth DictTypeHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := setting_service.DictTypeService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		字典类型详情
@@ -61,7 +61,7 @@ func (dth DictTypeHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := setting_service.DictTypeService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		字典类型新增
@@ -77,7 +77,7 @@ func (dth DictTypeHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := setting_service.DictTypeService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		字典类型编辑
@@ -92,7 +92,7 @@ func (dth DictTypeHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictTypeService.Edit(editReq))
+	response.SendJSON(c, nil, setting_service.DictTypeService.Edit(editReq))
 }
 
 // @Summary		字典类型删除
@@ -107,5 +107,5 @@ func (dth DictTypeHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictTypeService.Del(delReq))
+	response.SendJSON(c, nil, setting_service.DictTypeService.Del(delReq))
 }

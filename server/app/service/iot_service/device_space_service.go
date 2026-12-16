@@ -73,7 +73,7 @@ func (s deviceSpaceService) Add(addReq iot_schema.DeviceSpaceAddReq) (createId s
 			return
 		}
 		if r.RowsAffected == 0 {
-			return "", response.AssertArgumentError.SetMessage("上级区域不存在!")
+			return "", errors.New("上级区域不存在!")
 		}
 	}
 	var space iot_model.IotDeviceSpace
@@ -93,7 +93,7 @@ func (s deviceSpaceService) Edit(editReq iot_schema.DeviceSpaceEditReq) (e error
 		return
 	}
 	if editReq.ID == editReq.Pid {
-		return response.AssertArgumentError.SetMessage("上级区域不能是自己!")
+		return errors.New("上级区域不能是自己!")
 	}
 	if editReq.Pid != "" {
 		descendantIds, dErr := s.getDescendantIds(editReq.ID)
@@ -102,7 +102,7 @@ func (s deviceSpaceService) Edit(editReq iot_schema.DeviceSpaceEditReq) (e error
 		}
 		for _, dId := range descendantIds {
 			if dId == editReq.Pid {
-				return response.AssertArgumentError.SetMessage("上级区域不能是自己的子级!")
+				return errors.New("上级区域不能是自己的子级!")
 			}
 		}
 	}
@@ -114,10 +114,10 @@ func (s deviceSpaceService) Edit(editReq iot_schema.DeviceSpaceEditReq) (e error
 // Del 删除区域：存在子区域或区域下已有设备时禁止删除
 func (s deviceSpaceService) Del(id string) (e error) {
 	if r := s.db.Where("pid = ?", id).Limit(1).Find(&iot_model.IotDeviceSpace{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("请先删除子级区域!")
+		return errors.New("请先删除子级区域!")
 	}
 	if r := s.db.Where("space_id = ?", id).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该区域下存在设备,请先移除!")
+		return errors.New("该区域下存在设备,请先移除!")
 	}
 	result := s.db.Where("id = ?", id).Delete(&iot_model.IotDeviceSpace{})
 	if result.Error != nil {

@@ -2,6 +2,7 @@ package monitor_controller
 
 import (
 	"encoding/json/v2"
+	"errors"
 	"net/url"
 	"strings"
 	"time"
@@ -48,7 +49,7 @@ func (hd *MonitorClientHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorClientService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	监控-客户端信息列表-所有
@@ -69,7 +70,7 @@ func (hd *MonitorClientHandler) ListAll(c *gin.Context) {
 		return
 	}
 	res, err := monitor_service.MonitorClientService.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	监控-客户端信息错误用户列表
@@ -85,7 +86,7 @@ func (hd *MonitorClientHandler) ErrorUsers(c *gin.Context) {
 		return
 	}
 	res, err := monitor_service.MonitorClientService.ErrorUsers(Req.Id)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	监控-客户端信息详情
@@ -105,7 +106,7 @@ func (hd *MonitorClientHandler) Detail(c *gin.Context) {
 		return v, err
 	})
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	监控-客户端信息新增
@@ -153,7 +154,7 @@ func (hd *MonitorClientHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, monitor_service.MonitorClientService.Del(delReq.Id))
+	response.SendJSON(c, nil, monitor_service.MonitorClientService.Del(delReq.Id))
 }
 
 // @Summary	监控-客户端信息删除-批量
@@ -170,12 +171,12 @@ func (hd *MonitorClientHandler) DelBatch(c *gin.Context) {
 		return
 	}
 	if delReq.Ids == "" {
-		response.FailMsg(c, "请选择要删除的数据")
+		response.SendFail(c, errors.New("请选择要删除的数据"))
 		return
 	}
 	var Ids = strings.Split(delReq.Ids, ",")
 
-	response.JSON(c, nil, monitor_service.MonitorClientService.DelBatch(Ids))
+	response.SendJSON(c, nil, monitor_service.MonitorClientService.DelBatch(Ids))
 }
 
 // @Summary	监控-客户端信息导出
@@ -197,12 +198,12 @@ func (hd *MonitorClientHandler) ExportFile(c *gin.Context) {
 	}
 	res, err := monitor_service.MonitorClientService.ExportFile(listReq)
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "查询信息失败"))
+		response.SendFail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
 	f, err := excel_util.Export(res, monitor_service.MonitorClientService.GetExcelCol(), "Sheet1", "监控-客户端信息")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "导出失败"))
+		response.SendFail(c, response.CheckErr(err, "导出失败"))
 		return
 	}
 	excel_util.DownLoadExcel("监控-客户端信息"+time.Now().Format("20060102-150405"), c.Writer, f)
@@ -215,17 +216,17 @@ func (hd *MonitorClientHandler) ExportFile(c *gin.Context) {
 func (hd *MonitorClientHandler) ImportFile(c *gin.Context) {
 	file, _, err := c.Request.FormFile("file")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件不存在"))
+		response.SendFail(c, response.CheckErr(err, "文件不存在"))
 		return
 	}
 	defer file.Close()
 	importList := []monitor_schema.MonitorClientResp{}
 	err = excel_util.GetExcelData(file, &importList, monitor_service.MonitorClientService.GetExcelCol())
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件解析失败"))
+		response.SendFail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
 	err = monitor_service.MonitorClientService.ImportFile(importList)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

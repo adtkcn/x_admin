@@ -29,7 +29,7 @@ func (h ItemHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := ad_service.ItemService.List(req.PageReq, req)
-	response.JSON(c, response.Page(req.PageReq, count, lists), err)
+	response.SendJSON(c, response.Page(req.PageReq, count, lists), err)
 }
 
 // @Summary		广告素材详情
@@ -45,7 +45,7 @@ func (h ItemHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := ad_service.ItemService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		广告素材新增
@@ -61,7 +61,7 @@ func (h ItemHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := ad_service.ItemService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		广告素材编辑
@@ -76,7 +76,7 @@ func (h ItemHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.Edit(req))
+	response.SendJSON(c, nil, ad_service.ItemService.Edit(req))
 }
 
 // @Summary		广告素材删除
@@ -91,7 +91,7 @@ func (h ItemHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.Del(req.ID))
+	response.SendJSON(c, nil, ad_service.ItemService.Del(req.ID))
 }
 
 // @Summary		广告素材拖拽排序
@@ -106,5 +106,5 @@ func (h ItemHandler) Sort(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.Sort(req.Ids))
+	response.SendJSON(c, nil, ad_service.ItemService.Sort(req.Ids))
 }

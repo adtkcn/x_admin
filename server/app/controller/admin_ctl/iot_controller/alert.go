@@ -40,7 +40,7 @@ func (h AlertHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := iot_service.AlertService.List(page, req)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		告警历史删除
@@ -63,5 +63,5 @@ func (h AlertHandler) Del(c *gin.Context) {
 			iot_pipeline.StopAlertRuntime(deviceId)
 		}
 	}
-	response.JSON(c, nil, e)
+	response.SendJSON(c, nil, e)
 }

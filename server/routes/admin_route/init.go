@@ -28,7 +28,7 @@ func apiList(api *gin.RouterGroup, rootRouter *gin.Engine) {
 		for _, route := range rootRouter.Routes() {
 			path = append(path, route.Path)
 		}
-		response.JSON(ctx, path, nil)
+		response.SendJSON(ctx, path, nil)
 	})
 }
 

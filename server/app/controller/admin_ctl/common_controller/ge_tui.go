@@ -28,5 +28,5 @@ func (ih GeTuiHandler) Push(c *gin.Context) {
 	})
 
 	res, err := common_service.GeTuiService.PushToSingleBatchCID(req)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }

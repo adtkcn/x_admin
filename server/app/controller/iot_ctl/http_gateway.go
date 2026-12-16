@@ -1,6 +1,7 @@
 package iot_ctl
 
 import (
+	"errors"
 	"strconv"
 	"time"
 	"x_admin/app/middleware"
@@ -42,13 +43,12 @@ func (g httpGateway) Telemetry(c *gin.Context) {
 	}
 	info, ok := middleware.DeviceFromCtx(c)
 	if !ok {
-		response.Fail(c, response.TokenEmpty.SetMessage("设备凭证上下文缺失!"))
+		response.SendFail(c, response.TokenEmpty.SetMessage("设备凭证上下文缺失!"))
 		return
 	}
 	// 防报文放大：单条报文属性条数上限由 IOT.MaxValues 控制
 	if len(req.Values) > config.IotConfig.MaxValues {
-		response.Fail(c, response.AssertArgumentError.SetMessage(
-			"单次上报属性条数超过上限 "+strconv.Itoa(config.IotConfig.MaxValues)+"!"))
+		response.SendFail(c, errors.New("单次上报属性条数超过上限 "+strconv.Itoa(config.IotConfig.MaxValues)+"!"))
 		return
 	}
 	msg := g.envelope(iot_schema.MsgTypeTelemetry, info, req.Ts, req.Values)
@@ -73,7 +73,7 @@ func (g httpGateway) Heartbeat(c *gin.Context) {
 	_ = c.ShouldBindJSON(&req)
 	info, ok := middleware.DeviceFromCtx(c)
 	if !ok {
-		response.Fail(c, response.TokenEmpty.SetMessage("设备凭证上下文缺失!"))
+		response.SendFail(c, response.TokenEmpty.SetMessage("设备凭证上下文缺失!"))
 		return
 	}
 	msg := g.envelope(iot_schema.MsgTypeHeartbeat, info, req.Ts, nil)
@@ -108,11 +108,11 @@ func (g httpGateway) push(c *gin.Context, msg iot_schema.IngestMsg) {
 	}
 	if e := core.OrderedQueue.Enqueue(queue_schema.QueueIotIngest, msg.DeviceId, msg); e != nil {
 		core.Logger.Errorf("[iot网关] 投递 %s 失败 sn=%s err=%v", queue_schema.QueueIotIngest, msg.Sn, e)
-		response.Fail(c, response.SystemError.SetMessage("报文入队失败，请稍后重试!"))
+		response.SendFail(c, response.SystemError.SetMessage("报文入队失败，请稍后重试!"))
 		return
 	}
 	// 返回接收时间供设备侧对账；不做同步处理承诺
-	response.JSON(c, gin.H{
+	response.SendJSON(c, gin.H{
 		"msg_type":    msg.MsgType,
 		"received_at": msg.ReceivedAt,
 	}, nil)

@@ -48,7 +48,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 //	@Summary	{{{ .FunctionName }}}列表-所有
@@ -73,7 +73,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ListAll(c *gin.Context) 
 		return
 	}
 	res, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 //	@Summary	{{{ .FunctionName }}}详情
@@ -97,7 +97,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Detail(c *gin.Context) {
 		return v, err
 	})
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 
@@ -117,7 +117,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Add(c *gin.Context) {
 	var adminId = config.AdminConfig.GetAdminId(c)// 创建人
 	
 	createId, e := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Add(addReq, adminId)
-	response.JSON(c,createId, e)
+	response.SendJSON(c,createId, e)
 }
 //	@Summary	{{{ .FunctionName }}}编辑
 //	@Tags		{{{ .ModuleName }}}-{{{ .FunctionName }}}
@@ -131,7 +131,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c,editReq.{{{ .PrimaryGoField }}}, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Edit(editReq))
+	response.SendJSON(c,editReq.{{{ .PrimaryGoField }}}, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Edit(editReq))
 }
 //	@Summary	{{{ .FunctionName }}}删除
 //	@Tags		{{{ .ModuleName }}}-{{{ .FunctionName }}}
@@ -149,7 +149,7 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Del(delReq.{{{ .PrimaryGoField }}}))
+	response.SendJSON(c, nil, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Del(delReq.{{{ .PrimaryGoField }}}))
 }
 
 //	@Summary	{{{ .FunctionName }}}删除-批量
@@ -165,12 +165,12 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) DelBatch(c *gin.Context)
 		return
 	}
 	if delReq.Ids == "" {
-		response.FailMsg(c, "请选择要删除的数据")
+		response.SendFail(c,errors.New( "请选择要删除的数据"))
 		return
 	}
 	var ids = strings.Split(delReq.Ids, ",")
 
-	response.JSON(c, nil, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.DelBatch(ids))
+	response.SendJSON(c, nil, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.DelBatch(ids))
 }
 
 
@@ -199,12 +199,12 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ExportFile(c *gin.Contex
 	}
 	res, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.ExportFile(listReq)
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "查询信息失败"))
+		response.SendFail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
 	f, err := excel_util.Export(res,{{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.GetExcelCol(), "Sheet1", "{{{ .FunctionName }}}")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "导出失败"))
+		response.SendFail(c, response.CheckErr(err, "导出失败"))
 		return
 	}
 	excel_util.DownLoadExcel("{{{ .FunctionName }}}" + time.Now().Format("20060102-150405"), c.Writer, f)
@@ -220,17 +220,17 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ExportFile(c *gin.Contex
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ImportFile(c *gin.Context) {
 	file, _, err := c.Request.FormFile("file")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件不存在"))
+		response.SendFail(c, response.CheckErr(err, "文件不存在"))
 		return
 	}
 	defer file.Close()
 	importList := []{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp{}
 	err = excel_util.GetExcelData(file, &importList,{{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.GetExcelCol())
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件解析失败"))
+		response.SendFail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
 	err = {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.ImportFile(importList)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

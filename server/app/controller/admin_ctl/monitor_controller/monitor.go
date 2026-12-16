@@ -27,7 +27,7 @@ func (mh MonitorHandler) Cache(c *gin.Context) {
 			"value": v[strings.Index(v, "=")+1 : strings.Index(v, ",")],
 		})
 	}
-	response.JSON(c, map[string]any{
+	response.SendJSON(c, map[string]any{
 		"info":         util.RedisUtil.Info(),
 		"commandStats": stats,
 		"dbSize":       util.RedisUtil.DBSize(),
@@ -42,5 +42,5 @@ func (mh MonitorHandler) Cache(c *gin.Context) {
 // @Router			/api/admin/monitor/server [get]
 func (mh MonitorHandler) Server(c *gin.Context) {
 	data, err := monitor_service.MonitorServerService.GetAllServerLatestInfo()
-	response.JSON(c, data, err)
+	response.SendJSON(c, data, err)
 }

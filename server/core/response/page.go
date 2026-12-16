@@ -1,11 +1,6 @@
 package response
 
-import (
-	"net/http"
-	"x_admin/core/request"
-
-	"github.com/gin-gonic/gin"
-)
+import "x_admin/core/request"
 
 // PageResp 分页响应结构
 type PageResp struct {
@@ -23,22 +18,4 @@ func Page(page request.PageReq, count int64, lists any) PageResp {
 		Count:    count,
 		Lists:    lists,
 	}
-}
-
-// Send 底层发送函数（HTTP 状态恒为 200，成败由 body.code 表达）
-func Send(c *gin.Context, code int, msg string, data any) {
-	c.JSON(http.StatusOK, Response{
-		Code:    code,
-		Message: msg,
-		Data:    data,
-	})
-}
-
-func NoRoute(c *gin.Context) {
-	Send(c, 404, "请求接口不存在", nil)
-}
-
-// NotFound 404 错误
-func NotFound(c *gin.Context, msg string) {
-	Send(c, http.StatusNotFound, msg, nil)
 }

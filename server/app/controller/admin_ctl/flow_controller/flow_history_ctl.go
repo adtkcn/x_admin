@@ -47,7 +47,7 @@ func (hd FlowHistoryHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := flow_service.HistoryService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	流程历史列表-所有
@@ -61,7 +61,7 @@ func (hd FlowHistoryHandler) ListAll(c *gin.Context) {
 		return
 	}
 	res, err := flow_service.HistoryService.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	流程历史详情
@@ -77,7 +77,7 @@ func (hd FlowHistoryHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := flow_service.HistoryService.Detail(detailReq.Id)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	流程历史新增
@@ -93,7 +93,7 @@ func (hd FlowHistoryHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := flow_service.HistoryService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary	流程历史编辑
@@ -108,7 +108,7 @@ func (hd FlowHistoryHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.HistoryService.Edit(editReq))
+	response.SendJSON(c, nil, flow_service.HistoryService.Edit(editReq))
 }
 
 // @Summary	流程历史删除
@@ -123,7 +123,7 @@ func (hd FlowHistoryHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.HistoryService.Del(delReq.Id))
+	response.SendJSON(c, nil, flow_service.HistoryService.Del(delReq.Id))
 }
 
 // @Summary	已处理页面隐藏（软删除）
@@ -138,7 +138,7 @@ func (hd FlowHistoryHandler) DoneHidden(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.HistoryService.DoneHidden(delReq.Id))
+	response.SendJSON(c, nil, flow_service.HistoryService.DoneHidden(delReq.Id))
 }
 
 // 提交申请,通过审批
@@ -160,7 +160,7 @@ func (hd FlowHistoryHandler) Pass(c *gin.Context) {
 	var adminId = config.AdminConfig.GetAdminId(c)
 	err := flow_service.HistoryService.Pass(pass, adminId)
 
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // 拒绝审批
@@ -181,7 +181,7 @@ func (hd FlowHistoryHandler) Back(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	err := flow_service.HistoryService.Back(back, adminId)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	获取下一个审批节点，中间可能存在通知节点和网关
@@ -197,7 +197,7 @@ func (hd FlowHistoryHandler) NextNode(c *gin.Context) {
 		return
 	}
 	res, _, _, err := flow_service.HistoryService.GetNextNode(nextNode.ApplyId)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // 获取节点的可审批用户
@@ -217,5 +217,5 @@ func (hd FlowHistoryHandler) GetApprover(c *gin.Context) {
 	}
 	res, err := flow_service.HistoryService.GetApprover(nextNode.ApplyId)
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }

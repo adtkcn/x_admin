@@ -18,7 +18,7 @@ func (h FabuVersionHandler) List(c *gin.Context) {
 		return
 	}
 	res, err := fabu_service.VersionService.List(req)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 func (h FabuVersionHandler) Upload(c *gin.Context) {
@@ -27,7 +27,7 @@ func (h FabuVersionHandler) Upload(c *gin.Context) {
 		return
 	}
 	res, e := fabu_service.VersionService.Upload(req)
-	response.JSON(c, res, e)
+	response.SendJSON(c, res, e)
 }
 
 func (h FabuVersionHandler) Release(c *gin.Context) {
@@ -35,7 +35,7 @@ func (h FabuVersionHandler) Release(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.VersionService.Release(req.AppId, req.ID))
+	response.SendJSON(c, nil, fabu_service.VersionService.Release(req.AppId, req.ID))
 }
 
 func (h FabuVersionHandler) Cancel(c *gin.Context) {
@@ -43,7 +43,7 @@ func (h FabuVersionHandler) Cancel(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.VersionService.Cancel(req.AppId, req.ID))
+	response.SendJSON(c, nil, fabu_service.VersionService.Cancel(req.AppId, req.ID))
 }
 
 func (h FabuVersionHandler) Gray(c *gin.Context) {
@@ -51,7 +51,7 @@ func (h FabuVersionHandler) Gray(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.VersionService.Gray(req.AppId, req.ID, req.Gray))
+	response.SendJSON(c, nil, fabu_service.VersionService.Gray(req.AppId, req.ID, req.Gray))
 }
 
 func (h FabuVersionHandler) UpdateMode(c *gin.Context) {
@@ -59,7 +59,7 @@ func (h FabuVersionHandler) UpdateMode(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.VersionService.UpdateMode(req.AppId, req.ID, req.UpdateMode))
+	response.SendJSON(c, nil, fabu_service.VersionService.UpdateMode(req.AppId, req.ID, req.UpdateMode))
 }
 
 func (h FabuVersionHandler) Del(c *gin.Context) {
@@ -67,5 +67,5 @@ func (h FabuVersionHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.VersionService.Del(req.AppId, req.ID))
+	response.SendJSON(c, nil, fabu_service.VersionService.Del(req.AppId, req.ID))
 }

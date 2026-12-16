@@ -31,7 +31,7 @@ func (lh LoginHandler) Login(c *gin.Context) {
 	}
 	err := common_service.CaptchaVerify(params)
 	if err != nil {
-		response.Fail(c, err)
+		response.SendFail(c, err)
 		return
 	}
 
@@ -40,7 +40,7 @@ func (lh LoginHandler) Login(c *gin.Context) {
 		return
 	}
 	res, err := system_service.LoginService.Login(c, &loginReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		登录退出
@@ -50,7 +50,7 @@ func (lh LoginHandler) Login(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/logout [post]
 func (lh LoginHandler) Logout(c *gin.Context) {
-	response.JSON(c, nil, system_service.LoginService.Logout(c))
+	response.SendJSON(c, nil, system_service.LoginService.Logout(c))
 }
 
 // @Summary		忘记密码-发送验证码
@@ -68,7 +68,7 @@ func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
 		return
 	}
 	if err := common_service.CaptchaVerify(params); err != nil {
-		response.Fail(c, err)
+		response.SendFail(c, err)
 		return
 	}
 
@@ -77,7 +77,7 @@ func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
 		return
 	}
 	err := system_service.ForgetPwdService.SendResetCode(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		忘记密码-重置密码
@@ -94,5 +94,5 @@ func (lh LoginHandler) ForgotPwdReset(c *gin.Context) {
 		return
 	}
 	err := system_service.ForgetPwdService.ResetPassword(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

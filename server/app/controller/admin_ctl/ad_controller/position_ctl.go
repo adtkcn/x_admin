@@ -29,7 +29,7 @@ func (h PositionHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := ad_service.PositionService.List(req.PageReq, req)
-	response.JSON(c, response.Page(req.PageReq, count, lists), err)
+	response.SendJSON(c, response.Page(req.PageReq, count, lists), err)
 }
 
 // @Summary		广告位全量
@@ -40,7 +40,7 @@ func (h PositionHandler) List(c *gin.Context) {
 // @Router			/api/admin/ad/position/all [get]
 func (h PositionHandler) All(c *gin.Context) {
 	res, err := ad_service.PositionService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		广告位详情
@@ -56,7 +56,7 @@ func (h PositionHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := ad_service.PositionService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		广告位新增
@@ -72,7 +72,7 @@ func (h PositionHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := ad_service.PositionService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		广告位编辑
@@ -87,7 +87,7 @@ func (h PositionHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.PositionService.Edit(req))
+	response.SendJSON(c, nil, ad_service.PositionService.Edit(req))
 }
 
 // @Summary		广告位删除
@@ -102,5 +102,5 @@ func (h PositionHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.PositionService.Del(req.ID))
+	response.SendJSON(c, nil, ad_service.PositionService.Del(req.ID))
 }

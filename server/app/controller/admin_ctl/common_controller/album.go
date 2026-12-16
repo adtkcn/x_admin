@@ -36,7 +36,7 @@ func (ah AlbumHandler) AlbumList(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	lists, count, err := common_service.AlbumService.AlbumList(adminId, page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		相册文件重命名
@@ -52,7 +52,7 @@ func (ah AlbumHandler) AlbumRename(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &rnReq)) {
 		return
 	}
-	response.JSON(c, nil, common_service.AlbumService.AlbumRename(rnReq.ID, rnReq.Name))
+	response.SendJSON(c, nil, common_service.AlbumService.AlbumRename(rnReq.ID, rnReq.Name))
 }
 
 // @Summary		相册文件移动
@@ -68,7 +68,7 @@ func (ah AlbumHandler) AlbumMove(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &mvReq)) {
 		return
 	}
-	response.JSON(c, nil, common_service.AlbumService.AlbumMove(mvReq.Ids, mvReq.Cid))
+	response.SendJSON(c, nil, common_service.AlbumService.AlbumMove(mvReq.Ids, mvReq.Cid))
 }
 
 // @Summary		相册文件删除
@@ -83,7 +83,7 @@ func (ah AlbumHandler) AlbumDel(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, common_service.AlbumService.AlbumDel(delReq.Ids))
+	response.SendJSON(c, nil, common_service.AlbumService.AlbumDel(delReq.Ids))
 }
 
 // @Summary		相册文件挂载（从已上传文件）
@@ -100,7 +100,7 @@ func (ah AlbumHandler) AlbumAddFromFile(c *gin.Context) {
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
 	resp, err := common_service.AlbumService.AlbumAddFromFileRef(req.FileHashId, req.FileName, req.Cid, adminId)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		类目列表
@@ -117,7 +117,7 @@ func (ah AlbumHandler) CateList(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	res, err := common_service.AlbumService.CateList(adminId, listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		类目新增
@@ -134,7 +134,7 @@ func (ah AlbumHandler) CateAdd(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	createId, e := common_service.AlbumService.CateAdd(adminId, addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		类目重命名
@@ -150,7 +150,7 @@ func (ah AlbumHandler) CateRename(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &rnReq)) {
 		return
 	}
-	response.JSON(c, nil, common_service.AlbumService.CateRename(rnReq.ID, rnReq.Name))
+	response.SendJSON(c, nil, common_service.AlbumService.CateRename(rnReq.ID, rnReq.Name))
 }
 
 // @Summary		类目删除
@@ -165,5 +165,5 @@ func (ah AlbumHandler) CateDel(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, common_service.AlbumService.CateDel(delReq.ID))
+	response.SendJSON(c, nil, common_service.AlbumService.CateDel(delReq.ID))
 }

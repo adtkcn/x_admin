@@ -1,6 +1,7 @@
 package setting_service
 
 import (
+	"errors"
 	"x_admin/app/model/setting_model"
 	"x_admin/app/schema/setting_schema"
 	"x_admin/core"
@@ -75,7 +76,7 @@ func (ddSrv settingDictDataService) Detail(id string) (res setting_schema.Settin
 // Add 字典数据新增
 func (ddSrv settingDictDataService) Add(addReq setting_schema.SettingDictDataAddReq) (createId string, e error) {
 	if r := ddSrv.db.Where("name = ?", addReq.Name).First(&setting_model.DictData{}); r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("字典数据已存在！")
+		return "", errors.New("字典数据已存在！")
 	}
 	var dd setting_model.DictData
 	convert_util.Copy(&dd, addReq)
@@ -96,7 +97,7 @@ func (ddSrv settingDictDataService) Edit(editReq setting_schema.SettingDictDataE
 		return
 	}
 	if r := ddSrv.db.Where("id != ? AND name = ?", editReq.ID, editReq.Name).First(&setting_model.DictData{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("字典数据已存在！")
+		return errors.New("字典数据已存在！")
 	}
 
 	convert_util.Copy(&dd, editReq)

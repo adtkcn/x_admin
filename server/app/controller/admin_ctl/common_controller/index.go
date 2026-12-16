@@ -52,7 +52,7 @@ func (ih *IndexHandler) Console(c *gin.Context) {
 			"alertFault":   alertFault,            // 今日故障
 		}, nil
 	})
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		在线人数趋势
@@ -63,7 +63,7 @@ func (ih *IndexHandler) Console(c *gin.Context) {
 // @Router			/api/admin/common/index/online-trend [get]
 func (ih *IndexHandler) OnlineTrend(c *gin.Context) {
 	res, err := common_service.IndexService.OnlineTrend()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		公共配置
@@ -76,5 +76,5 @@ func (ih *IndexHandler) Config(c *gin.Context) {
 	res, err, _ := ih.requestGroup.Do("Index:Config", func() (any, error) {
 		return common_service.IndexService.Config()
 	})
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }

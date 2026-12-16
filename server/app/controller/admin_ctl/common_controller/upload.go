@@ -56,7 +56,7 @@ func (uh *UploadHandler) UploadFile(c *gin.Context) {
 		Size:    fileHash.FileSize,
 		Instant: false,
 	}
-	response.JSON(c, resp, nil)
+	response.SendJSON(c, resp, nil)
 
 	// 压缩80%转webp
 	common_service.UploadService.ConvertImage(fileHash.ID, fileHash.FilePath, 80, 0, 0)
@@ -95,12 +95,12 @@ func (uh *UploadHandler) CheckInstant(c *gin.Context) {
 			Size:    record.FileSize,
 			Instant: true,
 		}
-		response.JSON(c, resp, nil)
+		response.SendJSON(c, resp, nil)
 		return
 	}
 
 	// 秒传未命中：返回统一结构（instant=false），上传流程继续
-	response.JSON(c, common_schema.CommonUploadFileResp{Instant: false}, nil)
+	response.SendJSON(c, common_schema.CommonUploadFileResp{Instant: false}, nil)
 }
 
 // Serve 按文件哈希ID返回文件流,如果是图片，则返回压缩后的图片，否则返回原文件

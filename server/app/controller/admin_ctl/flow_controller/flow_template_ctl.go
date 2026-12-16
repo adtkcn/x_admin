@@ -37,7 +37,7 @@ func (hd FlowTemplateHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := flow_service.TemplateService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	流程模板列表-所有
@@ -45,7 +45,7 @@ func (hd FlowTemplateHandler) List(c *gin.Context) {
 // @Router		/api/admin/flow/flow_template/list_all [get]
 func (hd FlowTemplateHandler) ListAll(c *gin.Context) {
 	res, err := flow_service.TemplateService.ListAll()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	流程模板详情
@@ -61,7 +61,7 @@ func (hd FlowTemplateHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := flow_service.TemplateService.Detail(detailReq.Id)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	流程模板新增
@@ -77,7 +77,7 @@ func (hd FlowTemplateHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := flow_service.TemplateService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary	流程模板编辑
@@ -92,7 +92,7 @@ func (hd FlowTemplateHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.TemplateService.Edit(editReq))
+	response.SendJSON(c, nil, flow_service.TemplateService.Edit(editReq))
 }
 
 // @Summary	流程模板删除
@@ -107,5 +107,5 @@ func (hd FlowTemplateHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.TemplateService.Del(delReq.Id))
+	response.SendJSON(c, nil, flow_service.TemplateService.Del(delReq.Id))
 }

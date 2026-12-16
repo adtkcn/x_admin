@@ -27,12 +27,12 @@ func (h FabuController) Plist(c *gin.Context) {
 	versionId := c.Param("versionId")
 	app, version, err := fabu_service.VersionService.PlistData(appId, versionId)
 	if err != nil {
-		response.JSON(c, nil, err)
+		response.SendJSON(c, nil, err)
 		return
 	}
 	xmlStr, err := fabu_service.PlistService.Build(app, version, requestBaseURL(c))
 	if err != nil {
-		response.JSON(c, nil, err)
+		response.SendJSON(c, nil, err)
 		return
 	}
 	c.Data(200, "application/xml", []byte(xmlStr))
@@ -42,7 +42,7 @@ func (h FabuController) Plist(c *gin.Context) {
 func (h FabuController) AppInfo(c *gin.Context) {
 	shortUrl := c.Param("shortUrl")
 	res, err := fabu_service.VersionService.DownloadPageInfo(shortUrl)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // Download 按短链下载(自增计数后跳转)
@@ -50,12 +50,12 @@ func (h FabuController) Download(c *gin.Context) {
 	shortUrl := c.Param("shortUrl")
 	app, err := fabu_service.AppService.FindByShortUrl(shortUrl)
 	if err != nil {
-		response.JSON(c, nil, err)
+		response.SendJSON(c, nil, err)
 		return
 	}
 	url, err := fabu_service.VersionService.DownloadInfo(app.ID, "")
 	if err != nil {
-		response.JSON(c, nil, err)
+		response.SendJSON(c, nil, err)
 		return
 	}
 	fabu_service.VersionService.Count(app.ID, "")
@@ -68,7 +68,7 @@ func (h FabuController) Count(c *gin.Context) {
 	versionId := c.Param("versionId")
 	url, err := fabu_service.VersionService.DownloadInfo(appId, versionId)
 	if err != nil {
-		response.JSON(c, nil, err)
+		response.SendJSON(c, nil, err)
 		return
 	}
 	fabu_service.VersionService.Count(appId, versionId)
@@ -79,5 +79,5 @@ func (h FabuController) Count(c *gin.Context) {
 func (h FabuController) CheckUpdate(c *gin.Context) {
 	clientCode, _ := strconv.Atoi(c.Query("version_code"))
 	res, err := fabu_service.VersionService.CheckUpdate(c.Query("bundle_id"), c.Query("platform"), clientCode, c.Query("wgt_version"))
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }

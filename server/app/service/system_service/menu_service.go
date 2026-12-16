@@ -133,7 +133,7 @@ func (menuSrv systemAuthMenuService) Edit(editReq system_schema.SystemAuthMenuEd
 	// 禁止将上级菜单设为自身或自身的子孙，避免形成环路
 	if editReq.Pid != "" {
 		if editReq.Pid == editReq.ID {
-			return response.AssertArgumentError.SetMessage("上级菜单不能是自己!")
+			return errors.New("上级菜单不能是自己!")
 		}
 		descendantIds, dErr := menuSrv.getMenuDescendantIds(editReq.ID)
 		if dErr != nil {
@@ -141,7 +141,7 @@ func (menuSrv systemAuthMenuService) Edit(editReq system_schema.SystemAuthMenuEd
 		}
 		for _, dId := range descendantIds {
 			if dId == editReq.Pid {
-				return response.AssertArgumentError.SetMessage("上级菜单不能是自己的子级!")
+				return errors.New("上级菜单不能是自己的子级!")
 			}
 		}
 	}
@@ -159,7 +159,7 @@ func (menuSrv systemAuthMenuService) Edit(editReq system_schema.SystemAuthMenuEd
 func (menuSrv systemAuthMenuService) Del(id string) (e error) {
 	// 检查是否有子菜单
 	if r := menuSrv.db.Where("pid = ?", id).Limit(1).Find(&system_model.SystemAuthMenu{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("请先删除子菜单再操作！")
+		return errors.New("请先删除子菜单再操作！")
 	}
 
 	result := menuSrv.db.Where("id = ?", id).Delete(&system_model.SystemAuthMenu{})
@@ -183,7 +183,7 @@ func (menuSrv systemAuthMenuService) Sort(ids []string) (e error) {
 		return
 	}
 	if len(menus) != len(ids) {
-		return response.AssertArgumentError.SetMessage("拖拽数据异常，存在无效菜单!")
+		return errors.New("拖拽数据异常，存在无效菜单!")
 	}
 	// 列表排序为 menu_sort desc，ids[0] 排最前赋予最大 menu_sort 值；用 CASE 单条 SQL 批量更新
 	caseExpr := "CASE id"

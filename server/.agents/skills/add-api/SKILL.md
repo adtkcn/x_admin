@@ -54,7 +54,6 @@ description: "在已有模块中新增接口的完整指南，含 Schema/Service
 | 要点     | 规则                                                            |
 | -------- | --------------------------------------------------------------- |
 | 错误处理 | 普通查询用 `response.CheckErr(err, "统计xx失败")`；查库 First 等用 `response.CheckDBErr(err, "xx不存在!", "详情获取失败")` 区分未找到/失败 |
-| 业务错误 | `response.AssertArgumentError.SetMessage("网关设备不能是自己!")` 等预定义 RespType |
 | 类型转换 | Model ↔ Schema 用 `convert_util.Copy()`                         |
 | 分页返回 | `response.PageResp{Count, Lists}`，入参 `request.PageReq`       |
 
@@ -70,7 +69,7 @@ description: "在已有模块中新增接口的完整指南，含 Schema/Service
 | ------------- | --------------------------------------------------------------- |
 | GET 参数校验  | `if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) { return }` |
 | POST 参数校验 | `if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) { return }`  |
-| 响应          | 统一使用 `response.JSON(c, data, err)`（内部自动处理 err 转响应）        |
+| 响应          | 统一使用 `response.SendJSON(c, data, err)`（内部自动处理 err 转响应）        |
 | Swagger 注释  | 每个接口必须有 `@Summary` `@Tags` `@Param` `@Success` `@Router`          |
 | Tags 格式     | `<module>-<中文名称>`（与后台菜单对应）                                  |
 | Success 写法  | 分页：`response.Response{data=response.PageResp{lists=xx_schema.XxxResp}}`；单条：`response.Response{data=xx_schema.XxxResp}` |
@@ -141,7 +140,7 @@ routes/admin_route/iot_route.go
 
 1. **Schema**: 新增 `XxxQueryReq` 结构体（字段用 `x_null` 类型）
 2. **Service**: 新增 `Query()` 方法
-3. **Controller**: 新增 `Query()` Handler 方法 + Swagger 注释（`IsFail` + `response.JSON`）
+3. **Controller**: 新增 `Query()` Handler 方法 + Swagger 注释（`IsFail` + `response.SendJSON`）
 4. **Route**: 在对应域 route 文件的 `auth`/`look` 分组中追加一行 `auth.GET("/xxx/query", handle.Query)`
 
 ### 新增非 CRUD 自定义接口

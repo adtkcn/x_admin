@@ -2,6 +2,7 @@ package iot_service
 
 import (
 	"encoding/json"
+	"errors"
 	"time"
 	"x_admin/app/model/iot_model"
 	"x_admin/app/schema/iot_schema"
@@ -216,7 +217,7 @@ func (s alertService) fillNames(list []iot_schema.AlertResp) {
 // （无 TTL，value 即历史主键）会指向已删记录，单事件语义下该设备后续命中不再新建记录。
 func (s alertService) Del(ids []string) ([]string, error) {
 	if len(ids) == 0 {
-		return nil, response.AssertArgumentError.SetMessage("请选择要删除的记录!")
+		return nil, errors.New("请选择要删除的记录!")
 	}
 	var deviceIds []string
 	e := s.db.Model(&iot_model.IotAlertHistory{}).Where("id IN ?", ids).

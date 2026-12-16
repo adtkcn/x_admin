@@ -1,6 +1,7 @@
 package common_service
 
 import (
+	"errors"
 	"x_admin/app/model/common_model"
 	"x_admin/app/schema/common_schema"
 	"x_admin/core"
@@ -124,7 +125,7 @@ func (albSrv albumService) AlbumMove(ids []string, cid string) (e error) {
 		return
 	}
 	if len(albums) == 0 {
-		return response.AssertArgumentError.SetMessage("文件丢失！")
+		return errors.New("文件丢失！")
 	}
 	if cid != "" {
 		err = albSrv.db.Where("id = ?", cid).First(&common_model.AlbumCate{}).Error
@@ -178,7 +179,7 @@ func (albSrv albumService) AlbumDel(ids []string) (e error) {
 		return
 	}
 	if len(albums) == 0 {
-		return response.AssertArgumentError.SetMessage("文件丢失！")
+		return errors.New("文件丢失！")
 	}
 	err = albSrv.db.Model(&common_model.Album{}).Where("id in ?", ids).Updates(
 		common_model.Album{IsDelete: 1, DeleteTime: util.NullTimeUtil.Now()}).Error
@@ -212,7 +213,7 @@ func (albSrv albumService) CateAdd(adminId string, addReq common_schema.CommonCa
 	// 查询分类是否存在
 	albSrv.db.Where("admin_id = ? AND pid=? AND name = ?", adminId, addReq.Pid, addReq.Name).First(&cate)
 	if cate.ID != "" {
-		return "", response.AssertArgumentError.SetMessage("分类已存在！")
+		return "", errors.New("分类已存在！")
 	}
 
 	convert_util.Copy(&cate, addReq)
@@ -236,7 +237,7 @@ func (albSrv albumService) CateRename(id string, name string) (e error) {
 	var cate2 common_model.AlbumCate
 	albSrv.db.Where("admin_id = ? AND pid=? AND name = ? AND id <> ?", cate.AdminId, cate.Pid, name, cate.ID).First(&cate2)
 	if cate2.ID != "" {
-		return response.AssertArgumentError.SetMessage("分类“" + name + "”已存在！")
+		return errors.New("分类“" + name + "”已存在！")
 	}
 
 	cate.Name = name
@@ -257,7 +258,7 @@ func (albSrv albumService) CateDel(id string) (e error) {
 		return
 	}
 	if r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("当前分类正被使用中,不能删除！")
+		return errors.New("当前分类正被使用中,不能删除！")
 	}
 	err = albSrv.db.Delete(&cate).Error
 	e = response.CheckErr(err, "分类删除失败")

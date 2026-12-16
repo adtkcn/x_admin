@@ -100,7 +100,7 @@ func (service systemAuthDeptService) Add(addReq system_schema.SystemAuthDeptAddR
 			return
 		}
 		if r.RowsAffected == 0 {
-			return "", response.AssertArgumentError.SetMessage("上级部门不存在!")
+			return "", errors.New("上级部门不存在!")
 		}
 	}
 	var dept system_model.SystemAuthDept
@@ -122,7 +122,7 @@ func (service systemAuthDeptService) Edit(editReq system_schema.SystemAuthDeptEd
 		return
 	}
 	if editReq.ID == editReq.Pid {
-		return response.AssertArgumentError.SetMessage("上级部门不能是自己!")
+		return errors.New("上级部门不能是自己!")
 	}
 	// 禁止将上级部门设为自身的子孙，避免形成环路
 	if editReq.Pid != "" {
@@ -132,7 +132,7 @@ func (service systemAuthDeptService) Edit(editReq system_schema.SystemAuthDeptEd
 		}
 		for _, dId := range descendantIds {
 			if dId == editReq.Pid {
-				return response.AssertArgumentError.SetMessage("上级部门不能是自己的子级!")
+				return errors.New("上级部门不能是自己的子级!")
 			}
 		}
 	}
@@ -147,12 +147,12 @@ func (service systemAuthDeptService) Edit(editReq system_schema.SystemAuthDeptEd
 func (service systemAuthDeptService) Del(id string) (e error) {
 	// 检查是否有子部门
 	if r := service.db.Where("pid = ?", id).Limit(1).Find(&system_model.SystemAuthDept{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("请先删除子级部门!")
+		return errors.New("请先删除子级部门!")
 	}
 
 	// 检查是否有管理员使用
 	if r := service.db.Where("dept_id = ?", id).Limit(1).Find(&system_model.SystemAuthAdmin{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该部门已被管理员使用,请先移除!")
+		return errors.New("该部门已被管理员使用,请先移除!")
 	}
 
 	result := service.db.Where("id = ?", id).Delete(&system_model.SystemAuthDept{})
@@ -175,13 +175,13 @@ func (service systemAuthDeptService) Sort(ids []string) (e error) {
 		return
 	}
 	if len(depts) != len(ids) {
-		return response.AssertArgumentError.SetMessage("拖拽数据异常，存在无效部门!")
+		return errors.New("拖拽数据异常，存在无效部门!")
 	}
 	// 仅允许同级拖拽：校验 pid 一致
 	// basePid := depts[0].Pid
 	// for _, d := range depts {
 	// 	if d.Pid != basePid {
-	// 		return response.AssertArgumentError.SetMessage("仅支持同级部门拖拽排序!")
+	// 		return errors.New("仅支持同级部门拖拽排序!")
 	// 	}
 	// }
 	// 列表排序为 sort desc，ids[0] 排最前赋予最大 sort 值；用 CASE 单条 SQL 批量更新

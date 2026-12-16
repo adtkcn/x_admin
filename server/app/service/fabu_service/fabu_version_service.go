@@ -64,7 +64,7 @@ func (s fabuVersionService) List(req fabu_schema.FabuVersionListReq) (res map[st
 func (s fabuVersionService) Upload(req fabu_schema.FabuVersionUploadReq) (res fabu_schema.FabuUploadResp, e error) {
 	ext := strings.ToLower(filepath.Ext(req.FileName))
 	if ext != ".ipa" && ext != ".apk" {
-		e = response.AssertArgumentError.SetMessage("仅支持 .ipa / .apk 安装包")
+		e = errors.New("仅支持 .ipa / .apk 安装包")
 		return
 	}
 	platform := "android"
@@ -75,7 +75,7 @@ func (s fabuVersionService) Upload(req fabu_schema.FabuVersionUploadReq) (res fa
 	// 定位分片上传落盘的物理文件（file_hash_id -> 存储 key）
 	record, err := common_service.FileHashService.FindById(req.FileHashId)
 	if err != nil || record.ID == "" {
-		e = response.AssertArgumentError.SetMessage("文件不存在，请重新上传")
+		e = errors.New("文件不存在，请重新上传")
 		return
 	}
 	engine := storage.GetStorageEngine()
@@ -90,7 +90,7 @@ func (s fabuVersionService) Upload(req fabu_schema.FabuVersionUploadReq) (res fa
 
 	info, err := ipapk.NewAppParser(tmpPath)
 	if err != nil {
-		e = response.AssertArgumentError.SetMessage("解析安装包失败: " + err.Error())
+		e = errors.New("解析安装包失败: " + err.Error())
 		return
 	}
 
@@ -298,7 +298,7 @@ func compareVersionName(a, b string) int {
 func (s fabuVersionService) CheckUpdate(bundleId, platform string, clientCode int, wgtVersion string) (res fabu_schema.FabuCheckUpdateResp, e error) {
 	platform = strings.ToLower(platform)
 	if platform != "ios" && platform != "android" {
-		return res, response.AssertArgumentError.SetMessage("platform 仅支持 ios/android")
+		return res, errors.New("platform 仅支持 ios/android")
 	}
 	var app fabu_model.FabuApp
 	if e = AppService.FindByBundleId(bundleId, platform, &app); e != nil {
@@ -359,7 +359,7 @@ func (s fabuVersionService) DownloadInfo(appId, versionId string) (string, error
 			return "", err
 		}
 		if !ok {
-			return "", response.AssertArgumentError.SetMessage("尚未发布版本")
+			return "", errors.New("尚未发布版本")
 		}
 		version = v
 	} else {

@@ -105,12 +105,12 @@ func (h UploadChunkHandler) CheckInstant(c *gin.Context) {
 			Size:    record.FileSize,
 			Instant: true,
 		}
-		response.JSON(c, resp, nil)
+		response.SendJSON(c, resp, nil)
 		return
 	}
 
 	// 秒传未命中：返回统一结构（instant=false），上传流程继续
-	response.JSON(c, common_schema.CommonUploadFileResp{Instant: false}, nil)
+	response.SendJSON(c, common_schema.CommonUploadFileResp{Instant: false}, nil)
 }
 
 // ---- 密钥生成 ----
@@ -149,7 +149,7 @@ func (h UploadChunkHandler) RegisterHash(c *gin.Context) {
 	id, err := common_service.FileHashService.Create(fileHash.FileMd5, fileHash.FileSize, fileHash.FileKey, ext)
 	if err != nil {
 		core.Logger.Errorf("RegisterHash err: %v", err)
-		response.JSON(c, common_schema.CommonUploadFileResp{}, err)
+		response.SendJSON(c, common_schema.CommonUploadFileResp{}, err)
 		return
 	}
 	resp := common_schema.CommonUploadFileResp{
@@ -161,7 +161,7 @@ func (h UploadChunkHandler) RegisterHash(c *gin.Context) {
 		Size:       fileHash.FileSize,
 		Instant:    false,
 	}
-	response.JSON(c, resp, nil)
+	response.SendJSON(c, resp, nil)
 
 	// 上传成功后异步转 webp
 	common_service.UploadService.ConvertImage(id, fileHash.FileKey, 80, 0, 0)

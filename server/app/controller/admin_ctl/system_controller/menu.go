@@ -23,7 +23,7 @@ func (mh MenuHandler) Route(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 
 	res, err := system_service.MenuService.SelectMenuByAdminId(adminId)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		菜单列表
@@ -34,7 +34,7 @@ func (mh MenuHandler) Route(c *gin.Context) {
 // @Router			/api/admin/system/menu/list [get]
 func (mh MenuHandler) List(c *gin.Context) {
 	res, err := system_service.MenuService.List()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		菜单详情
@@ -50,7 +50,7 @@ func (mh MenuHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := system_service.MenuService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		新增菜单
@@ -66,7 +66,7 @@ func (mh MenuHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := system_service.MenuService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		编辑菜单
@@ -81,7 +81,7 @@ func (mh MenuHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.MenuService.Edit(editReq))
+	response.SendJSON(c, nil, system_service.MenuService.Edit(editReq))
 }
 
 // @Summary		删除菜单
@@ -96,7 +96,7 @@ func (mh MenuHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.MenuService.Del(delReq.ID))
+	response.SendJSON(c, nil, system_service.MenuService.Del(delReq.ID))
 }
 
 // @Summary		菜单拖拽排序
@@ -112,5 +112,5 @@ func (mh MenuHandler) Sort(c *gin.Context) {
 		return
 	}
 	err := system_service.MenuService.Sort(sortReq.Ids)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

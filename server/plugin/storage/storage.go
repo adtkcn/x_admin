@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"mime/multipart"
@@ -34,7 +35,7 @@ func (sd storageDriver) Upload(file *multipart.FileHeader) (uf *UploadFile, e er
 	fileExt := util.UrlUtil.GetFileExt(file.Filename)
 
 	if fileExt == "" {
-		return nil, response.AssertArgumentError.SetMessage("文件类型错误！")
+		return nil, errors.New("文件类型错误！")
 	}
 
 	if e = sd.checkFile(file.Filename, file.Size); e != nil {

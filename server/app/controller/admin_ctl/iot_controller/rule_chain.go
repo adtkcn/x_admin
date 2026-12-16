@@ -33,7 +33,7 @@ func (h RuleChainHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := iot_service.RuleChainService.List(page, req)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		规则链所有
@@ -44,7 +44,7 @@ func (h RuleChainHandler) List(c *gin.Context) {
 // @Router			/api/admin/iot/ruleChain/all [get]
 func (h RuleChainHandler) All(c *gin.Context) {
 	res, err := iot_service.RuleChainService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		规则链详情
@@ -60,7 +60,7 @@ func (h RuleChainHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := iot_service.RuleChainService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		规则链新增
@@ -76,7 +76,7 @@ func (h RuleChainHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := iot_service.RuleChainService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		规则链编辑
@@ -91,7 +91,7 @@ func (h RuleChainHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.RuleChainService.Edit(req))
+	response.SendJSON(c, nil, iot_service.RuleChainService.Edit(req))
 }
 
 // @Summary		规则链删除
@@ -106,5 +106,5 @@ func (h RuleChainHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.RuleChainService.Del(req.ID))
+	response.SendJSON(c, nil, iot_service.RuleChainService.Del(req.ID))
 }

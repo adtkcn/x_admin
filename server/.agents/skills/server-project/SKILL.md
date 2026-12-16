@@ -407,7 +407,7 @@ C端路由前缀为 **`/api/web`**（控制器在 `web_ctl/`，路由在 `web_ro
 1. **新增业务模块**需创建: Controller / Service / Schema / Model / Route 五件套
 2. **路由注册**: 在对应 route 文件中 `init()` + `routeHandlers` 追加
 3. **中间件选择**: 后台接口用 `LoginAuth()`/`PermAuth()`，C端接口用 `UserLoginAuth()`，IoT 设备接入用 `DeviceAuth()`
-4. **响应统一**: 使用 `response.JSON(c, data, err)` / `response.Fail(c, msg)`
+4. **响应统一**: 使用 `response.SendJSON(c, data, err)` / `response.SendFail(c, msg)`
 5. **日志**: 使用 `core.Logger` (zap SugaredLogger)
 6. **数据库**: 通过 `core.GetDB()` 获取 `*gorm.DB`
 7. **Redis**: 封装在 `util.RedisUtil`，分布式锁用 `util.NewRedisLock()`

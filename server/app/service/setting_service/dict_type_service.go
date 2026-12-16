@@ -92,10 +92,10 @@ func (dtSrv settingDictTypeService) Detail(id string) (res setting_schema.Settin
 // Add 字典类型新增
 func (dtSrv settingDictTypeService) Add(addReq setting_schema.SettingDictTypeAddReq) (createId string, e error) {
 	if r := dtSrv.db.Where("dict_name = ?", addReq.DictName).First(&setting_model.DictType{}); r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("字典名称已存在！")
+		return "", errors.New("字典名称已存在！")
 	}
 	if r := dtSrv.db.Where("dict_type = ?", addReq.DictType).First(&setting_model.DictType{}); r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("字典类型已存在！")
+		return "", errors.New("字典类型已存在！")
 	}
 	var dt setting_model.DictType
 	convert_util.Copy(&dt, addReq)
@@ -122,7 +122,7 @@ func (dtSrv settingDictTypeService) Edit(editReq setting_schema.SettingDictTypeE
 
 	// 检查名称和类型是否重复
 	if r := dtSrv.db.Where("id != ? AND (dict_name = ? OR dict_type = ?)", editReq.ID, editReq.DictName, editReq.DictType).Limit(1).Find(&setting_model.DictType{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("字典名称或类型已存在！")
+		return errors.New("字典名称或类型已存在！")
 	}
 
 	convert_util.Copy(&dt, editReq)

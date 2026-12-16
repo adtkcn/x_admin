@@ -72,7 +72,7 @@ type wgtManifest struct {
 // 包体已在 x_common_file_hash/存储引擎中，下载地址复用文件哈希 URL，不重复落盘
 func (s fabuWgtService) Upload(req fabu_schema.FabuWgtUploadReq) (e error) {
 	if strings.ToLower(filepath.Ext(req.FileName)) != ".wgt" {
-		return response.AssertArgumentError.SetMessage("仅支持 .wgt 热更新包")
+		return errors.New("仅支持 .wgt 热更新包")
 	}
 	var version fabu_model.FabuAppVersion
 	if e = response.CheckErr(s.db.Where("id = ?", req.VersionId).First(&version).Error, "版本不存在"); e != nil {
@@ -82,7 +82,7 @@ func (s fabuWgtService) Upload(req fabu_schema.FabuWgtUploadReq) (e error) {
 	// 定位分片上传落盘的物理文件
 	record, err := common_service.FileHashService.FindById(req.FileHashId)
 	if err != nil || record.ID == "" {
-		return response.AssertArgumentError.SetMessage("文件不存在，请重新上传")
+		return errors.New("文件不存在，请重新上传")
 	}
 
 	// 经存储引擎拷回本地临时文件解析 manifest（本地/OSS 通用）
@@ -94,7 +94,7 @@ func (s fabuWgtService) Upload(req fabu_schema.FabuWgtUploadReq) (e error) {
 
 	ver, versionCode, err := parseWgtManifest(tmpPath)
 	if err != nil {
-		return response.AssertArgumentError.SetMessage("解析wgt失败: " + err.Error())
+		return errors.New("解析wgt失败: " + err.Error())
 	}
 
 	// MD5 分片上传阶段已算过，直接复用注册值

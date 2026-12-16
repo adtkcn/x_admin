@@ -1,6 +1,7 @@
 package monitor_controller
 
 import (
+	"errors"
 	"strings"
 	"time"
 	. "x_admin/app/schema/monitor_schema"
@@ -44,7 +45,7 @@ func (hd *MonitorProjectHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorProjectService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	监控项目列表-所有
@@ -66,7 +67,7 @@ func (hd *MonitorProjectHandler) ListAll(c *gin.Context) {
 		return
 	}
 	res, err := monitor_service.MonitorProjectService.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	监控项目详情
@@ -86,7 +87,7 @@ func (hd *MonitorProjectHandler) Detail(c *gin.Context) {
 		return v, err
 	})
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	监控项目新增
@@ -102,7 +103,7 @@ func (hd *MonitorProjectHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := monitor_service.MonitorProjectService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary	监控项目编辑
@@ -117,7 +118,7 @@ func (hd *MonitorProjectHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, editReq.Id, monitor_service.MonitorProjectService.Edit(editReq))
+	response.SendJSON(c, editReq.Id, monitor_service.MonitorProjectService.Edit(editReq))
 }
 
 // @Summary	监控项目删除
@@ -132,7 +133,7 @@ func (hd *MonitorProjectHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, monitor_service.MonitorProjectService.Del(delReq.Id))
+	response.SendJSON(c, nil, monitor_service.MonitorProjectService.Del(delReq.Id))
 }
 
 // @Summary	监控项目删除-批量
@@ -149,12 +150,12 @@ func (hd *MonitorProjectHandler) DelBatch(c *gin.Context) {
 		return
 	}
 	if delReq.Ids == "" {
-		response.FailMsg(c, "请选择要删除的数据")
+		response.SendFail(c, errors.New("请选择要删除的数据"))
 		return
 	}
 	var Ids = strings.Split(delReq.Ids, ",")
 
-	response.JSON(c, nil, monitor_service.MonitorProjectService.DelBatch(Ids))
+	response.SendJSON(c, nil, monitor_service.MonitorProjectService.DelBatch(Ids))
 }
 
 // @Summary	监控项目导出
@@ -177,12 +178,12 @@ func (hd *MonitorProjectHandler) ExportFile(c *gin.Context) {
 	}
 	res, err := monitor_service.MonitorProjectService.ExportFile(listReq)
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "查询信息失败"))
+		response.SendFail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
 	f, err := excel_util.Export(res, monitor_service.MonitorProjectService.GetExcelCol(), "Sheet1", "监控项目")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "导出失败"))
+		response.SendFail(c, response.CheckErr(err, "导出失败"))
 		return
 	}
 	excel_util.DownLoadExcel("监控项目"+time.Now().Format("20060102-150405"), c.Writer, f)
@@ -195,17 +196,17 @@ func (hd *MonitorProjectHandler) ExportFile(c *gin.Context) {
 func (hd *MonitorProjectHandler) ImportFile(c *gin.Context) {
 	file, _, err := c.Request.FormFile("file")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件不存在"))
+		response.SendFail(c, response.CheckErr(err, "文件不存在"))
 		return
 	}
 	defer file.Close()
 	importList := []MonitorProjectResp{}
 	err = excel_util.GetExcelData(file, &importList, monitor_service.MonitorProjectService.GetExcelCol())
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件解析失败"))
+		response.SendFail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
 	err = monitor_service.MonitorProjectService.ImportFile(importList)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

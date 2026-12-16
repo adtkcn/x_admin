@@ -1,6 +1,7 @@
 package ad_service
 
 import (
+	"errors"
 	"x_admin/app/model/ad_model"
 	"x_admin/app/schema/ad_schema"
 	"x_admin/core"
@@ -74,7 +75,7 @@ func (s positionService) Detail(id string) (res ad_schema.PositionResp, e error)
 // 唯一索引会命中软删记录，故查重走 Unscoped，避免占用编码时落到数据库报错而非友好提示
 func (s positionService) Add(addReq ad_schema.PositionAddReq) (createId string, e error) {
 	if r := s.db.Unscoped().Where("code = ?", addReq.Code).Limit(1).Find(&ad_model.AdPosition{}); r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("广告位编码已存在(含已删除记录)!")
+		return "", errors.New("广告位编码已存在(含已删除记录)!")
 	}
 	var position ad_model.AdPosition
 	convert_util.Copy(&position, addReq)
@@ -92,7 +93,7 @@ func (s positionService) Edit(editReq ad_schema.PositionEditReq) (e error) {
 		return
 	}
 	if r := s.db.Unscoped().Where("code = ? AND id != ?", editReq.Code, editReq.ID).Limit(1).Find(&ad_model.AdPosition{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("广告位编码已存在(含已删除记录)!")
+		return errors.New("广告位编码已存在(含已删除记录)!")
 	}
 	convert_util.Copy(&position, editReq)
 	e = response.CheckErr(s.db.Model(&position).Select("*").
@@ -104,14 +105,14 @@ func (s positionService) Edit(editReq ad_schema.PositionEditReq) (e error) {
 // Del 删除广告位：存在素材（子表引用）时禁止删除
 func (s positionService) Del(id string) (e error) {
 	if r := s.db.Where("position_id = ?", id).Limit(1).Find(&ad_model.AdPositionItem{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该广告位下存在素材,请先移除!")
+		return errors.New("该广告位下存在素材,请先移除!")
 	}
 	result := s.db.Where("id = ?", id).Delete(&ad_model.AdPosition{})
 	if result.Error != nil {
 		return response.CheckErr(result.Error, "删除失败")
 	}
 	if result.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("广告位不存在!")
+		return errors.New("广告位不存在!")
 	}
 	return
 }

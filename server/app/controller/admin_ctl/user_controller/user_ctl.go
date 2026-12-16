@@ -25,7 +25,7 @@ func (hd *UserHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := user_service.UserService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	用户详情
@@ -36,7 +36,7 @@ func (hd *UserHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := user_service.UserService.Detail(detailReq.Id)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	用户编辑
@@ -52,7 +52,7 @@ func (hd *UserHandler) Edit(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.Edit(editReq)
-	response.JSON(c, editReq.Id, err)
+	response.SendJSON(c, editReq.Id, err)
 }
 
 // @Summary	用户禁用/启用
@@ -63,7 +63,7 @@ func (hd *UserHandler) Disable(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.Disable(req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	用户踢下线
@@ -74,5 +74,5 @@ func (hd *UserHandler) Kick(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.Kick(req.Id)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

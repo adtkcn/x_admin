@@ -21,7 +21,7 @@ type PostHandler struct{}
 // @Router			/api/admin/system/post/all [get]
 func (ph PostHandler) All(c *gin.Context) {
 	res, err := system_service.PostService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		岗位列表
@@ -45,7 +45,7 @@ func (ph PostHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := system_service.PostService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		岗位详情
@@ -61,7 +61,7 @@ func (ph PostHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := system_service.PostService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		岗位新增
@@ -77,7 +77,7 @@ func (ph PostHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := system_service.PostService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		岗位编辑
@@ -92,7 +92,7 @@ func (ph PostHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.PostService.Edit(editReq))
+	response.SendJSON(c, nil, system_service.PostService.Edit(editReq))
 }
 
 // @Summary		岗位删除
@@ -107,5 +107,5 @@ func (ph PostHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.PostService.Del(delReq.ID))
+	response.SendJSON(c, nil, system_service.PostService.Del(delReq.ID))
 }

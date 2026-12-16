@@ -1,6 +1,7 @@
 package web_ctl
 
 import (
+	"errors"
 	"x_admin/app/schema/user_schema"
 	"x_admin/app/service/user_service"
 	"x_admin/config"
@@ -28,7 +29,7 @@ func (h UserController) Register(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.Register(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		邮箱登录
@@ -44,7 +45,7 @@ func (h UserController) Login(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.UserService.Login(c, &req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		手机号+密码登录
@@ -61,7 +62,7 @@ func (h UserController) PhoneLogin(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.UserService.PhoneLogin(c, &req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		手机号+短信验证码登录
@@ -78,7 +79,7 @@ func (h UserController) PhoneCodeLogin(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.UserService.PhoneCodeLogin(c, &req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		刷新token
@@ -93,7 +94,7 @@ func (h UserController) RefreshToken(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.UserService.RefreshToken(&req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		获取用户信息
@@ -105,7 +106,7 @@ func (h UserController) RefreshToken(c *gin.Context) {
 func (h UserController) GetUserInfo(c *gin.Context) {
 	userID := config.JWTConfig.GetUserID(c)
 	resp, err := user_service.UserService.GetUserInfo(userID)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		更新用户信息
@@ -123,7 +124,7 @@ func (h UserController) UpdateUserInfo(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.UserService.UpdateUserInfo(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		发送邮箱验证码
@@ -139,7 +140,7 @@ func (h UserController) SendEmailCode(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.SendEmailCode(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		发送短信验证码
@@ -155,7 +156,7 @@ func (h UserController) SendSmsCode(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.SendSmsCode(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		邮箱重置密码
@@ -172,7 +173,7 @@ func (h UserController) ResetPassword(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.ResetPassword(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		手机号重置密码
@@ -189,7 +190,7 @@ func (h UserController) ResetPhonePassword(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.ResetPhonePassword(&req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		踢人下线
@@ -201,7 +202,7 @@ func (h UserController) ResetPhonePassword(c *gin.Context) {
 func (h UserController) KickOffline(c *gin.Context) {
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.UserService.KickOffline(userID)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	修改密码
@@ -216,14 +217,14 @@ func (h UserController) ChangePassword(c *gin.Context) {
 		return
 	}
 	err := user_service.UserService.ChangePassword(userId, req.OldPassword, req.NewPassword)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // currentUserId 取当前登录用户ID；未登录时直接写回"未登录"并返 false
 func currentUserId(c *gin.Context) (string, bool) {
 	v, ok := c.Get(config.UserIDKey)
 	if !ok {
-		response.FailMsg(c, "未登录")
+		response.SendFail(c, errors.New("未登录"))
 		return "", false
 	}
 	return v.(string), true

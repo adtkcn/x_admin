@@ -20,7 +20,7 @@ type DeptHandler struct{}
 // @Router			/api/admin/system/dept/all [get]
 func (dh DeptHandler) All(c *gin.Context) {
 	res, err := system_service.DeptService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		部门列表
@@ -37,7 +37,7 @@ func (dh DeptHandler) List(c *gin.Context) {
 		return
 	}
 	res, err := system_service.DeptService.List(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		部门详情
@@ -53,7 +53,7 @@ func (dh DeptHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := system_service.DeptService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		部门新增
@@ -69,7 +69,7 @@ func (dh DeptHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, err := system_service.DeptService.Add(addReq)
-	response.JSON(c, createId, err)
+	response.SendJSON(c, createId, err)
 }
 
 // @Summary		部门编辑
@@ -85,7 +85,7 @@ func (dh DeptHandler) Edit(c *gin.Context) {
 		return
 	}
 	err := system_service.DeptService.Edit(editReq)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		部门删除
@@ -101,7 +101,7 @@ func (dh DeptHandler) Del(c *gin.Context) {
 		return
 	}
 	err := system_service.DeptService.Del(delReq.ID)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		部门拖拽排序
@@ -117,5 +117,5 @@ func (dh DeptHandler) Sort(c *gin.Context) {
 		return
 	}
 	err := system_service.DeptService.Sort(sortReq.Ids)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

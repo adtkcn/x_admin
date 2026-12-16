@@ -36,7 +36,7 @@ func (gh GenHandler) DbTables(c *gin.Context) {
 		return
 	}
 	lists, count, err := generator_service.GenerateService.DbTables(page, tbReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		生成列表
@@ -61,7 +61,7 @@ func (gh GenHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := generator_service.GenerateService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		生成详情
@@ -77,7 +77,7 @@ func (gh GenHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := generator_service.GenerateService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		导入表结构
@@ -93,7 +93,7 @@ func (gh GenHandler) ImportTable(c *gin.Context) {
 		return
 	}
 	err := generator_service.GenerateService.ImportTable(strings.Split(importReq.Tables, ","))
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		同步表结构
@@ -109,7 +109,7 @@ func (gh GenHandler) SyncTable(c *gin.Context) {
 		return
 	}
 	err := generator_service.GenerateService.SyncTable(syncReq.ID)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		编辑表结构
@@ -125,7 +125,7 @@ func (gh GenHandler) EditTable(c *gin.Context) {
 		return
 	}
 	err := generator_service.GenerateService.EditTable(editReq)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		删除表结构
@@ -141,7 +141,7 @@ func (gh GenHandler) DelTable(c *gin.Context) {
 		return
 	}
 	err := generator_service.GenerateService.DelTable(delReq.Ids)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		预览代码
@@ -157,7 +157,7 @@ func (gh GenHandler) PreviewCode(c *gin.Context) {
 		return
 	}
 	res, err := generator_service.GenerateService.PreviewCode(previewReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		下载代码

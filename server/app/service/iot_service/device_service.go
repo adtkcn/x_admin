@@ -187,22 +187,22 @@ func (s deviceService) checkGateway(id string, gatewayId string) error {
 		return nil
 	}
 	if gatewayId == id {
-		return response.AssertArgumentError.SetMessage("网关设备不能是自己!")
+		return errors.New("网关设备不能是自己!")
 	}
 	var gateway iot_model.IotDevice
 	if r := s.db.Where("id = ?", gatewayId).Limit(1).Find(&gateway); r.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("所选网关设备不存在!")
+		return errors.New("所选网关设备不存在!")
 	}
 	var gatewayProduct iot_model.IotProduct
 	s.db.Select("id, device_type").Where("id = ?", gateway.ProductId).First(&gatewayProduct)
 	if !iot_schema.NodeTypeSupportsGateway(gatewayProduct.DeviceType) {
-		return response.AssertArgumentError.SetMessage("所选设备所属产品不是网关类型，不能作为网关!")
+		return errors.New("所选设备所属产品不是网关类型，不能作为网关!")
 	}
 	// 环形绑定检测：从网关沿父链向上回溯，遇到当前设备即为环
 	cur := gatewayId
 	for depth := 0; cur != "" && depth < 100; depth++ {
 		if cur == id {
-			return response.AssertArgumentError.SetMessage("不能绑定到自身的下级设备，会形成环形层级!")
+			return errors.New("不能绑定到自身的下级设备，会形成环形层级!")
 		}
 		var parent iot_model.IotDevice
 		if r := s.db.Select("gateway_id").Where("id = ?", cur).Limit(1).Find(&parent); r.RowsAffected == 0 {
@@ -226,16 +226,16 @@ func fillOfflineTimeout(timeout int, productTimeout int) int {
 func (s deviceService) Add(addReq iot_schema.DeviceAddReq) (createId string, e error) {
 	var product iot_model.IotProduct
 	if r := s.db.Where("id = ?", addReq.ProductId).Limit(1).Find(&product); r.RowsAffected == 0 {
-		return "", response.AssertArgumentError.SetMessage("所属产品不存在!")
+		return "", errors.New("所属产品不存在!")
 	}
 	if addReq.SpaceId != "" {
 		var space iot_model.IotDeviceSpace
 		if r := s.db.Where("id = ?", addReq.SpaceId).Limit(1).Find(&space); r.RowsAffected == 0 {
-			return "", response.AssertArgumentError.SetMessage("所属区域不存在!")
+			return "", errors.New("所属区域不存在!")
 		}
 	}
 	if r := s.db.Where("sn = ?", addReq.Sn).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("设备编号已存在!")
+		return "", errors.New("设备编号已存在!")
 	}
 	if e = s.checkGateway("", addReq.GatewayId); e != nil {
 		return
@@ -259,7 +259,7 @@ func (s deviceService) Edit(editReq iot_schema.DeviceEditReq) (e error) {
 		return
 	}
 	if r := s.db.Where("sn = ? AND id != ?", editReq.Sn, editReq.ID).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("设备编号已存在!")
+		return errors.New("设备编号已存在!")
 	}
 	if e = s.checkGateway(editReq.ID, editReq.GatewayId); e != nil {
 		return
@@ -291,7 +291,7 @@ func (s deviceService) UpdateOnlineStatus(id string, status uint8) (e error) {
 // Del 删除设备：存在下级子设备（作为网关）时禁止删除
 func (s deviceService) Del(id string) (e error) {
 	if r := s.db.Where("gateway_id = ?", id).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该设备下存在子设备,请先移除!")
+		return errors.New("该设备下存在子设备,请先移除!")
 	}
 	var device iot_model.IotDevice
 	s.db.Select("id, sn, access_token").Where("id = ?", id).First(&device)

@@ -20,7 +20,7 @@ type CopyrightHandler struct{}
 // @Router			/api/admin/setting/copyright/detail [get]
 func (ch CopyrightHandler) Detail(c *gin.Context) {
 	res, err := setting_service.CopyrightService.Detail()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		保存备案信息
@@ -35,5 +35,5 @@ func (ch CopyrightHandler) Save(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSONArray(c, &cReqs)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.CopyrightService.Save(cReqs))
+	response.SendJSON(c, nil, setting_service.CopyrightService.Save(cReqs))
 }

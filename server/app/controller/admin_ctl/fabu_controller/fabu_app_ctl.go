@@ -18,7 +18,7 @@ func (h FabuAppHandler) List(c *gin.Context) {
 		return
 	}
 	res, err := fabu_service.AppService.List(req)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 func (h FabuAppHandler) Del(c *gin.Context) {
@@ -26,5 +26,5 @@ func (h FabuAppHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.AppService.Del(req.ID))
+	response.SendJSON(c, nil, fabu_service.AppService.Del(req.ID))
 }

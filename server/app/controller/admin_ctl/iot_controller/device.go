@@ -39,7 +39,7 @@ func (h DeviceHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := iot_service.DeviceService.List(page, req)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		设备详情
@@ -55,7 +55,7 @@ func (h DeviceHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := iot_service.DeviceService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		设备新增
@@ -71,7 +71,7 @@ func (h DeviceHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := iot_service.DeviceService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		设备编辑
@@ -86,7 +86,7 @@ func (h DeviceHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.DeviceService.Edit(req))
+	response.SendJSON(c, nil, iot_service.DeviceService.Edit(req))
 }
 
 // @Summary		设备删除
@@ -110,7 +110,7 @@ func (h DeviceHandler) Del(c *gin.Context) {
 		iot_pipeline.StopRuntime(req.ID)
 		_ = iot_service.AlertService.CloseActiveByDevice(req.ID)
 	}
-	response.JSON(c, nil, e)
+	response.SendJSON(c, nil, e)
 }
 
 // @Summary		设备运行态快照
@@ -142,7 +142,7 @@ func (h DeviceHandler) State(c *gin.Context) {
 	res.DBStatus = detail.Status
 	res.LastOnline = detail.LastOnlineTime
 	res.LastOffline = detail.LastOfflineTime
-	response.JSON(c, res, nil)
+	response.SendJSON(c, res, nil)
 }
 
 // @Summary		设备时序数据回读
@@ -163,7 +163,7 @@ func (h DeviceHandler) Data(c *gin.Context) {
 	if _, err := iot_service.DeviceService.Detail(req.ID); response.IsFail(c, err) {
 		return
 	}
-	response.JSON(c, iot_pipeline.QueryRange(req.ID, req.StartMs, req.EndMs, req.Limit), nil)
+	response.SendJSON(c, iot_pipeline.QueryRange(req.ID, req.StartMs, req.EndMs, req.Limit), nil)
 }
 
 // @Summary		大屏地图设备点
@@ -179,5 +179,5 @@ func (h DeviceHandler) Map(c *gin.Context) {
 		return
 	}
 	res, err := iot_service.DeviceService.MapList(req.SpaceIds)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }

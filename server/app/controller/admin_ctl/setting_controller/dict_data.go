@@ -28,7 +28,7 @@ func (ddh DictDataHandler) All(c *gin.Context) {
 		return
 	}
 	res, err := setting_service.DictDataService.All(allReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		字典数据详情
@@ -44,7 +44,7 @@ func (ddh DictDataHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := setting_service.DictDataService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		字典数据新增
@@ -60,7 +60,7 @@ func (ddh DictDataHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := setting_service.DictDataService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		字典数据编辑
@@ -75,7 +75,7 @@ func (ddh DictDataHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictDataService.Edit(editReq))
+	response.SendJSON(c, nil, setting_service.DictDataService.Edit(editReq))
 }
 
 // @Summary		字典数据删除
@@ -90,5 +90,5 @@ func (ddh DictDataHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.DictDataService.Del(delReq))
+	response.SendJSON(c, nil, setting_service.DictDataService.Del(delReq))
 }

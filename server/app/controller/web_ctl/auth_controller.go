@@ -29,7 +29,7 @@ func (h AuthController) BindPhone(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.AuthService.BindPhone(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		解绑手机号
@@ -47,7 +47,7 @@ func (h AuthController) UnbindPhone(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.AuthService.UnbindPhone(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		获取绑定列表
@@ -59,7 +59,7 @@ func (h AuthController) UnbindPhone(c *gin.Context) {
 func (h AuthController) GetUserAuthList(c *gin.Context) {
 	userID := config.JWTConfig.GetUserID(c)
 	resp, err := user_service.AuthService.GetUserAuthList(userID)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // ---- 微信小程序 ----
@@ -76,7 +76,7 @@ func (h AuthController) WechatMiniLogin(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.WechatService.MiniLogin(c, &req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		绑定小程序
@@ -93,7 +93,7 @@ func (h AuthController) BindWechatMini(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.WechatService.BindMini(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // ---- 公众号 ----
@@ -110,7 +110,7 @@ func (h AuthController) WechatMpLogin(c *gin.Context) {
 		return
 	}
 	resp, err := user_service.WechatService.MpLogin(c, &req)
-	response.JSON(c, resp, err)
+	response.SendJSON(c, resp, err)
 }
 
 // @Summary		绑定公众号
@@ -127,7 +127,7 @@ func (h AuthController) BindWechatMp(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.WechatService.BindMp(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // ---- 通用解绑 ----
@@ -146,5 +146,5 @@ func (h AuthController) UnbindWechat(c *gin.Context) {
 	}
 	userID := config.JWTConfig.GetUserID(c)
 	err := user_service.WechatService.UnbindWechat(userID, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

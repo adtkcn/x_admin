@@ -33,21 +33,21 @@ type systemLoginService struct {
 func (loginSrv systemLoginService) Login(c *gin.Context, req *system_schema.SystemLoginReq) (res system_schema.SystemLoginResp, e error) {
 	sysAdmin, err := AdminService.FindByEmail(req.Email)
 	if err != nil && errors.Is(err, gorm.ErrRecordNotFound) {
-		if e = loginSrv.RecordLoginLog(c, "", req.Email, response.LoginAccountError.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, "", req.Email, response.LoginAccountError.GetMessage()); e != nil {
 			return
 		}
 		e = response.LoginAccountError
 		return
 	} else if err != nil {
 		core.Logger.Errorf("Login FindByEmail err: err=[%+v]", err)
-		if e = loginSrv.RecordLoginLog(c, "", req.Email, response.Failed.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, "", req.Email, response.Failed.GetMessage()); e != nil {
 			return
 		}
 		e = response.Failed
 		return
 	}
 	if sysAdmin.IsDisable == 1 {
-		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.LoginDisableError.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.LoginDisableError.GetMessage()); e != nil {
 			return
 		}
 		e = response.LoginDisableError
@@ -55,7 +55,7 @@ func (loginSrv systemLoginService) Login(c *gin.Context, req *system_schema.Syst
 	}
 	md5Pwd := util.ToolsUtil.StrMd5(req.Password + sysAdmin.Salt)
 	if sysAdmin.Password != md5Pwd {
-		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.LoginAccountError.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.LoginAccountError.GetMessage()); e != nil {
 			return
 		}
 		e = response.LoginAccountError
@@ -65,7 +65,7 @@ func (loginSrv systemLoginService) Login(c *gin.Context, req *system_schema.Syst
 	// 签发 JWT（access + refresh），token_version 内嵌于 claims，踢人靠自增 version 实现
 	accessToken, refreshToken, err := util.AdminJWTUtil.GenerateTokenPair(sysAdmin.ID, sysAdmin.TokenVersion)
 	if err != nil {
-		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.SystemError.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.SystemError.GetMessage()); e != nil {
 			return
 		}
 		e = response.SystemError
@@ -78,7 +78,7 @@ func (loginSrv systemLoginService) Login(c *gin.Context, req *system_schema.Syst
 	// 更新登录信息
 	err = loginSrv.db.Model(&sysAdmin).Updates(u).Error
 	if err != nil {
-		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.SystemError.Msg()); e != nil {
+		if e = loginSrv.RecordLoginLog(c, sysAdmin.ID, req.Email, response.SystemError.GetMessage()); e != nil {
 			return
 		}
 		if e = response.CheckErr(err, "Login Updates err"); e != nil {

@@ -112,7 +112,7 @@ func checkThingModel(thing string) error {
 		return nil
 	}
 	if !json.Valid([]byte(thing)) {
-		return response.AssertArgumentError.SetMessage("物模型必须是合法的 JSON!")
+		return errors.New("物模型必须是合法的 JSON!")
 	}
 	return nil
 }
@@ -157,7 +157,7 @@ func (s productService) Add(addReq iot_schema.ProductAddReq) (createId string, e
 			return
 		}
 		if r.RowsAffected == 0 {
-			return "", response.AssertArgumentError.SetMessage("所属分类不存在!")
+			return "", errors.New("所属分类不存在!")
 		}
 	}
 	var product iot_model.IotProduct
@@ -190,7 +190,7 @@ func (s productService) Edit(editReq iot_schema.ProductEditReq) (e error) {
 			return
 		}
 		if subCount > 0 {
-			return response.AssertArgumentError.SetMessage("该产品下的设备已作为网关被子设备绑定，请先解除绑定再修改节点类型!")
+			return errors.New("该产品下的设备已作为网关被子设备绑定，请先解除绑定再修改节点类型!")
 		}
 	}
 	// 先留存旧值：Convert 会原地覆盖 product，同步设备时需要旧产品值判定“未自定义”
@@ -275,7 +275,7 @@ func (s productService) checkCodeUnique(code, excludeId string) error {
 		return response.CheckErr(err, "产品编码查重失败")
 	}
 	if count > 0 {
-		return response.AssertArgumentError.SetMessage("产品编码已存在!")
+		return errors.New("产品编码已存在!")
 	}
 	return nil
 }
@@ -283,7 +283,7 @@ func (s productService) checkCodeUnique(code, excludeId string) error {
 // Del 删除产品：产品下存在设备时禁止删除
 func (s productService) Del(id string) (e error) {
 	if r := s.db.Where("product_id = ?", id).Limit(1).Find(&iot_model.IotDevice{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该产品下存在设备,请先移除!")
+		return errors.New("该产品下存在设备,请先移除!")
 	}
 	result := s.db.Where("id = ?", id).Delete(&iot_model.IotProduct{})
 	if result.Error != nil {

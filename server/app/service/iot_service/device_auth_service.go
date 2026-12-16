@@ -3,6 +3,7 @@ package iot_service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"time"
 
 	"x_admin/app/model/iot_model"
@@ -52,7 +53,7 @@ const DefaultOfflineTimeout = 300
 // 不走鉴权缓存：管理端需要的是改完配置就能看到的实时值，且此接口低频。
 func (s deviceService) EffectiveOfflineTimeout(id string) (timeout int, e error) {
 	if id == "" {
-		return 0, response.AssertArgumentError.SetMessage("设备主键不能为空!")
+		return 0, errors.New("设备主键不能为空!")
 	}
 	var device iot_model.IotDevice
 	e = response.CheckDBErr(
@@ -233,7 +234,7 @@ func (s deviceService) InvalidateProductCache(productId string) {
 // 并发的上报与离线复查可能同时读到旧状态，各写一遍库、各推一次上下线广播。
 func (s deviceService) MarkStatus(id string, status uint8) (changed bool, e error) {
 	if id == "" {
-		return false, response.AssertArgumentError.SetMessage("设备主键不能为空!")
+		return false, errors.New("设备主键不能为空!")
 	}
 	now := util.NullTimeUtil.Now()
 	updates := map[string]any{"status": status}

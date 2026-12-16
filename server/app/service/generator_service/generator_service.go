@@ -3,6 +3,7 @@ package generator_service
 import (
 	"archive/zip"
 	"bytes"
+	"errors"
 
 	"x_admin/app/model/gen_model"
 	"x_admin/app/schema/generator_schema"
@@ -126,7 +127,7 @@ func (genSrv generateService) ImportTable(tableNames []string) (e error) {
 	var tables []gen_model.GenTable
 	convert_util.Copy(&tables, dbTbs)
 	if len(tables) == 0 {
-		e = response.AssertArgumentError.SetMessage("表不存在!")
+		e = errors.New("表不存在!")
 		return
 	}
 	err = genSrv.db.Transaction(func(tx *gorm.DB) error {
@@ -171,7 +172,7 @@ func (genSrv generateService) SyncTable(id string) (e error) {
 		return
 	}
 	if len(genTableCols) <= 0 {
-		e = response.AssertArgumentError.SetMessage("旧数据异常！")
+		e = errors.New("旧数据异常！")
 		return
 	}
 	prevColMap := make(map[string]gen_model.GenTableColumn)
@@ -185,7 +186,7 @@ func (genSrv generateService) SyncTable(id string) (e error) {
 		return
 	}
 	if len(columns) <= 0 {
-		e = response.AssertArgumentError.SetMessage("同步结构失败,原表结构不存在！")
+		e = errors.New("同步结构失败,原表结构不存在！")
 		return
 	}
 	//事务处理
@@ -245,11 +246,11 @@ func (genSrv generateService) SyncTable(id string) (e error) {
 func (genSrv generateService) EditTable(editReq generator_schema.EditTableReq) (e error) {
 	if editReq.GenTpl == tpl_utils.GenConstants.TplTree {
 		if editReq.TreePrimary == "" {
-			e = response.AssertArgumentError.SetMessage("树主ID不能为空！")
+			e = errors.New("树主ID不能为空！")
 			return
 		}
 		if editReq.TreeParent == "" {
-			e = response.AssertArgumentError.SetMessage("树父ID不能为空！")
+			e = errors.New("树父ID不能为空！")
 			return
 		}
 	}

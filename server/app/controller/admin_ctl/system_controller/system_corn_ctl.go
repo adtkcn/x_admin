@@ -1,6 +1,7 @@
 package system_controller
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -51,7 +52,7 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := cron_service.SystemCornService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	定时任务列表-所有
@@ -76,7 +77,7 @@ func (hd *SystemCornHandler) ListAll(c *gin.Context) {
 		return
 	}
 	res, err := cron_service.SystemCornService.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	定时任务详情
@@ -96,7 +97,7 @@ func (hd *SystemCornHandler) Detail(c *gin.Context) {
 		return v, err
 	})
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	定时任务新增
@@ -113,7 +114,7 @@ func (hd *SystemCornHandler) Add(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	createId, e := cron_service.SystemCornService.Add(addReq, adminId)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary	定时任务编辑
@@ -128,7 +129,7 @@ func (hd *SystemCornHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, editReq.Id, cron_service.SystemCornService.Edit(editReq))
+	response.SendJSON(c, editReq.Id, cron_service.SystemCornService.Edit(editReq))
 }
 
 // @Summary	定时任务删除
@@ -143,7 +144,7 @@ func (hd *SystemCornHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, cron_service.SystemCornService.Del(delReq.Id))
+	response.SendJSON(c, nil, cron_service.SystemCornService.Del(delReq.Id))
 }
 
 // @Summary	定时任务删除-批量
@@ -160,12 +161,12 @@ func (hd *SystemCornHandler) DelBatch(c *gin.Context) {
 		return
 	}
 	if delReq.Ids == "" {
-		response.FailMsg(c, "请选择要删除的数据")
+		response.SendFail(c, errors.New("请选择要删除的数据"))
 		return
 	}
 	var ids = strings.Split(delReq.Ids, ",")
 
-	response.JSON(c, nil, cron_service.SystemCornService.DelBatch(ids))
+	response.SendJSON(c, nil, cron_service.SystemCornService.DelBatch(ids))
 }
 
 // @Summary	定时任务导出
@@ -192,12 +193,12 @@ func (hd *SystemCornHandler) ExportFile(c *gin.Context) {
 	}
 	res, err := cron_service.SystemCornService.ExportFile(listReq)
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "查询信息失败"))
+		response.SendFail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
 	f, err := excel_util.Export(res, cron_service.SystemCornService.GetExcelCol(), "Sheet1", "定时任务")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "导出失败"))
+		response.SendFail(c, response.CheckErr(err, "导出失败"))
 		return
 	}
 	excel_util.DownLoadExcel("定时任务"+time.Now().Format("20060102-150405"), c.Writer, f)
@@ -213,19 +214,19 @@ func (hd *SystemCornHandler) ExportFile(c *gin.Context) {
 func (hd *SystemCornHandler) ImportFile(c *gin.Context) {
 	file, _, err := c.Request.FormFile("file")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件不存在"))
+		response.SendFail(c, response.CheckErr(err, "文件不存在"))
 		return
 	}
 	defer file.Close()
 	importList := []system_schema.SystemCornResp{}
 	err = excel_util.GetExcelData(file, &importList, cron_service.SystemCornService.GetExcelCol())
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件解析失败"))
+		response.SendFail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
 	err = cron_service.SystemCornService.ImportFile(importList)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	获取任务列表
@@ -236,5 +237,5 @@ func (hd *SystemCornHandler) ImportFile(c *gin.Context) {
 // @Router		/api/admin/system_corn/getTaskList [get]
 func (hd *SystemCornHandler) GetTaskList(c *gin.Context) {
 	var taskList = cron.GetTaskList()
-	response.JSON(c, taskList, nil)
+	response.SendJSON(c, taskList, nil)
 }

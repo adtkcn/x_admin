@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"errors"
 	"strings"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
@@ -18,7 +19,7 @@ func DeviceAuth() gin.HandlerFunc {
 		sn := strings.TrimSpace(c.GetHeader(iot_schema.HeaderDeviceSn))
 		token := strings.TrimSpace(c.GetHeader(iot_schema.HeaderAccessToken))
 		if sn == "" || token == "" {
-			response.Fail(c, response.TokenEmpty.SetMessage(
+			response.SendFail(c, response.TokenEmpty.SetMessage(
 				"缺少接入凭证头 "+iot_schema.HeaderDeviceSn+"/"+iot_schema.HeaderAccessToken))
 			c.Abort()
 			return
@@ -26,19 +27,19 @@ func DeviceAuth() gin.HandlerFunc {
 
 		info, err := iot_service.DeviceService.Authenticate(sn, token)
 		if err != nil {
-			response.Fail(c, err)
+			response.SendFail(c, err)
 			c.Abort()
 			return
 		}
 		if info.ProductStop {
-			response.Fail(c, response.AssertArgumentError.SetMessage("设备所属产品已停用!"))
+			response.SendFail(c, errors.New("设备所属产品已停用!"))
 			c.Abort()
 			return
 		}
 		// 协议准入：产品明确配置了接入协议且不是 http 时拒绝走 HTTP 通道；
 		// 空值放行以兼容历史数据（尚未填写 protocol 的产品）
 		if info.Protocol != "" && !strings.EqualFold(info.Protocol, "http") {
-			response.Fail(c, response.AssertArgumentError.SetMessage(
+			response.SendFail(c, errors.New(
 				"该产品接入协议为 "+info.Protocol+"，不接受 HTTP 上报!"))
 			c.Abort()
 			return

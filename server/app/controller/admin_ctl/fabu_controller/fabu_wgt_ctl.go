@@ -18,7 +18,7 @@ func (h FabuWgtHandler) List(c *gin.Context) {
 		return
 	}
 	res, err := fabu_service.WgtService.List(req)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 func (h FabuWgtHandler) Upload(c *gin.Context) {
@@ -26,7 +26,7 @@ func (h FabuWgtHandler) Upload(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.WgtService.Upload(req))
+	response.SendJSON(c, nil, fabu_service.WgtService.Upload(req))
 }
 
 func (h FabuWgtHandler) Release(c *gin.Context) {
@@ -34,7 +34,7 @@ func (h FabuWgtHandler) Release(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.WgtService.Release(req))
+	response.SendJSON(c, nil, fabu_service.WgtService.Release(req))
 }
 
 func (h FabuWgtHandler) Del(c *gin.Context) {
@@ -42,5 +42,5 @@ func (h FabuWgtHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, fabu_service.WgtService.Del(req.ID))
+	response.SendJSON(c, nil, fabu_service.WgtService.Del(req.ID))
 }

@@ -42,7 +42,7 @@ func (hd FlowApplyHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := flow_service.ApplyService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	申请流程详情
@@ -58,7 +58,7 @@ func (hd FlowApplyHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := flow_service.ApplyService.Detail(detailReq.Id)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	申请流程新增
@@ -81,7 +81,7 @@ func (hd FlowApplyHandler) Add(c *gin.Context) {
 	addReq.Status = 1
 
 	createId, e := flow_service.ApplyService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary	申请流程编辑
@@ -96,7 +96,7 @@ func (hd FlowApplyHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.ApplyService.Edit(editReq))
+	response.SendJSON(c, nil, flow_service.ApplyService.Edit(editReq))
 }
 
 // @Summary	申请流程删除
@@ -111,5 +111,5 @@ func (hd FlowApplyHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, flow_service.ApplyService.Del(delReq.Id))
+	response.SendJSON(c, nil, flow_service.ApplyService.Del(delReq.Id))
 }

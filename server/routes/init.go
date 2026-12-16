@@ -22,7 +22,10 @@ func InitRouter() *gin.Engine {
 	RootRouter.Use(gin.Logger(), middleware.Cors(), middleware.ErrorRecover())
 
 	// 404 路由
-	RootRouter.NoRoute(response.NoRoute)
+	RootRouter.NoRoute(func(c *gin.Context) {
+		// Send(c, 404, "请求接口不存在", nil)
+		c.JSON(404, response.Request404Error)
+	})
 
 	// 注册/api路由
 	apiGroup := RootRouter.Group("/api")

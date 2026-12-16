@@ -14,7 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func auth(c *gin.Context) response.RespType {
+func auth(c *gin.Context) response.Response {
 	token := c.Request.Header.Get("token")
 	if token == "" {
 		token = c.Request.URL.Query().Get("token")
@@ -80,8 +80,8 @@ func auth(c *gin.Context) response.RespType {
 func LoginAuth() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		resp := auth(c)
-		if resp.Code() != response.Success.Code() {
-			response.Fail(c, resp)
+		if resp.GetCode() != response.Success.GetCode() {
+			response.SendFail(c, resp)
 			c.Abort()
 			return
 		}
@@ -101,8 +101,8 @@ func PermAuth() gin.HandlerFunc {
 			return
 		}
 		resp := auth(c)
-		if resp.Code() != response.Success.Code() {
-			response.Fail(c, resp)
+		if resp.GetCode() != response.Success.GetCode() {
+			response.SendFail(c, resp)
 			c.Abort()
 			return
 		}
@@ -120,12 +120,12 @@ func PermAuth() gin.HandlerFunc {
 		perms, err := system_service.PermService.GetAdminPerms(adminId)
 		if err != nil {
 			core.Logger.Errorf("获取用户权限失败: err=[%+v]", err)
-			response.Fail(c, response.SystemError)
+			response.SendFail(c, response.SystemError)
 			c.Abort()
 			return
 		}
 		if !(len(perms) > 0 && util.ToolsUtil.Contains(perms, ApiAuth)) {
-			response.Fail(c, response.NoPermission)
+			response.SendFail(c, response.NoPermission)
 			c.Abort()
 			return
 		}

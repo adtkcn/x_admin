@@ -20,7 +20,7 @@ type AdController struct{}
 // @Router			/api/web/ad/position/{code} [get]
 func (h AdController) AdsByPosition(c *gin.Context) {
 	res, err := ad_service.PositionService.GetByPositionCode(c.Param("code"))
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		广告曝光上报
@@ -34,7 +34,7 @@ func (h AdController) Expose(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, true))
+	response.SendJSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, true))
 }
 
 // @Summary		广告点击上报
@@ -48,5 +48,5 @@ func (h AdController) Click(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, false))
+	response.SendJSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, false))
 }

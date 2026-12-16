@@ -21,7 +21,7 @@ type RoleHandler struct{}
 // @Router			/api/admin/system/role/all [get]
 func (rh RoleHandler) All(c *gin.Context) {
 	res, err := system_service.RoleService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		角色列表
@@ -38,7 +38,7 @@ func (rh RoleHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := system_service.RoleService.List(page)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		角色详情
@@ -54,7 +54,7 @@ func (rh RoleHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := system_service.RoleService.Detail(detailReq.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		新增角色
@@ -70,7 +70,7 @@ func (rh RoleHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := system_service.RoleService.Add(addReq)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		编辑角色
@@ -85,7 +85,7 @@ func (rh RoleHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.RoleService.Edit(editReq))
+	response.SendJSON(c, nil, system_service.RoleService.Edit(editReq))
 }
 
 // @Summary		删除角色
@@ -100,5 +100,5 @@ func (rh RoleHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
 		return
 	}
-	response.JSON(c, nil, system_service.RoleService.Del(delReq.ID))
+	response.SendJSON(c, nil, system_service.RoleService.Del(delReq.ID))
 }

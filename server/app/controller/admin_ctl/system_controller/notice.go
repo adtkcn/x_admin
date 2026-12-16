@@ -36,7 +36,7 @@ func (h NoticeHandler) List(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 	list, count, err := notice_service.NoticeService.List(adminId, page.PageNo, page.PageSize, &listReq)
 
-	response.JSON(c, response.Page(page, count, list), err)
+	response.SendJSON(c, response.Page(page, count, list), err)
 }
 
 // @Summary		未读数量
@@ -48,7 +48,7 @@ func (h NoticeHandler) List(c *gin.Context) {
 func (h NoticeHandler) UnreadCount(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 	count, err := notice_service.NoticeService.UnreadCount(adminId)
-	response.JSON(c, system_schema.SystemNoticeUnreadCountResp{Count: count}, err)
+	response.SendJSON(c, system_schema.SystemNoticeUnreadCountResp{Count: count}, err)
 }
 
 // @Summary		标记已读
@@ -65,7 +65,7 @@ func (h NoticeHandler) Read(c *gin.Context) {
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
 	err := notice_service.NoticeService.Read(req.ID, adminId)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		全部已读
@@ -77,7 +77,7 @@ func (h NoticeHandler) Read(c *gin.Context) {
 func (h NoticeHandler) ReadAll(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 	err := notice_service.NoticeService.ReadAll(adminId)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		删除通知
@@ -94,7 +94,7 @@ func (h NoticeHandler) Del(c *gin.Context) {
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
 	err := notice_service.NoticeService.Del(req.ID, adminId)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary		获取通知偏好
@@ -106,7 +106,7 @@ func (h NoticeHandler) Del(c *gin.Context) {
 func (h NoticeHandler) GetSetting(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 	res, err := notice_service.NoticeService.GetSetting(adminId)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		保存通知偏好
@@ -123,5 +123,5 @@ func (h NoticeHandler) SaveSetting(c *gin.Context) {
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
 	err := notice_service.NoticeService.SaveSetting(adminId, &req)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

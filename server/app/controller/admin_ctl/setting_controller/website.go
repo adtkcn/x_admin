@@ -20,7 +20,7 @@ type WebsiteHandler struct{}
 // @Router			/api/admin/setting/website/detail [get]
 func (wh WebsiteHandler) Detail(c *gin.Context) {
 	res, err := setting_service.WebsiteService.Detail()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		保存网站信息
@@ -38,5 +38,5 @@ func (wh WebsiteHandler) Save(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &wsReq)) {
 		return
 	}
-	response.JSON(c, nil, setting_service.WebsiteService.Save(wsReq))
+	response.SendJSON(c, nil, setting_service.WebsiteService.Save(wsReq))
 }

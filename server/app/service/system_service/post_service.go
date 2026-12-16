@@ -90,7 +90,7 @@ func (service systemAuthPostService) Add(addReq system_schema.SystemAuthPostAddR
 		return
 	}
 	if r.RowsAffected > 0 {
-		return "", response.AssertArgumentError.SetMessage("该岗位已存在!")
+		return "", errors.New("该岗位已存在!")
 	}
 	var post system_model.SystemAuthPost
 	convert_util.Copy(&post, addReq)
@@ -116,7 +116,7 @@ func (service systemAuthPostService) Edit(editReq system_schema.SystemAuthPostEd
 
 	// 检查编码和名称是否重复
 	if r := service.db.Where("(code = ? OR name = ?) AND id != ?", editReq.Code, editReq.Name, editReq.ID).Limit(1).Find(&system_model.SystemAuthPost{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该岗位已存在!")
+		return errors.New("该岗位已存在!")
 	}
 
 	// 更新
@@ -132,7 +132,7 @@ func (service systemAuthPostService) Edit(editReq system_schema.SystemAuthPostEd
 func (service systemAuthPostService) Del(id string) (e error) {
 	// 检查岗位是否被使用
 	if r := service.db.Where("post_id = ?", id).Limit(1).Find(&system_model.SystemAuthAdmin{}); r.RowsAffected > 0 {
-		return response.AssertArgumentError.SetMessage("该岗位存在管理员,请先移除!")
+		return errors.New("该岗位存在管理员,请先移除!")
 	}
 
 	result := service.db.Where("id = ?", id).Delete(&system_model.SystemAuthPost{})

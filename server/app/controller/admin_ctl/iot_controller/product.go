@@ -34,7 +34,7 @@ func (h ProductHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := iot_service.ProductService.List(page, req)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary		产品所有
@@ -45,7 +45,7 @@ func (h ProductHandler) List(c *gin.Context) {
 // @Router			/api/admin/iot/product/all [get]
 func (h ProductHandler) All(c *gin.Context) {
 	res, err := iot_service.ProductService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		产品详情
@@ -61,7 +61,7 @@ func (h ProductHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := iot_service.ProductService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		产品新增
@@ -77,7 +77,7 @@ func (h ProductHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := iot_service.ProductService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		产品编辑
@@ -92,7 +92,7 @@ func (h ProductHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductService.Edit(req))
+	response.SendJSON(c, nil, iot_service.ProductService.Edit(req))
 }
 
 // @Summary		产品删除
@@ -107,5 +107,5 @@ func (h ProductHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductService.Del(req.ID))
+	response.SendJSON(c, nil, iot_service.ProductService.Del(req.ID))
 }

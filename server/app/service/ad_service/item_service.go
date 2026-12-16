@@ -1,6 +1,7 @@
 package ad_service
 
 import (
+	"errors"
 	"strings"
 	"x_admin/app/model/ad_model"
 	"x_admin/app/schema/ad_schema"
@@ -68,7 +69,7 @@ func (s itemService) Detail(id string) (res ad_schema.ItemResp, e error) {
 func (s itemService) Add(addReq ad_schema.ItemAddReq) (createId string, e error) {
 	var position ad_model.AdPosition
 	if r := s.db.Where("id = ?", addReq.PositionId).Limit(1).Find(&position); r.RowsAffected == 0 {
-		return "", response.AssertArgumentError.SetMessage("所属广告位不存在!")
+		return "", errors.New("所属广告位不存在!")
 	}
 	if e = checkItemByType(position.Type, addReq.Image); e != nil {
 		return
@@ -90,7 +91,7 @@ func (s itemService) Edit(editReq ad_schema.ItemEditReq) (e error) {
 	}
 	var position ad_model.AdPosition
 	if r := s.db.Select("type").Where("id = ?", item.PositionId.ValueOrZero()).Limit(1).Find(&position); r.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("所属广告位不存在!")
+		return errors.New("所属广告位不存在!")
 	}
 	if e = checkItemByType(position.Type, editReq.Image); e != nil {
 		return
@@ -108,7 +109,7 @@ func checkItemByType(typ, image string) error {
 		return nil
 	}
 	if strings.TrimSpace(image) == "" {
-		return response.AssertArgumentError.SetMessage("请上传素材图片!")
+		return errors.New("请上传素材图片!")
 	}
 	return nil
 }
@@ -120,7 +121,7 @@ func (s itemService) Del(id string) (e error) {
 		return response.CheckErr(result.Error, "删除失败")
 	}
 	if result.RowsAffected == 0 {
-		return response.AssertArgumentError.SetMessage("广告素材不存在!")
+		return errors.New("广告素材不存在!")
 	}
 	return
 }

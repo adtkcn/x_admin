@@ -1,6 +1,7 @@
 package user_controller
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -48,7 +49,7 @@ func (hd *UserProtocolHandler) List(c *gin.Context) {
 	}
 
 	lists, count, err := user_service.UserProtocolService.List(page, listReq)
-	response.JSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page, count, lists), err)
 }
 
 // @Summary	用户协议列表-所有
@@ -70,7 +71,7 @@ func (hd *UserProtocolHandler) ListAll(c *gin.Context) {
 		return
 	}
 	res, err := user_service.UserProtocolService.ListAll(listReq)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	用户协议详情
@@ -90,7 +91,7 @@ func (hd *UserProtocolHandler) Detail(c *gin.Context) {
 		return v, err
 	})
 
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary	用户协议新增
@@ -109,7 +110,7 @@ func (hd *UserProtocolHandler) Add(c *gin.Context) {
 	var adminId = config.AdminConfig.GetAdminId(c)
 
 	createId, err := user_service.UserProtocolService.Add(addReq, adminId)
-	response.JSON(c, createId, err)
+	response.SendJSON(c, createId, err)
 }
 
 // @Summary	用户协议编辑
@@ -125,7 +126,7 @@ func (hd *UserProtocolHandler) Edit(c *gin.Context) {
 		return
 	}
 	err := user_service.UserProtocolService.Edit(editReq)
-	response.JSON(c, editReq.Id, err)
+	response.SendJSON(c, editReq.Id, err)
 }
 
 // @Summary	用户协议删除
@@ -141,7 +142,7 @@ func (hd *UserProtocolHandler) Del(c *gin.Context) {
 		return
 	}
 	err := user_service.UserProtocolService.Del(delReq.Id)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	用户协议删除-批量
@@ -158,13 +159,13 @@ func (hd *UserProtocolHandler) DelBatch(c *gin.Context) {
 		return
 	}
 	if delReq.Ids == "" {
-		response.FailMsg(c, "请选择要删除的数据")
+		response.SendFail(c, errors.New("请选择要删除的数据"))
 		return
 	}
 	var Ids = strings.Split(delReq.Ids, ",")
 
 	err := user_service.UserProtocolService.DelBatch(Ids)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }
 
 // @Summary	用户协议导出
@@ -188,12 +189,12 @@ func (hd *UserProtocolHandler) ExportFile(c *gin.Context) {
 	}
 	res, err := user_service.UserProtocolService.ExportFile(listReq)
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "查询信息失败"))
+		response.SendFail(c, response.CheckErr(err, "查询信息失败"))
 		return
 	}
 	f, err := excel_util.Export(res, user_service.UserProtocolService.GetExcelCol(), "Sheet1", "用户协议")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "导出失败"))
+		response.SendFail(c, response.CheckErr(err, "导出失败"))
 		return
 	}
 	excel_util.DownLoadExcel("用户协议"+time.Now().Format("20060102-150405"), c.Writer, f)
@@ -209,17 +210,17 @@ func (hd *UserProtocolHandler) ExportFile(c *gin.Context) {
 func (hd *UserProtocolHandler) ImportFile(c *gin.Context) {
 	file, _, err := c.Request.FormFile("file")
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件不存在"))
+		response.SendFail(c, response.CheckErr(err, "文件不存在"))
 		return
 	}
 	defer file.Close()
 	importList := []user_schema.UserProtocolResp{}
 	err = excel_util.GetExcelData(file, &importList, user_service.UserProtocolService.GetExcelCol())
 	if err != nil {
-		response.Fail(c, response.CheckErr(err, "文件解析失败"))
+		response.SendFail(c, response.CheckErr(err, "文件解析失败"))
 		return
 	}
 
 	err = user_service.UserProtocolService.ImportFile(importList)
-	response.JSON(c, nil, err)
+	response.SendJSON(c, nil, err)
 }

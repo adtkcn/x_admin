@@ -20,7 +20,7 @@ type ProductCategoryHandler struct{}
 // @Router			/api/admin/iot/productCategory/all [get]
 func (h ProductCategoryHandler) All(c *gin.Context) {
 	res, err := iot_service.ProductCategoryService.All()
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		产品分类详情
@@ -36,7 +36,7 @@ func (h ProductCategoryHandler) Detail(c *gin.Context) {
 		return
 	}
 	res, err := iot_service.ProductCategoryService.Detail(req.ID)
-	response.JSON(c, res, err)
+	response.SendJSON(c, res, err)
 }
 
 // @Summary		产品分类新增
@@ -52,7 +52,7 @@ func (h ProductCategoryHandler) Add(c *gin.Context) {
 		return
 	}
 	createId, e := iot_service.ProductCategoryService.Add(req)
-	response.JSON(c, createId, e)
+	response.SendJSON(c, createId, e)
 }
 
 // @Summary		产品分类编辑
@@ -67,7 +67,7 @@ func (h ProductCategoryHandler) Edit(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductCategoryService.Edit(req))
+	response.SendJSON(c, nil, iot_service.ProductCategoryService.Edit(req))
 }
 
 // @Summary		产品分类删除
@@ -82,7 +82,7 @@ func (h ProductCategoryHandler) Del(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductCategoryService.Del(req.ID))
+	response.SendJSON(c, nil, iot_service.ProductCategoryService.Del(req.ID))
 }
 
 // @Summary		产品分类排序
@@ -97,5 +97,5 @@ func (h ProductCategoryHandler) Sort(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
 		return
 	}
-	response.JSON(c, nil, iot_service.ProductCategoryService.Sort(req.Ids))
+	response.SendJSON(c, nil, iot_service.ProductCategoryService.Sort(req.Ids))
 }
