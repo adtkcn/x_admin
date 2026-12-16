@@ -17,10 +17,10 @@ type {{{ toUpperCamelCase .EntityName }}}ListReq struct {
     {{{- range .Columns }}}
     {{{- if .IsQuery }}}
         {{{- if eq .HtmlType "datetime" }}}
-            {{{ .GoField }}}Start x_null.String `form:"{{{ .TsField }}}_start" json:"{{{ .TsField }}}_start"` // 开始{{{ .ColumnComment }}}
-            {{{ .GoField }}}End x_null.String `form:"{{{ .TsField }}}_end" json:"{{{ .TsField }}}_end"` // 结束{{{ .ColumnComment }}}
+            {{{ .GoField }}}Start x_null.String `form:"{{{ .TsField }}}_start" json:"{{{ .TsField }}}_start" swaggertype:"string"` // 开始{{{ .ColumnComment }}}
+            {{{ .GoField }}}End x_null.String `form:"{{{ .TsField }}}_end" json:"{{{ .TsField }}}_end" swaggertype:"string"` // 结束{{{ .ColumnComment }}}
         {{{- else }}}
-            {{{ .GoField }}} {{{ .GoNullType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}"` // {{{ .ColumnComment }}}
+            {{{ .GoField }}} {{{ .GoNullType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}" swaggertype:"{{{ .SwagType }}}"` // {{{ .ColumnComment }}}
         {{{- end }}}
     {{{- end }}}
     {{{- end }}}
@@ -32,7 +32,7 @@ type {{{ toUpperCamelCase .EntityName }}}ListReq struct {
 type {{{ toUpperCamelCase .EntityName }}}AddReq struct {
     {{{- range .Columns }}}
     {{{- if .IsInsert }}}
-    {{{ .GoField }}}  {{{ .GoNullType }}} `binding:"{{{ if eq .IsRequired 1 }}}required{{{ end }}}" form:"{{{ .TsField }}}" json:"{{{ .TsField }}}"`  // {{{ .ColumnComment }}}
+    {{{ .GoField }}}  {{{ .GoNullType }}} `binding:"{{{ if eq .IsRequired 1 }}}required{{{ end }}}" form:"{{{ .TsField }}}" json:"{{{ .TsField }}}" swaggertype:"{{{ .SwagType }}}"`  // {{{ .ColumnComment }}}
     {{{- end }}}
     {{{- end }}}
 }
@@ -42,9 +42,9 @@ type {{{ toUpperCamelCase .EntityName }}}EditReq struct {
     {{{- range .Columns }}}
     {{{- if .IsEdit }}}
         {{{- if .IsPk }}}
-    {{{ .GoField }}} {{{ .GoType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}"` // {{{ .ColumnComment }}}
+    {{{ .GoField }}} {{{ .GoType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}" swaggertype:"{{{ .SwagType }}}"` // {{{ .ColumnComment }}}
         {{{- else }}}
-    {{{ .GoField }}}  {{{ .GoNullType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}"` // {{{ .ColumnComment }}}
+    {{{ .GoField }}}  {{{ .GoNullType }}} `form:"{{{ .TsField }}}" json:"{{{ .TsField }}}" swaggertype:"{{{ .SwagType }}}"` // {{{ .ColumnComment }}}
         {{{- end }}}
     {{{- end }}}
     {{{- end }}}

@@ -94,14 +94,14 @@ func (service {{{ .EntityName }}}Service) GetUpdateMap(editReq {{{.Domain}}}_sch
 	return updateMap
 }
 // List {{{ .FunctionName }}}列表
-func (service {{{ .EntityName }}}Service) List(page request.PageReq, listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq) (res response.PageResp, e error) {
+func (service {{{ .EntityName }}}Service) List(page request.PageReq, listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq) (lists []{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp, count int64, e error) {
 	// 分页信息
 	limit := page.PageSize
 	offset := page.PageSize * (page.PageNo - 1)
 	dbModel := service.GetModel(listReq)
 	// 总数
-	var count int64
-	err := dbModel.Count(&count).Error
+	var total int64
+	err := dbModel.Count(&total).Error
 	if e = response.CheckErr(err, "失败"); e != nil {
 		return
 	}
@@ -113,12 +113,9 @@ func (service {{{ .EntityName }}}Service) List(page request.PageReq, listReq {{{
 	}
 	result := []{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp{}
 	convert_util.Copy(&result, modelList)
-	return response.PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
-		Count:    count,
-		Lists:    result,
-	}, nil
+	count = total
+	lists = result
+	return
 }
 // ListAll {{{ .FunctionName }}}列表
 func (service {{{ .EntityName }}}Service) ListAll(listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq) (res []{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp, e error) {

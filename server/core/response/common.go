@@ -2,6 +2,7 @@ package response
 
 import (
 	"net/http"
+	"x_admin/core/request"
 
 	"github.com/gin-gonic/gin"
 )
@@ -12,6 +13,16 @@ type PageResp struct {
 	PageNo   int   `json:"pageNo"`   // 当前页码
 	PageSize int   `json:"pageSize"` // 每页数量
 	Lists    any   `json:"lists"`    // 数据列表
+}
+
+// NewPageResp 由分页请求、总数与列表数据构造分页响应，供 controller 统一组装。
+func NewPageResp(page request.PageReq, count int64, lists any) PageResp {
+	return PageResp{
+		PageNo:   page.PageNo,
+		PageSize: page.PageSize,
+		Count:    count,
+		Lists:    lists,
+	}
 }
 
 // Send 底层发送函数（HTTP 状态恒为 200，成败由 body.code 表达）

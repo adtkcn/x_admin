@@ -36,8 +36,8 @@ type {{{ toUpperCamelCase .ModuleName }}}Handler struct {
 {{{- end }}}
 {{{- end }}}
 {{{- end }}}
-//@Success 200	{object} {{{getPageResp (toUpperCamelCase .EntityName)  }}}	"成功"
-//@Router	/api/admin/{{{ .ModuleName }}}/list [get]
+//	@Success	200	{object}	response.Response{data=response.PageResp{lists=[]{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp}}	"成功"
+//	@Router		/api/admin/{{{ .ModuleName }}}/list [get]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
 	var page request.PageReq
 	var listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq
@@ -47,8 +47,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
 	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
 		return
 	}
-	res, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.List(page, listReq)
-	response.JSON(c, res, err)
+	lists, count, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.List(page, listReq)
+	response.JSON(c, response.NewPageResp(page, count, lists), err)
 }
 
 //	@Summary	{{{ .FunctionName }}}列表-所有
@@ -104,13 +104,9 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Detail(c *gin.Context) {
 //	@Summary	{{{ .FunctionName }}}新增
 //	@Tags		{{{ .ModuleName }}}-{{{ .FunctionName }}}
 //	@Produce	json
-//	@Param		token		header		string				true	"token"
-{{{- range .Columns }}}
-{{{- if .IsInsert }}}
-//	@Param		{{{ .TsField }}}		body		{{{.TsType }}}				false	"{{{ .ColumnComment }}}"
-{{{- end }}}
-{{{- end }}}
-//	@Success	200			{object}	response.Response	"成功"
+//	@Param		token	header	string										true	"token"
+//	@Param		data	body	{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}AddReq	true	"新增参数"
+//	@Success	200		{object}	response.Response{data=string}	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/add [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Add(c *gin.Context) {
 	var addReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}AddReq
@@ -126,13 +122,9 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Add(c *gin.Context) {
 //	@Summary	{{{ .FunctionName }}}编辑
 //	@Tags		{{{ .ModuleName }}}-{{{ .FunctionName }}}
 //	@Produce	json
-//	@Param		token		header		string				true	"token"
-{{{- range .Columns }}}
-{{{- if .IsEdit }}}
-//	@Param		{{{ .TsField }}}		body		{{{.TsType }}}				false	"{{{ .ColumnComment }}}"
-{{{- end }}}
-{{{- end }}}
-//	@Success	200			{object}	response.Response	"成功"
+//	@Param		token	header	string										true	"token"
+//	@Param		data	body	{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}EditReq	true	"编辑参数"
+//	@Success	200		{object}	response.Response	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/edit [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Edit(c *gin.Context) {
 	var editReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}EditReq
