@@ -34,15 +34,6 @@ func Send(c *gin.Context, code int, msg string, data any) {
 	})
 }
 
-// Ok 成功响应快捷函数
-func Ok(c *gin.Context, data ...any) {
-	var respData any
-	if len(data) > 0 {
-		respData = data[0]
-	}
-	Send(c, Success.Code(), Success.Msg(), respData)
-}
-
 func NoRoute(c *gin.Context) {
 	Send(c, 404, "请求接口不存在", nil)
 }

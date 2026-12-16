@@ -216,9 +216,6 @@ func (hd FlowHistoryHandler) GetApprover(c *gin.Context) {
 		return
 	}
 	res, err := flow_service.HistoryService.GetApprover(nextNode.ApplyId)
-	if err != nil {
-		response.Fail(c, err)
-		return
-	}
-	response.Ok(c, res)
+
+	response.JSON(c, res, err)
 }

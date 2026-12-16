@@ -35,11 +35,8 @@ func (h NoticeHandler) List(c *gin.Context) {
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
 	list, count, err := notice_service.NoticeService.List(adminId, page.PageNo, page.PageSize, &listReq)
-	if err != nil {
-		response.Fail(c, response.CheckErr(err, "获取通知列表失败"))
-		return
-	}
-	response.Ok(c, response.Page(page, count, list))
+
+	response.JSON(c, response.Page(page, count, list), err)
 }
 
 // @Summary		未读数量

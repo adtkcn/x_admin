@@ -56,7 +56,7 @@ func (uh *UploadHandler) UploadFile(c *gin.Context) {
 		Size:    fileHash.FileSize,
 		Instant: false,
 	}
-	response.Ok(c, resp)
+	response.JSON(c, resp, nil)
 
 	// 压缩80%转webp
 	common_service.UploadService.ConvertImage(fileHash.ID, fileHash.FilePath, 80, 0, 0)
