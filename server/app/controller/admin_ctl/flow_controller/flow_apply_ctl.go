@@ -1,14 +1,12 @@
 package flow_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	. "x_admin/app/schema/flow_schema"
 	"x_admin/app/service/flow_service"
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 type FlowApplyHandler struct{}
@@ -33,12 +31,12 @@ type FlowApplyHandler struct{}
 // @Success	200						{object}	response.Response{data=response.PageResp{lists=[]FlowApplyResp}}	"成功"
 // @Router		/api/admin/flow/flow_apply/list [get]
 func (hd FlowApplyHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq FlowApplyListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[FlowApplyListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := flow_service.ApplyService.List(page, listReq)
@@ -53,8 +51,8 @@ func (hd FlowApplyHandler) List(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=FlowApplyResp}	"成功"
 // @Router		/api/admin/flow/flow_apply/detail [get]
 func (hd FlowApplyHandler) Detail(c *gin.Context) {
-	var detailReq FlowApplyDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[FlowApplyDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := flow_service.ApplyService.Detail(detailReq.Id)
@@ -69,8 +67,8 @@ func (hd FlowApplyHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_apply/add [post]
 func (hd FlowApplyHandler) Add(c *gin.Context) {
-	var addReq FlowApplyAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
+	addReq, errs := request.BindBody[FlowApplyAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 
@@ -92,8 +90,8 @@ func (hd FlowApplyHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_apply/edit [post]
 func (hd FlowApplyHandler) Edit(c *gin.Context) {
-	var editReq FlowApplyEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
+	editReq, errs := request.BindBody[FlowApplyEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.ApplyService.Edit(editReq))
@@ -107,8 +105,8 @@ func (hd FlowApplyHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_apply/del [post]
 func (hd FlowApplyHandler) Del(c *gin.Context) {
-	var delReq FlowApplyDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[FlowApplyDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.ApplyService.Del(delReq.Id))

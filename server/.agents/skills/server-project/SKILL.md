@@ -267,7 +267,7 @@ server/
 │       └── device_route.go           #     遥测/心跳（DeviceAuth 鉴权）
 │
 ├── util/                             # 工具包
-│   ├── tools.go / verify.go          #   通用工具(UUID/JSON/MD5) / 校验工具 VerifyUtil
+│   ├── tools.go                      #   通用工具(UUID/JSON/MD5 等)
 │   ├── string.go / array.go          #   字符串 / 数组处理
 │   ├── cache.go                      #   缓存操作
 │   ├── redis.go / redis_lock.go      #   Redis 封装 / 分布式锁 (Lua 原子解锁)

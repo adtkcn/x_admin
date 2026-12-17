@@ -1,20 +1,19 @@
 package fabu_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/fabu_schema"
 	"x_admin/app/service/fabu_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // FabuAppHandler 应用管理
 type FabuAppHandler struct{}
 
 func (h FabuAppHandler) List(c *gin.Context) {
-	var req fabu_schema.FabuAppListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[fabu_schema.FabuAppListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := fabu_service.AppService.List(req)
@@ -22,8 +21,8 @@ func (h FabuAppHandler) List(c *gin.Context) {
 }
 
 func (h FabuAppHandler) Del(c *gin.Context) {
-	var req fabu_schema.FabuAppDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[fabu_schema.FabuAppDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, fabu_service.AppService.Del(req.ID))

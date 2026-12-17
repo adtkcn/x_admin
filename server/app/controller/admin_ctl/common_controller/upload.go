@@ -10,6 +10,7 @@ import (
 	"x_admin/app/service/common_service"
 	"x_admin/config"
 	"x_admin/core"
+	"x_admin/core/request"
 	"x_admin/core/response"
 	"x_admin/util"
 	"x_admin/util/file_util"
@@ -17,6 +18,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/sync/singleflight"
 )
+
+// checkInstantReq 秒传检查请求参数
+type checkInstantReq struct {
+	FileMd5  string `json:"file_md5" binding:"required"`
+	FileName string `json:"file_name" binding:"required"`
+}
 
 // UploadHandler 上传控制器
 type UploadHandler struct {
@@ -33,12 +40,12 @@ type UploadHandler struct {
 // @Success		200		{object}	response.Response{data=common_schema.CommonUploadFileResp}	"成功"
 // @Router			/api/admin/common/upload/file [post]
 func (uh *UploadHandler) UploadFile(c *gin.Context) {
-	var uReq common_schema.CommonUploadImageReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &uReq)) {
+	_, errs := request.BindBody[common_schema.CommonUploadImageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	file, err := util.VerifyUtil.VerifyFile(c, "file")
-	if response.IsFail(c, err) {
+	file, errs := request.BindFile(c, "file")
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	fileHash, err := common_service.UploadService.UploadFile(file)
@@ -73,11 +80,8 @@ func (uh *UploadHandler) UploadFile(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/admin/common/upload/checkInstant [post]
 func (uh *UploadHandler) CheckInstant(c *gin.Context) {
-	var req struct {
-		FileMd5  string `json:"file_md5" binding:"required"`
-		FileName string `json:"file_name" binding:"required"`
-	}
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[checkInstantReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	record, err := common_service.FileHashService.FindByMd5(req.FileMd5)

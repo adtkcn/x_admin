@@ -1,14 +1,12 @@
 package common_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/common_schema"
 	"x_admin/app/service/common_service"
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // AlbumHandler 相册控制器
@@ -26,12 +24,12 @@ type AlbumHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=common_schema.CommonAlbumListResp}}	"成功"
 // @Router			/api/admin/common/album/list [get]
 func (ah AlbumHandler) AlbumList(c *gin.Context) {
-	var page request.PageReq
-	var listReq common_schema.CommonAlbumListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[common_schema.CommonAlbumListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -48,8 +46,8 @@ func (ah AlbumHandler) AlbumList(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/album/rename [post]
 func (ah AlbumHandler) AlbumRename(c *gin.Context) {
-	var rnReq common_schema.CommonAlbumRenameReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &rnReq)) {
+	rnReq, errs := request.BindJSON[common_schema.CommonAlbumRenameReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, common_service.AlbumService.AlbumRename(rnReq.ID, rnReq.Name))
@@ -64,8 +62,8 @@ func (ah AlbumHandler) AlbumRename(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/album/move [post]
 func (ah AlbumHandler) AlbumMove(c *gin.Context) {
-	var mvReq common_schema.CommonAlbumMoveReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &mvReq)) {
+	mvReq, errs := request.BindJSON[common_schema.CommonAlbumMoveReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, common_service.AlbumService.AlbumMove(mvReq.Ids, mvReq.Cid))
@@ -79,8 +77,8 @@ func (ah AlbumHandler) AlbumMove(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/album/del [post]
 func (ah AlbumHandler) AlbumDel(c *gin.Context) {
-	var delReq common_schema.CommonAlbumDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[common_schema.CommonAlbumDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, common_service.AlbumService.AlbumDel(delReq.Ids))
@@ -94,8 +92,8 @@ func (ah AlbumHandler) AlbumDel(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=common_schema.CommonAlbumListResp}	"成功"
 // @Router			/api/admin/common/album/albumAddFromFile [post]
 func (ah AlbumHandler) AlbumAddFromFile(c *gin.Context) {
-	var req common_schema.CommonAlbumAddFromFileReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[common_schema.CommonAlbumAddFromFileReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
@@ -111,8 +109,8 @@ func (ah AlbumHandler) AlbumAddFromFile(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=[]common_schema.CommonCateListResp}	"成功"
 // @Router			/api/admin/common/album/cateList [get]
 func (ah AlbumHandler) CateList(c *gin.Context) {
-	var listReq common_schema.CommonCateListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[common_schema.CommonCateListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -128,8 +126,8 @@ func (ah AlbumHandler) CateList(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/common/album/cateAdd [post]
 func (ah AlbumHandler) CateAdd(c *gin.Context) {
-	var addReq common_schema.CommonCateAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[common_schema.CommonCateAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -146,8 +144,8 @@ func (ah AlbumHandler) CateAdd(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/album/cateRename [post]
 func (ah AlbumHandler) CateRename(c *gin.Context) {
-	var rnReq common_schema.CommonCateRenameReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &rnReq)) {
+	rnReq, errs := request.BindJSON[common_schema.CommonCateRenameReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, common_service.AlbumService.CateRename(rnReq.ID, rnReq.Name))
@@ -161,8 +159,8 @@ func (ah AlbumHandler) CateRename(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/common/album/cateDel [post]
 func (ah AlbumHandler) CateDel(c *gin.Context) {
-	var delReq common_schema.CommonCateDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[common_schema.CommonCateDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, common_service.AlbumService.CateDel(delReq.ID))

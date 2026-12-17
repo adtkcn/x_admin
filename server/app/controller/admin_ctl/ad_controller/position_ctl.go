@@ -1,12 +1,11 @@
 package ad_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/ad_schema"
 	"x_admin/app/service/ad_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // PositionHandler 广告位控制器
@@ -24,8 +23,8 @@ type PositionHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=ad_schema.PositionResp}}	"成功"
 // @Router			/api/admin/ad/position/list [get]
 func (h PositionHandler) List(c *gin.Context) {
-	var req ad_schema.PositionListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[ad_schema.PositionListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := ad_service.PositionService.List(req.PageReq, req)
@@ -51,8 +50,8 @@ func (h PositionHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=ad_schema.PositionResp}	"成功"
 // @Router			/api/admin/ad/position/detail [get]
 func (h PositionHandler) Detail(c *gin.Context) {
-	var req ad_schema.PositionDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[ad_schema.PositionDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := ad_service.PositionService.Detail(req.ID)
@@ -67,8 +66,8 @@ func (h PositionHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/ad/position/add [post]
 func (h PositionHandler) Add(c *gin.Context) {
-	var req ad_schema.PositionAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.PositionAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := ad_service.PositionService.Add(req)
@@ -83,8 +82,8 @@ func (h PositionHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response			"成功"
 // @Router			/api/admin/ad/position/edit [post]
 func (h PositionHandler) Edit(c *gin.Context) {
-	var req ad_schema.PositionEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.PositionEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.PositionService.Edit(req))
@@ -98,8 +97,8 @@ func (h PositionHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response			"成功"
 // @Router			/api/admin/ad/position/del [post]
 func (h PositionHandler) Del(c *gin.Context) {
-	var req ad_schema.PositionDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.PositionDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.PositionService.Del(req.ID))

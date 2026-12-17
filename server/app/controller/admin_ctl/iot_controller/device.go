@@ -1,14 +1,12 @@
 package iot_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
 	iot_pipeline "x_admin/app/service/iot_service/pipeline"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // DeviceHandler 设备控制器
@@ -30,12 +28,12 @@ type DeviceHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=iot_schema.DeviceResp}}	"成功"
 // @Router			/api/admin/iot/device/list [get]
 func (h DeviceHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var req iot_schema.DeviceListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := iot_service.DeviceService.List(page, req)
@@ -50,8 +48,8 @@ func (h DeviceHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=iot_schema.DeviceResp}	"成功"
 // @Router			/api/admin/iot/device/detail [get]
 func (h DeviceHandler) Detail(c *gin.Context) {
-	var req iot_schema.DeviceDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := iot_service.DeviceService.Detail(req.ID)
@@ -66,8 +64,8 @@ func (h DeviceHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/device/add [post]
 func (h DeviceHandler) Add(c *gin.Context) {
-	var req iot_schema.DeviceAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := iot_service.DeviceService.Add(req)
@@ -82,8 +80,8 @@ func (h DeviceHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response			"成功"
 // @Router			/api/admin/iot/device/edit [post]
 func (h DeviceHandler) Edit(c *gin.Context) {
-	var req iot_schema.DeviceEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.DeviceService.Edit(req))
@@ -97,8 +95,8 @@ func (h DeviceHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/admin/iot/device/del [post]
 func (h DeviceHandler) Del(c *gin.Context) {
-	var req iot_schema.DeviceDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	e := iot_service.DeviceService.Del(req.ID)
@@ -121,8 +119,8 @@ func (h DeviceHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=iot_schema.DeviceStateResp}	"成功"
 // @Router			/api/admin/iot/device/state [get]
 func (h DeviceHandler) State(c *gin.Context) {
-	var req iot_schema.DeviceStateReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceStateReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	detail, err := iot_service.DeviceService.Detail(req.ID)
@@ -156,8 +154,8 @@ func (h DeviceHandler) State(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=[]iot_schema.DeviceDataResp}	"成功"
 // @Router			/api/admin/iot/device/data [get]
 func (h DeviceHandler) Data(c *gin.Context) {
-	var req iot_schema.DeviceDataReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceDataReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if _, err := iot_service.DeviceService.Detail(req.ID); response.IsFail(c, err) {
@@ -174,8 +172,8 @@ func (h DeviceHandler) Data(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=[]iot_schema.DeviceMapItem}	"成功"
 // @Router			/api/admin/iot/device/map [get]
 func (h DeviceHandler) Map(c *gin.Context) {
-	var req iot_schema.DeviceMapReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceMapReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := iot_service.DeviceService.MapList(req.SpaceIds)

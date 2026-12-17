@@ -3,8 +3,8 @@ package setting_controller
 import (
 	"x_admin/app/schema/setting_schema"
 	"x_admin/app/service/setting_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 
 	"github.com/gin-gonic/gin"
 )
@@ -31,8 +31,8 @@ func (ch CopyrightHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response							"成功"
 // @Router			/api/admin/setting/copyright/save [post]
 func (ch CopyrightHandler) Save(c *gin.Context) {
-	var cReqs []setting_schema.SettingCopyrightItemReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSONArray(c, &cReqs)) {
+	cReqs, errs := request.BindJSONArray[setting_schema.SettingCopyrightItemReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.CopyrightService.Save(cReqs))

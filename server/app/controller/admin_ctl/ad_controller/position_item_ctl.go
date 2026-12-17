@@ -1,12 +1,11 @@
 package ad_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/ad_schema"
 	"x_admin/app/service/ad_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // ItemHandler 广告素材控制器（广告位子表）
@@ -24,8 +23,8 @@ type ItemHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=ad_schema.ItemResp}}	"成功"
 // @Router			/api/admin/ad/position/item/list [get]
 func (h ItemHandler) List(c *gin.Context) {
-	var req ad_schema.ItemListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[ad_schema.ItemListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := ad_service.ItemService.List(req.PageReq, req)
@@ -40,8 +39,8 @@ func (h ItemHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=ad_schema.ItemResp}	"成功"
 // @Router			/api/admin/ad/position/item/detail [get]
 func (h ItemHandler) Detail(c *gin.Context) {
-	var req ad_schema.ItemDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[ad_schema.ItemDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := ad_service.ItemService.Detail(req.ID)
@@ -56,8 +55,8 @@ func (h ItemHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/ad/position/item/add [post]
 func (h ItemHandler) Add(c *gin.Context) {
-	var req ad_schema.ItemAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := ad_service.ItemService.Add(req)
@@ -72,8 +71,8 @@ func (h ItemHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/admin/ad/position/item/edit [post]
 func (h ItemHandler) Edit(c *gin.Context) {
-	var req ad_schema.ItemEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.ItemService.Edit(req))
@@ -87,8 +86,8 @@ func (h ItemHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/admin/ad/position/item/del [post]
 func (h ItemHandler) Del(c *gin.Context) {
-	var req ad_schema.ItemDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.ItemService.Del(req.ID))
@@ -102,8 +101,8 @@ func (h ItemHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/admin/ad/position/item/sort [post]
 func (h ItemHandler) Sort(c *gin.Context) {
-	var req ad_schema.ItemSortReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemSortReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.ItemService.Sort(req.Ids))

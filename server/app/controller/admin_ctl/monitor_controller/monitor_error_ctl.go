@@ -11,7 +11,6 @@ import (
 	"x_admin/app/service/monitor_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 	"x_admin/util/img_util"
 	"x_admin/util/parse"
@@ -43,12 +42,12 @@ type MonitorErrorHandler struct {
 // @Success	200					{object}	response.Response{ data=response.PageResp{ lists=[]MonitorErrorResp}}	"成功"
 // @Router		/api/admin/monitor_error/list [get]
 func (hd *MonitorErrorHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq MonitorErrorListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorErrorListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorErrorService.List(page, listReq)
@@ -69,8 +68,8 @@ func (hd *MonitorErrorHandler) List(c *gin.Context) {
 // @Success	200					{object}	response.Response{ data=[]MonitorErrorResp}	"成功"
 // @Router		/api/admin/monitor_error/list_all [get]
 func (hd *MonitorErrorHandler) ListAll(c *gin.Context) {
-	var listReq MonitorErrorListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorErrorListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorErrorService.ListAll(listReq)
@@ -85,8 +84,8 @@ func (hd *MonitorErrorHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response{ data=MonitorErrorResp}	"成功"
 // @Router		/api/admin/monitor_error/detail [get]
 func (hd *MonitorErrorHandler) Detail(c *gin.Context) {
-	var detailReq MonitorErrorDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[MonitorErrorDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do("MonitorError:Detail:"+detailReq.Id, func() (any, error) {
@@ -155,8 +154,8 @@ func (hd *MonitorErrorHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_error/del [post]
 func (hd *MonitorErrorHandler) Del(c *gin.Context) {
-	var delReq MonitorErrorDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[MonitorErrorDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, monitor_service.MonitorErrorService.Del(delReq.Id))
@@ -171,8 +170,8 @@ func (hd *MonitorErrorHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_error/del_batch [post]
 func (hd *MonitorErrorHandler) DelBatch(c *gin.Context) {
-	var delReq MonitorErrorDelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[MonitorErrorDelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -198,8 +197,8 @@ func (hd *MonitorErrorHandler) DelBatch(c *gin.Context) {
 // @Param		create_time_end		query	string	false	"结束创建时间"
 // @Router		/api/admin/monitor_error/export_file [get]
 func (hd *MonitorErrorHandler) ExportFile(c *gin.Context) {
-	var listReq MonitorErrorListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorErrorListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorErrorService.ExportFile(listReq)

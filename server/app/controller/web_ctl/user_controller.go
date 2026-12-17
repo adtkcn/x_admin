@@ -2,13 +2,12 @@ package web_ctl
 
 import (
 	"errors"
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/user_schema"
 	"x_admin/app/service/user_service"
 	"x_admin/config"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // UserController 用户控制器
@@ -24,8 +23,8 @@ type UserController struct{}
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/user/register [post]
 func (h UserController) Register(c *gin.Context) {
-	var req user_schema.RegisterReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.RegisterReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.Register(&req)
@@ -40,8 +39,8 @@ func (h UserController) Register(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=user_schema.LoginResp}	"成功"
 // @Router			/api/user/login [post]
 func (h UserController) Login(c *gin.Context) {
-	var req user_schema.LoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.LoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.UserService.Login(c, &req)
@@ -57,8 +56,8 @@ func (h UserController) Login(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=user_schema.LoginResp}	"成功"
 // @Router			/api/user/phoneLogin [post]
 func (h UserController) PhoneLogin(c *gin.Context) {
-	var req user_schema.PhoneLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.PhoneLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.UserService.PhoneLogin(c, &req)
@@ -74,8 +73,8 @@ func (h UserController) PhoneLogin(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=user_schema.LoginResp}	"成功"
 // @Router			/api/user/phoneCodeLogin [post]
 func (h UserController) PhoneCodeLogin(c *gin.Context) {
-	var req user_schema.PhoneCodeLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.PhoneCodeLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.UserService.PhoneCodeLogin(c, &req)
@@ -89,8 +88,8 @@ func (h UserController) PhoneCodeLogin(c *gin.Context) {
 // @Success		200				{object}	response.Response{data=user_schema.LoginResp}	"成功"
 // @Router			/api/user/refresh [post]
 func (h UserController) RefreshToken(c *gin.Context) {
-	var req user_schema.RefreshTokenReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.RefreshTokenReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.UserService.RefreshToken(&req)
@@ -118,8 +117,8 @@ func (h UserController) GetUserInfo(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/info [post]
 func (h UserController) UpdateUserInfo(c *gin.Context) {
-	var req user_schema.UpdateUserReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.UpdateUserReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)
@@ -135,8 +134,8 @@ func (h UserController) UpdateUserInfo(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/user/sendCode [post]
 func (h UserController) SendEmailCode(c *gin.Context) {
-	var req user_schema.SendCodeReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.SendCodeReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.SendEmailCode(&req)
@@ -151,8 +150,8 @@ func (h UserController) SendEmailCode(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/user/sendSmsCode [post]
 func (h UserController) SendSmsCode(c *gin.Context) {
-	var req user_schema.SendSmsCodeReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.SendSmsCodeReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.SendSmsCode(&req)
@@ -168,8 +167,8 @@ func (h UserController) SendSmsCode(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/user/resetPassword [post]
 func (h UserController) ResetPassword(c *gin.Context) {
-	var req user_schema.ResetPasswordReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.ResetPasswordReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.ResetPassword(&req)
@@ -185,8 +184,8 @@ func (h UserController) ResetPassword(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/user/resetPhonePassword [post]
 func (h UserController) ResetPhonePassword(c *gin.Context) {
-	var req user_schema.ResetPhonePasswordReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.ResetPhonePasswordReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.ResetPhonePassword(&req)
@@ -212,8 +211,8 @@ func (h UserController) ChangePassword(c *gin.Context) {
 	if !ok {
 		return
 	}
-	var req user_schema.ChangePasswordReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.ChangePasswordReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.ChangePassword(userId, req.OldPassword, req.NewPassword)

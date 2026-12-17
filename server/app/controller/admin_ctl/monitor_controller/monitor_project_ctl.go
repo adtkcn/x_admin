@@ -8,7 +8,6 @@ import (
 	"x_admin/app/service/monitor_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 
 	"github.com/gin-gonic/gin"
@@ -36,12 +35,12 @@ type MonitorProjectHandler struct {
 // @Success	200					{object}	response.Response{ data=response.PageResp{ lists=[]MonitorProjectResp}}	"成功"
 // @Router		/api/admin/monitor_project/list [get]
 func (hd *MonitorProjectHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq MonitorProjectListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorProjectListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorProjectService.List(page, listReq)
@@ -62,8 +61,8 @@ func (hd *MonitorProjectHandler) List(c *gin.Context) {
 // @Success	200					{object}	response.Response{ data=[]MonitorProjectResp}	"成功"
 // @Router		/api/admin/monitor_project/list_all [get]
 func (hd *MonitorProjectHandler) ListAll(c *gin.Context) {
-	var listReq MonitorProjectListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorProjectListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorProjectService.ListAll(listReq)
@@ -78,8 +77,8 @@ func (hd *MonitorProjectHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response{ data=MonitorProjectResp}	"成功"
 // @Router		/api/admin/monitor_project/detail [get]
 func (hd *MonitorProjectHandler) Detail(c *gin.Context) {
-	var detailReq MonitorProjectDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[MonitorProjectDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do("MonitorProject:Detail:"+detailReq.Id, func() (any, error) {
@@ -98,8 +97,8 @@ func (hd *MonitorProjectHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/monitor_project/add [post]
 func (hd *MonitorProjectHandler) Add(c *gin.Context) {
-	var addReq MonitorProjectAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[MonitorProjectAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := monitor_service.MonitorProjectService.Add(addReq)
@@ -114,8 +113,8 @@ func (hd *MonitorProjectHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response		"成功"
 // @Router		/api/admin/monitor_project/edit [post]
 func (hd *MonitorProjectHandler) Edit(c *gin.Context) {
-	var editReq MonitorProjectEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[MonitorProjectEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, editReq.Id, monitor_service.MonitorProjectService.Edit(editReq))
@@ -129,8 +128,8 @@ func (hd *MonitorProjectHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_project/del [post]
 func (hd *MonitorProjectHandler) Del(c *gin.Context) {
-	var delReq MonitorProjectDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[MonitorProjectDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, monitor_service.MonitorProjectService.Del(delReq.Id))
@@ -145,8 +144,8 @@ func (hd *MonitorProjectHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_project/del_batch [post]
 func (hd *MonitorProjectHandler) DelBatch(c *gin.Context) {
-	var delReq MonitorProjectDelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[MonitorProjectDelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -172,8 +171,8 @@ func (hd *MonitorProjectHandler) DelBatch(c *gin.Context) {
 // @Param		update_time_end		query	string	false	"结束更新时间"
 // @Router		/api/admin/monitor_project/export_file [get]
 func (hd *MonitorProjectHandler) ExportFile(c *gin.Context) {
-	var listReq MonitorProjectListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[MonitorProjectListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorProjectService.ExportFile(listReq)

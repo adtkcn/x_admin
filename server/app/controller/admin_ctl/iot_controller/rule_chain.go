@@ -1,13 +1,11 @@
 package iot_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // RuleChainHandler 可视化规则链控制器
@@ -24,12 +22,12 @@ type RuleChainHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=iot_schema.RuleChainResp}}	"成功"
 // @Router			/api/admin/iot/ruleChain/list [get]
 func (h RuleChainHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var req iot_schema.RuleChainListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.RuleChainListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := iot_service.RuleChainService.List(page, req)
@@ -55,8 +53,8 @@ func (h RuleChainHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=iot_schema.RuleChainResp}	"成功"
 // @Router			/api/admin/iot/ruleChain/detail [get]
 func (h RuleChainHandler) Detail(c *gin.Context) {
-	var req iot_schema.RuleChainDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.RuleChainDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := iot_service.RuleChainService.Detail(req.ID)
@@ -71,8 +69,8 @@ func (h RuleChainHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/ruleChain/add [post]
 func (h RuleChainHandler) Add(c *gin.Context) {
-	var req iot_schema.RuleChainAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.RuleChainAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := iot_service.RuleChainService.Add(req)
@@ -87,8 +85,8 @@ func (h RuleChainHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response			"成功"
 // @Router			/api/admin/iot/ruleChain/edit [post]
 func (h RuleChainHandler) Edit(c *gin.Context) {
-	var req iot_schema.RuleChainEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.RuleChainEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.RuleChainService.Edit(req))
@@ -102,8 +100,8 @@ func (h RuleChainHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response			"成功"
 // @Router			/api/admin/iot/ruleChain/del [post]
 func (h RuleChainHandler) Del(c *gin.Context) {
-	var req iot_schema.RuleChainDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.RuleChainDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.RuleChainService.Del(req.ID))

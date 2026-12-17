@@ -1,12 +1,11 @@
 package iot_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // ProductCategoryHandler 产品分类控制器
@@ -31,8 +30,8 @@ func (h ProductCategoryHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=iot_schema.ProductCategoryResp}	"成功"
 // @Router			/api/admin/iot/productCategory/detail [get]
 func (h ProductCategoryHandler) Detail(c *gin.Context) {
-	var req iot_schema.ProductCategoryDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.ProductCategoryDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := iot_service.ProductCategoryService.Detail(req.ID)
@@ -47,8 +46,8 @@ func (h ProductCategoryHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/iot/productCategory/add [post]
 func (h ProductCategoryHandler) Add(c *gin.Context) {
-	var req iot_schema.ProductCategoryAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.ProductCategoryAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := iot_service.ProductCategoryService.Add(req)
@@ -63,8 +62,8 @@ func (h ProductCategoryHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/iot/productCategory/edit [post]
 func (h ProductCategoryHandler) Edit(c *gin.Context) {
-	var req iot_schema.ProductCategoryEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.ProductCategoryEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.ProductCategoryService.Edit(req))
@@ -78,8 +77,8 @@ func (h ProductCategoryHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/iot/productCategory/del [post]
 func (h ProductCategoryHandler) Del(c *gin.Context) {
-	var req iot_schema.ProductCategoryDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.ProductCategoryDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.ProductCategoryService.Del(req.ID))
@@ -93,8 +92,8 @@ func (h ProductCategoryHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/iot/productCategory/sort [post]
 func (h ProductCategoryHandler) Sort(c *gin.Context) {
-	var req iot_schema.ProductCategorySortReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.ProductCategorySortReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.ProductCategoryService.Sort(req.Ids))

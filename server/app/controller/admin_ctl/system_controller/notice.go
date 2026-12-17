@@ -1,14 +1,12 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/notice_service"
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // NoticeHandler 通知控制器
@@ -25,12 +23,12 @@ type NoticeHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemNoticeResp}}	"成功"
 // @Router			/api/admin/system/notice/list [get]
 func (h NoticeHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq system_schema.SystemNoticeListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemNoticeListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
@@ -59,8 +57,8 @@ func (h NoticeHandler) UnreadCount(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/notice/read [post]
 func (h NoticeHandler) Read(c *gin.Context) {
-	var req system_schema.SystemNoticeReadReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemNoticeReadReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
@@ -88,8 +86,8 @@ func (h NoticeHandler) ReadAll(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/notice/del [post]
 func (h NoticeHandler) Del(c *gin.Context) {
-	var req system_schema.SystemNoticeDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemNoticeDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	adminId := config.AdminConfig.GetAdminId(c)
@@ -117,8 +115,8 @@ func (h NoticeHandler) GetSetting(c *gin.Context) {
 // @Success		200			{object}	response.Response							"成功"
 // @Router			/api/admin/system/notice/setting/save [post]
 func (h NoticeHandler) SaveSetting(c *gin.Context) {
-	var req system_schema.SystemNoticeSettingSaveReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemNoticeSettingSaveReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	adminId := config.AdminConfig.GetAdminId(c)

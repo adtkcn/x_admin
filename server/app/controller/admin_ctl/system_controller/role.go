@@ -1,13 +1,11 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/system_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // RoleHandler 角色控制器
@@ -33,8 +31,8 @@ func (rh RoleHandler) All(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemAuthRoleResp}}	"成功"
 // @Router			/api/admin/system/role/list [get]
 func (rh RoleHandler) List(c *gin.Context) {
-	var page request.PageReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := system_service.RoleService.List(page)
@@ -49,8 +47,8 @@ func (rh RoleHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=system_schema.SystemAuthRoleResp}	"成功"
 // @Router			/api/admin/system/role/detail [get]
 func (rh RoleHandler) Detail(c *gin.Context) {
-	var detailReq system_schema.SystemAuthRoleDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[system_schema.SystemAuthRoleDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.RoleService.Detail(detailReq.ID)
@@ -65,8 +63,8 @@ func (rh RoleHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/role/add [post]
 func (rh RoleHandler) Add(c *gin.Context) {
-	var addReq system_schema.SystemAuthRoleAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[system_schema.SystemAuthRoleAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := system_service.RoleService.Add(addReq)
@@ -81,8 +79,8 @@ func (rh RoleHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/role/edit [post]
 func (rh RoleHandler) Edit(c *gin.Context) {
-	var editReq system_schema.SystemAuthRoleEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[system_schema.SystemAuthRoleEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, system_service.RoleService.Edit(editReq))
@@ -96,8 +94,8 @@ func (rh RoleHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/role/del [post]
 func (rh RoleHandler) Del(c *gin.Context) {
-	var delReq system_schema.SystemAuthRoleDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[system_schema.SystemAuthRoleDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, system_service.RoleService.Del(delReq.ID))

@@ -1,13 +1,11 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/system_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // PostHandler 岗位控制器
@@ -36,12 +34,12 @@ func (ph PostHandler) All(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemAuthPostResp}}	"成功"
 // @Router			/api/admin/system/post/list [get]
 func (ph PostHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq system_schema.SystemAuthPostListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemAuthPostListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := system_service.PostService.List(page, listReq)
@@ -56,8 +54,8 @@ func (ph PostHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=system_schema.SystemAuthPostResp}	"成功"
 // @Router			/api/admin/system/post/detail [get]
 func (ph PostHandler) Detail(c *gin.Context) {
-	var detailReq system_schema.SystemAuthPostDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[system_schema.SystemAuthPostDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.PostService.Detail(detailReq.ID)
@@ -72,8 +70,8 @@ func (ph PostHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/post/add [post]
 func (ph PostHandler) Add(c *gin.Context) {
-	var addReq system_schema.SystemAuthPostAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
+	addReq, errs := request.BindBody[system_schema.SystemAuthPostAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := system_service.PostService.Add(addReq)
@@ -88,8 +86,8 @@ func (ph PostHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/post/edit [post]
 func (ph PostHandler) Edit(c *gin.Context) {
-	var editReq system_schema.SystemAuthPostEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
+	editReq, errs := request.BindBody[system_schema.SystemAuthPostEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, system_service.PostService.Edit(editReq))
@@ -103,8 +101,8 @@ func (ph PostHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/post/del [post]
 func (ph PostHandler) Del(c *gin.Context) {
-	var delReq system_schema.SystemAuthPostDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[system_schema.SystemAuthPostDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, system_service.PostService.Del(delReq.ID))

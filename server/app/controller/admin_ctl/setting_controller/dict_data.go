@@ -1,12 +1,11 @@
 package setting_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/setting_schema"
 	"x_admin/app/service/setting_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // DictDataHandler 字典数据控制器
@@ -23,8 +22,8 @@ type DictDataHandler struct{}
 // @Success		200			{object}	response.Response{data=[]setting_schema.SettingDictDataResp}	"成功"
 // @Router			/api/admin/setting/dictData/all [get]
 func (ddh DictDataHandler) All(c *gin.Context) {
-	var allReq setting_schema.SettingDictDataListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &allReq)) {
+	allReq, errs := request.BindQuery[setting_schema.SettingDictDataListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := setting_service.DictDataService.All(allReq)
@@ -39,8 +38,8 @@ func (ddh DictDataHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=setting_schema.SettingDictDataResp}	"成功"
 // @Router			/api/admin/setting/dictData/detail [get]
 func (ddh DictDataHandler) Detail(c *gin.Context) {
-	var detailReq setting_schema.SettingDictDataDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[setting_schema.SettingDictDataDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := setting_service.DictDataService.Detail(detailReq.ID)
@@ -55,8 +54,8 @@ func (ddh DictDataHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}			"成功"
 // @Router			/api/admin/setting/dictData/add [post]
 func (ddh DictDataHandler) Add(c *gin.Context) {
-	var addReq setting_schema.SettingDictDataAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[setting_schema.SettingDictDataAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := setting_service.DictDataService.Add(addReq)
@@ -71,8 +70,8 @@ func (ddh DictDataHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/setting/dictData/edit [post]
 func (ddh DictDataHandler) Edit(c *gin.Context) {
-	var editReq setting_schema.SettingDictDataEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[setting_schema.SettingDictDataEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.DictDataService.Edit(editReq))
@@ -86,8 +85,8 @@ func (ddh DictDataHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/setting/dictData/del [post]
 func (ddh DictDataHandler) Del(c *gin.Context) {
-	var delReq setting_schema.SettingDictDataDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[setting_schema.SettingDictDataDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.DictDataService.Del(delReq))

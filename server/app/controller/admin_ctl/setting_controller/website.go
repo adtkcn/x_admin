@@ -1,12 +1,11 @@
 package setting_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/setting_schema"
 	"x_admin/app/service/setting_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // WebsiteHandler 网站设置控制器
@@ -34,8 +33,8 @@ func (wh WebsiteHandler) Detail(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/admin/setting/website/save [post]
 func (wh WebsiteHandler) Save(c *gin.Context) {
-	var wsReq setting_schema.SettingWebsiteReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &wsReq)) {
+	wsReq, errs := request.BindJSON[setting_schema.SettingWebsiteReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.WebsiteService.Save(wsReq))

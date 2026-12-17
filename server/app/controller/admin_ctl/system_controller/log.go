@@ -1,13 +1,11 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/system_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // LogHandler 日志控制器
@@ -30,12 +28,12 @@ type LogHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemLogOperateResp}}	"成功"
 // @Router			/api/admin/system/log/operate [get]
 func (lh LogHandler) Operate(c *gin.Context) {
-	var page request.PageReq
-	var logReq system_schema.SystemLogOperateReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &logReq)) {
+	logReq, errs := request.BindQuery[system_schema.SystemLogOperateReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := system_service.LogsService.OperateLog(page, logReq)
@@ -55,12 +53,12 @@ func (lh LogHandler) Operate(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemLogLoginResp}}	"成功"
 // @Router			/api/admin/system/log/login [get]
 func (lh LogHandler) Login(c *gin.Context) {
-	var page request.PageReq
-	var logReq system_schema.SystemLogLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &logReq)) {
+	logReq, errs := request.BindQuery[system_schema.SystemLogLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := system_service.LogsService.LoginLog(page, logReq)

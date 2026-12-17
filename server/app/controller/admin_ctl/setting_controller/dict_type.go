@@ -1,13 +1,11 @@
 package setting_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/setting_schema"
 	"x_admin/app/service/setting_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // DictTypeHandler 字典类型控制器
@@ -36,12 +34,12 @@ func (dth DictTypeHandler) All(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=setting_schema.SettingDictTypeResp}}	"成功"
 // @Router			/api/admin/setting/dict_type/list [get]
 func (dth DictTypeHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq setting_schema.SettingDictTypeListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[setting_schema.SettingDictTypeListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := setting_service.DictTypeService.List(page, listReq)
@@ -56,8 +54,8 @@ func (dth DictTypeHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=setting_schema.SettingDictTypeResp}	"成功"
 // @Router			/api/admin/setting/dict_type/detail [get]
 func (dth DictTypeHandler) Detail(c *gin.Context) {
-	var detailReq setting_schema.SettingDictTypeDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[setting_schema.SettingDictTypeDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := setting_service.DictTypeService.Detail(detailReq.ID)
@@ -72,8 +70,8 @@ func (dth DictTypeHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}			"成功"
 // @Router			/api/admin/setting/dict_type/add [post]
 func (dth DictTypeHandler) Add(c *gin.Context) {
-	var addReq setting_schema.SettingDictTypeAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[setting_schema.SettingDictTypeAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := setting_service.DictTypeService.Add(addReq)
@@ -88,8 +86,8 @@ func (dth DictTypeHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/setting/dict_type/edit [post]
 func (dth DictTypeHandler) Edit(c *gin.Context) {
-	var editReq setting_schema.SettingDictTypeEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[setting_schema.SettingDictTypeEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.DictTypeService.Edit(editReq))
@@ -103,8 +101,8 @@ func (dth DictTypeHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/setting/dict_type/del [post]
 func (dth DictTypeHandler) Del(c *gin.Context) {
-	var delReq setting_schema.SettingDictTypeDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[setting_schema.SettingDictTypeDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, setting_service.DictTypeService.Del(delReq))

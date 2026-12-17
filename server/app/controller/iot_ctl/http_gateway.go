@@ -2,6 +2,7 @@ package iot_ctl
 
 import (
 	"errors"
+	"github.com/gin-gonic/gin"
 	"strconv"
 	"time"
 	"x_admin/app/middleware"
@@ -9,10 +10,8 @@ import (
 	"x_admin/app/schema/queue_schema"
 	"x_admin/config"
 	"x_admin/core"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // HttpGateway 设备侧 HTTP 接入适配器（iot.md 第一层：接入层）：
@@ -37,8 +36,8 @@ type httpGateway struct{}
 //	@Success		200				{object}	response.Response{}				"成功"
 //	@Router			/api/iot/telemetry [post]
 func (g httpGateway) Telemetry(c *gin.Context) {
-	var req iot_schema.DeviceTelemetryReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceTelemetryReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	info, ok := middleware.DeviceFromCtx(c)
@@ -68,9 +67,8 @@ func (g httpGateway) Telemetry(c *gin.Context) {
 //	@Success		200				{object}	response.Response{}				"成功"
 //	@Router			/api/iot/heartbeat [post]
 func (g httpGateway) Heartbeat(c *gin.Context) {
-	var req iot_schema.DeviceHeartbeatReq
 	// 心跳允许空 body，解析失败不阻断
-	_ = c.ShouldBindJSON(&req)
+	req, _ := request.BindBody[iot_schema.DeviceHeartbeatReq](c)
 	info, ok := middleware.DeviceFromCtx(c)
 	if !ok {
 		response.SendFail(c, response.TokenEmpty.SetMessage("设备凭证上下文缺失!"))

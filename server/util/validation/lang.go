@@ -37,3 +37,14 @@ func ValidMsg(errs validator.ValidationErrors) string {
 	sort.Strings(msgs)
 	return strings.Join(msgs, "; ")
 }
+
+func ValidMessages(errs validator.ValidationErrors) []string {
+	// map[string]string
+	translated := errs.Translate(trans)
+	msgs := make([]string, 0, len(translated))
+	for k, v := range translated {
+		msgs = append(msgs, k+":"+v)
+	}
+	sort.Strings(msgs)
+	return msgs
+}

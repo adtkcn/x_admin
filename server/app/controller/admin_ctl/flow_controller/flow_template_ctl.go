@@ -1,13 +1,11 @@
 package flow_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	. "x_admin/app/schema/flow_schema"
 	"x_admin/app/service/flow_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 type FlowTemplateHandler struct {
@@ -28,12 +26,12 @@ type FlowTemplateHandler struct {
 // @Success	200						{object}	response.Response{data=response.PageResp{lists=[]FlowTemplateResp}}	"成功"
 // @Router		/api/admin/flow/flow_template/list [get]
 func (hd FlowTemplateHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq FlowTemplateListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[FlowTemplateListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := flow_service.TemplateService.List(page, listReq)
@@ -56,8 +54,8 @@ func (hd FlowTemplateHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	FlowTemplateResp	"成功"
 // @Router		/api/admin/flow/flow_template/detail [get]
 func (hd FlowTemplateHandler) Detail(c *gin.Context) {
-	var detailReq FlowTemplateDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[FlowTemplateDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := flow_service.TemplateService.Detail(detailReq.Id)
@@ -72,8 +70,8 @@ func (hd FlowTemplateHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_template/add [post]
 func (hd FlowTemplateHandler) Add(c *gin.Context) {
-	var addReq FlowTemplateAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
+	addReq, errs := request.BindBody[FlowTemplateAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := flow_service.TemplateService.Add(addReq)
@@ -88,8 +86,8 @@ func (hd FlowTemplateHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_template/edit [post]
 func (hd FlowTemplateHandler) Edit(c *gin.Context) {
-	var editReq FlowTemplateEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
+	editReq, errs := request.BindBody[FlowTemplateEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.TemplateService.Edit(editReq))
@@ -103,8 +101,8 @@ func (hd FlowTemplateHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_template/del [post]
 func (hd FlowTemplateHandler) Del(c *gin.Context) {
-	var delReq FlowTemplateDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[FlowTemplateDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.TemplateService.Del(delReq.Id))

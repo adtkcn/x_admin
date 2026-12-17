@@ -1,14 +1,12 @@
 package iot_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
 	iot_pipeline "x_admin/app/service/iot_service/pipeline"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // AlertHandler 告警历史控制器（数据由处理层告警状态机自动写入，管理端只读/清理）
@@ -31,12 +29,12 @@ type AlertHandler struct{}
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=iot_schema.AlertResp}}	"成功"
 // @Router			/api/admin/iot/alert/list [get]
 func (h AlertHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var req iot_schema.AlertListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.AlertListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := iot_service.AlertService.List(page, req)
@@ -51,8 +49,8 @@ func (h AlertHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/admin/iot/alert/del [post]
 func (h AlertHandler) Del(c *gin.Context) {
-	var req iot_schema.AlertDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.AlertDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	deviceIds, e := iot_service.AlertService.Del(req.IDs)

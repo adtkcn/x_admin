@@ -1,12 +1,11 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/system_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // DeptHandler 部门控制器
@@ -32,8 +31,8 @@ func (dh DeptHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=[]system_schema.SystemAuthDeptResp}	"成功"
 // @Router			/api/admin/system/dept/list [get]
 func (dh DeptHandler) List(c *gin.Context) {
-	var listReq system_schema.SystemAuthDeptListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemAuthDeptListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.DeptService.List(listReq)
@@ -48,8 +47,8 @@ func (dh DeptHandler) List(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=system_schema.SystemAuthDeptResp}	"成功"
 // @Router			/api/admin/system/dept/detail [get]
 func (dh DeptHandler) Detail(c *gin.Context) {
-	var detailReq system_schema.SystemAuthDeptDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[system_schema.SystemAuthDeptDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.DeptService.Detail(detailReq.ID)
@@ -64,8 +63,8 @@ func (dh DeptHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/dept/add [post]
 func (dh DeptHandler) Add(c *gin.Context) {
-	var addReq system_schema.SystemAuthDeptAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
+	addReq, errs := request.BindBody[system_schema.SystemAuthDeptAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, err := system_service.DeptService.Add(addReq)
@@ -80,8 +79,8 @@ func (dh DeptHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response					"成功"
 // @Router			/api/admin/system/dept/edit [post]
 func (dh DeptHandler) Edit(c *gin.Context) {
-	var editReq system_schema.SystemAuthDeptEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
+	editReq, errs := request.BindBody[system_schema.SystemAuthDeptEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.DeptService.Edit(editReq)
@@ -96,8 +95,8 @@ func (dh DeptHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/dept/del [post]
 func (dh DeptHandler) Del(c *gin.Context) {
-	var delReq system_schema.SystemAuthDeptDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[system_schema.SystemAuthDeptDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.DeptService.Del(delReq.ID)
@@ -112,8 +111,8 @@ func (dh DeptHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/dept/sort [post]
 func (dh DeptHandler) Sort(c *gin.Context) {
-	var sortReq system_schema.SystemAuthDeptSortReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &sortReq)) {
+	sortReq, errs := request.BindBody[system_schema.SystemAuthDeptSortReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.DeptService.Sort(sortReq.Ids)

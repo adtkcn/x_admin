@@ -1,14 +1,13 @@
 package system_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/common_schema"
 	"x_admin/app/schema/system_schema"
 	"x_admin/app/service/common_service"
 	"x_admin/app/service/system_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // LoginHandler 登录控制器
@@ -25,8 +24,8 @@ type LoginHandler struct{}
 // @Success		200			{object}	response.Response{data=system_schema.SystemLoginResp}	"成功"
 // @Router			/api/admin/system/login [post]
 func (lh LoginHandler) Login(c *gin.Context) {
-	var params common_schema.ClientParams
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &params)) {
+	params, errs := request.BindJSON[common_schema.ClientParams](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := common_service.CaptchaVerify(params)
@@ -35,8 +34,8 @@ func (lh LoginHandler) Login(c *gin.Context) {
 		return
 	}
 
-	var loginReq system_schema.SystemLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &loginReq)) {
+	loginReq, errs := request.BindJSON[system_schema.SystemLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.LoginService.Login(c, &loginReq)
@@ -63,8 +62,8 @@ func (lh LoginHandler) Logout(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/admin/system/forgot-pwd/send-code [post]
 func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
-	var params common_schema.ClientParams
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &params)) {
+	params, errs := request.BindJSON[common_schema.ClientParams](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if err := common_service.CaptchaVerify(params); err != nil {
@@ -72,8 +71,8 @@ func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
 		return
 	}
 
-	var req system_schema.SystemForgotPwdSendCodeReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemForgotPwdSendCodeReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.ForgetPwdService.SendResetCode(&req)
@@ -89,8 +88,8 @@ func (lh LoginHandler) ForgotPwdSendCode(c *gin.Context) {
 // @Success		200			{object}	response.Response	"成功"
 // @Router			/api/admin/system/forgot-pwd/reset [post]
 func (lh LoginHandler) ForgotPwdReset(c *gin.Context) {
-	var req system_schema.SystemForgotPwdResetReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemForgotPwdResetReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.ForgetPwdService.ResetPassword(&req)

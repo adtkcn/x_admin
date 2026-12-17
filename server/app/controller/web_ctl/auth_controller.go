@@ -1,13 +1,12 @@
 package web_ctl
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/user_schema"
 	"x_admin/app/service/user_service"
 	"x_admin/config"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // AuthController 认证绑定控制器
@@ -23,8 +22,8 @@ type AuthController struct{}
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/bindPhone [post]
 func (h AuthController) BindPhone(c *gin.Context) {
-	var req user_schema.BindPhoneReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.BindPhoneReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)
@@ -41,8 +40,8 @@ func (h AuthController) BindPhone(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/unbindPhone [post]
 func (h AuthController) UnbindPhone(c *gin.Context) {
-	var req user_schema.UnbindPhoneReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.UnbindPhoneReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)
@@ -71,8 +70,8 @@ func (h AuthController) GetUserAuthList(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=user_schema.LoginResp}	"成功(isNew=true表示新注册用户)"
 // @Router			/api/user/wechatMiniLogin [post]
 func (h AuthController) WechatMiniLogin(c *gin.Context) {
-	var req user_schema.WechatMiniLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.WechatMiniLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.WechatService.MiniLogin(c, &req)
@@ -87,8 +86,8 @@ func (h AuthController) WechatMiniLogin(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/bindWechatMini [post]
 func (h AuthController) BindWechatMini(c *gin.Context) {
-	var req user_schema.WechatBindReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.WechatBindReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)
@@ -105,8 +104,8 @@ func (h AuthController) BindWechatMini(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=user_schema.LoginResp}	"成功(isNew=true表示新注册用户)"
 // @Router			/api/user/wechatMpLogin [post]
 func (h AuthController) WechatMpLogin(c *gin.Context) {
-	var req user_schema.WechatMpLoginReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.WechatMpLoginReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	resp, err := user_service.WechatService.MpLogin(c, &req)
@@ -121,8 +120,8 @@ func (h AuthController) WechatMpLogin(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/bindWechatMp [post]
 func (h AuthController) BindWechatMp(c *gin.Context) {
-	var req user_schema.WechatBindReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.WechatBindReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)
@@ -140,8 +139,8 @@ func (h AuthController) BindWechatMp(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/user/unbindWechat [post]
 func (h AuthController) UnbindWechat(c *gin.Context) {
-	var req user_schema.WechatUnbindReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.WechatUnbindReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	userID := config.JWTConfig.GetUserID(c)

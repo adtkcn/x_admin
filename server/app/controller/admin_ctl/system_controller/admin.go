@@ -9,11 +9,8 @@ import (
 	"x_admin/core/request"
 	"x_admin/core/response"
 
-	"x_admin/util/excel_util"
-
-	"x_admin/util"
-
 	"github.com/gin-gonic/gin"
+	"x_admin/util/excel_util"
 )
 
 // AdminHandler 管理员控制器
@@ -41,8 +38,8 @@ func (ah AdminHandler) Self(c *gin.Context) {
 // @Success		200			"文件流"
 // @Router			/api/admin/system/admin/export [get]
 func (ah AdminHandler) ExportFile(c *gin.Context) {
-	var listReq system_schema.SystemAuthAdminListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemAuthAdminListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.AdminService.ExportFile(listReq)
@@ -95,12 +92,12 @@ func (ah AdminHandler) ImportFile(c *gin.Context) {
 // @Success		200			{object}	response.Response{data=response.PageResp{lists=system_schema.SystemAuthAdminResp}}	"成功"
 // @Router			/api/admin/system/admin/list [get]
 func (ah AdminHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq system_schema.SystemAuthAdminListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemAuthAdminListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := system_service.AdminService.List(page, listReq)
@@ -118,9 +115,9 @@ func (ah AdminHandler) List(c *gin.Context) {
 // @Router			/api/admin/system/admin/list_all [get]
 func (ah AdminHandler) ListAll(c *gin.Context) {
 
-	var listReq system_schema.SystemAuthAdminListReq
+	listReq, errs := request.BindQuery[system_schema.SystemAuthAdminListReq](c)
 
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.AdminService.ListAll(listReq)
@@ -135,8 +132,8 @@ func (ah AdminHandler) ListAll(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=system_schema.SystemAuthAdminResp}	"成功"
 // @Router			/api/admin/system/admin/detail [get]
 func (ah AdminHandler) Detail(c *gin.Context) {
-	var detailReq system_schema.SystemAuthAdminDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[system_schema.SystemAuthAdminDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := system_service.AdminService.Detail(detailReq.ID)
@@ -151,8 +148,8 @@ func (ah AdminHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}		"成功"
 // @Router			/api/admin/system/admin/add [post]
 func (ah AdminHandler) Add(c *gin.Context) {
-	var addReq system_schema.SystemAuthAdminAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[system_schema.SystemAuthAdminAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, err := system_service.AdminService.Add(addReq)
@@ -167,8 +164,8 @@ func (ah AdminHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response						"成功"
 // @Router			/api/admin/system/admin/edit [post]
 func (ah AdminHandler) Edit(c *gin.Context) {
-	var editReq system_schema.SystemAuthAdminEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[system_schema.SystemAuthAdminEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.AdminService.Edit(c, editReq)
@@ -183,8 +180,8 @@ func (ah AdminHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/admin/sendEmailCode [post]
 func (ah AdminHandler) SendEmailCode(c *gin.Context) {
-	var req system_schema.SystemAuthAdminSendEmailCodeReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[system_schema.SystemAuthAdminSendEmailCodeReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.AdminService.SendBindEmailCode(config.AdminConfig.GetAdminId(c), req.Email)
@@ -204,8 +201,8 @@ func (ah AdminHandler) SendEmailCode(c *gin.Context) {
 // @Success		200				{object}	response.Response	"成功"
 // @Router			/api/admin/system/admin/upInfo [post]
 func (ah AdminHandler) UpInfo(c *gin.Context) {
-	var updateReq system_schema.SystemAuthAdminUpdateReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &updateReq)) {
+	updateReq, errs := request.BindJSON[system_schema.SystemAuthAdminUpdateReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.AdminService.Update(
@@ -221,8 +218,8 @@ func (ah AdminHandler) UpInfo(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/admin/del [post]
 func (ah AdminHandler) Del(c *gin.Context) {
-	var delReq system_schema.SystemAuthAdminDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[system_schema.SystemAuthAdminDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.AdminService.Del(c, delReq.ID)
@@ -237,8 +234,8 @@ func (ah AdminHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response	"成功"
 // @Router			/api/admin/system/admin/disable [post]
 func (ah AdminHandler) Disable(c *gin.Context) {
-	var disableReq system_schema.SystemAuthAdminDisableReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &disableReq)) {
+	disableReq, errs := request.BindJSON[system_schema.SystemAuthAdminDisableReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := system_service.AdminService.Disable(c, disableReq.ID)

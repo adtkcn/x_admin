@@ -1,12 +1,11 @@
 package web_ctl
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/ad_schema"
 	"x_admin/app/service/ad_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // AdController 广告公开接口（H5/Web C端，无需登录）
@@ -30,8 +29,8 @@ func (h AdController) AdsByPosition(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/web/ad/expose [post]
 func (h AdController) Expose(c *gin.Context) {
-	var req ad_schema.ItemEventReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemEventReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, true))
@@ -44,8 +43,8 @@ func (h AdController) Expose(c *gin.Context) {
 // @Success		200		{object}	response.Response		"成功"
 // @Router			/api/web/ad/click [post]
 func (h AdController) Click(c *gin.Context) {
-	var req ad_schema.ItemEventReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[ad_schema.ItemEventReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, ad_service.ItemService.RecordEvent(req.ID, false))

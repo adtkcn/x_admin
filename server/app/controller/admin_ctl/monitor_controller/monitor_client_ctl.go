@@ -11,7 +11,6 @@ import (
 	"x_admin/app/service/monitor_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 	"x_admin/util/img_util"
 	"x_admin/util/parse"
@@ -40,12 +39,12 @@ type MonitorClientHandler struct {
 // @Success	200					{object}	response.Response{ data=response.PageResp{ lists=[]monitor_schema.MonitorClientResp}}	"成功"
 // @Router		/api/admin/monitor_client/list [get]
 func (hd *MonitorClientHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq monitor_schema.MonitorClientListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[monitor_schema.MonitorClientListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorClientService.List(page, listReq)
@@ -65,8 +64,8 @@ func (hd *MonitorClientHandler) List(c *gin.Context) {
 // @Success	200					{object}	response.Response{ data=[]monitor_schema.MonitorClientResp}	"成功"
 // @Router		/api/admin/monitor_client/list_all [get]
 func (hd *MonitorClientHandler) ListAll(c *gin.Context) {
-	var listReq monitor_schema.MonitorClientListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[monitor_schema.MonitorClientListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorClientService.ListAll(listReq)
@@ -81,8 +80,8 @@ func (hd *MonitorClientHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_client/error_users [get]
 func (hd *MonitorClientHandler) ErrorUsers(c *gin.Context) {
-	var Req monitor_schema.MonitorClientDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &Req)) {
+	Req, errs := request.BindQuery[monitor_schema.MonitorClientDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorClientService.ErrorUsers(Req.Id)
@@ -97,8 +96,8 @@ func (hd *MonitorClientHandler) ErrorUsers(c *gin.Context) {
 // @Success	200		{object}	response.Response{ data=monitor_schema.MonitorClientResp}	"成功"
 // @Router		/api/admin/monitor_client/detail [get]
 func (hd *MonitorClientHandler) Detail(c *gin.Context) {
-	var detailReq monitor_schema.MonitorClientDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[monitor_schema.MonitorClientDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do("MonitorClient:Detail:"+detailReq.Id, func() (any, error) {
@@ -150,8 +149,8 @@ func (hd *MonitorClientHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_client/del [post]
 func (hd *MonitorClientHandler) Del(c *gin.Context) {
-	var delReq monitor_schema.MonitorClientDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[monitor_schema.MonitorClientDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, monitor_service.MonitorClientService.Del(delReq.Id))
@@ -166,8 +165,8 @@ func (hd *MonitorClientHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/monitor_client/del_batch [post]
 func (hd *MonitorClientHandler) DelBatch(c *gin.Context) {
-	var delReq monitor_schema.MonitorClientDelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[monitor_schema.MonitorClientDelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -192,8 +191,8 @@ func (hd *MonitorClientHandler) DelBatch(c *gin.Context) {
 // @Param		create_time_end		query	string	false	"结束创建时间"
 // @Router		/api/admin/monitor_client/export_file [get]
 func (hd *MonitorClientHandler) ExportFile(c *gin.Context) {
-	var listReq monitor_schema.MonitorClientListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[monitor_schema.MonitorClientListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := monitor_service.MonitorClientService.ExportFile(listReq)

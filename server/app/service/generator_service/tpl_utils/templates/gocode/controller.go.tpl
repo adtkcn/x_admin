@@ -8,7 +8,6 @@ import (
 	"x_admin/core/request"
 	"x_admin/core/response"
 	"x_admin/config"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 	"golang.org/x/sync/singleflight"
 	"x_admin/app/schema/{{{.Domain}}}_schema"
@@ -39,12 +38,12 @@ type {{{ toUpperCamelCase .ModuleName }}}Handler struct {
 //	@Success	200	{object}	response.Response{data=response.PageResp{lists=[]{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp}}	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/list [get]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.List(page, listReq)
@@ -68,8 +67,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) List(c *gin.Context) {
 //	@Success	200			{object}	response.Response{data=[]{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp}	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/list_all [get]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ListAll(c *gin.Context) {
-	var listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.ListAll(listReq)
@@ -88,8 +87,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ListAll(c *gin.Context) 
 //	@Success	200			{object}	response.Response{data={{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Resp}	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/detail [get]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Detail(c *gin.Context) {
-	var detailReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Primarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Primarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do(fmt.Sprintf("{{{ toUpperCamelCase .EntityName }}}:Detail:%v", detailReq.{{{ .PrimaryGoField }}}), func() (any, error) {
@@ -109,8 +108,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Detail(c *gin.Context) {
 //	@Success	200		{object}	response.Response{data=string}	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/add [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Add(c *gin.Context) {
-	var addReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}AddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}AddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	
@@ -127,8 +126,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Add(c *gin.Context) {
 //	@Success	200		{object}	response.Response	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/edit [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Edit(c *gin.Context) {
-	var editReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}EditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}EditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c,editReq.{{{ .PrimaryGoField }}}, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Edit(editReq))
@@ -145,8 +144,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Edit(c *gin.Context) {
 //	@Success	200			{object}	response.Response	"成功"
 //	@Router		/api/admin/{{{ .ModuleName }}}/del [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Del(c *gin.Context) {
-	var delReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Primarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}Primarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.Del(delReq.{{{ .PrimaryGoField }}}))
@@ -160,8 +159,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) Del(c *gin.Context) {
 // @Success	200			{object}	response.Response	"成功"
 // @Router		/api/admin/{{{ .ModuleName }}}/del_batch [post]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) DelBatch(c *gin.Context) {
-	var delReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}DelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}DelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -193,8 +192,8 @@ func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) DelBatch(c *gin.Context)
 //  @Failure	500 	{object}	response.Response	"失败"
 //	@Router		/api/admin/{{{ .ModuleName }}}/export_file [get]
 func (hd *{{{  toUpperCamelCase .ModuleName }}}Handler) ExportFile(c *gin.Context) {
-	var listReq {{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[{{{.Domain}}}_schema.{{{ toUpperCamelCase .EntityName }}}ListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := {{{.Domain}}}_service.{{{ toUpperCamelCase .EntityName }}}Service.ExportFile(listReq)

@@ -1,13 +1,11 @@
 package user_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/user_schema"
 	"x_admin/app/service/user_service"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 type UserHandler struct{}
@@ -16,12 +14,12 @@ type UserHandler struct{}
 // @Tags		user-用户
 // @Router		/api/admin/user/list [get]
 func (hd *UserHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq user_schema.UserListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[user_schema.UserListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := user_service.UserService.List(page, listReq)
@@ -31,8 +29,8 @@ func (hd *UserHandler) List(c *gin.Context) {
 // @Summary	用户详情
 // @Router		/api/admin/user/detail [get]
 func (hd *UserHandler) Detail(c *gin.Context) {
-	var detailReq user_schema.UserPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[user_schema.UserPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := user_service.UserService.Detail(detailReq.Id)
@@ -47,8 +45,8 @@ func (hd *UserHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response		"成功"
 // @Router		/api/admin/user/edit [post]
 func (hd *UserHandler) Edit(c *gin.Context) {
-	var editReq user_schema.UserEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[user_schema.UserEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.Edit(editReq)
@@ -58,8 +56,8 @@ func (hd *UserHandler) Edit(c *gin.Context) {
 // @Summary	用户禁用/启用
 // @Router		/api/admin/user/disable [post]
 func (hd *UserHandler) Disable(c *gin.Context) {
-	var req user_schema.UserDisableReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.UserDisableReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.Disable(req)
@@ -69,8 +67,8 @@ func (hd *UserHandler) Disable(c *gin.Context) {
 // @Summary	用户踢下线
 // @Router		/api/admin/user/kick [post]
 func (hd *UserHandler) Kick(c *gin.Context) {
-	var req user_schema.UserPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[user_schema.UserPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserService.Kick(req.Id)

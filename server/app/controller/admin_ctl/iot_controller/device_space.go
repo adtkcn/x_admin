@@ -1,12 +1,11 @@
 package iot_controller
 
 import (
+	"github.com/gin-gonic/gin"
 	"x_admin/app/schema/iot_schema"
 	"x_admin/app/service/iot_service"
+	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
-
-	"github.com/gin-gonic/gin"
 )
 
 // DeviceSpaceHandler 设备区域控制器
@@ -31,8 +30,8 @@ func (h DeviceSpaceHandler) All(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=iot_schema.DeviceSpaceResp}	"成功"
 // @Router			/api/admin/iot/deviceSpace/detail [get]
 func (h DeviceSpaceHandler) Detail(c *gin.Context) {
-	var req iot_schema.DeviceSpaceDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &req)) {
+	req, errs := request.BindQuery[iot_schema.DeviceSpaceDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := iot_service.DeviceSpaceService.Detail(req.ID)
@@ -47,8 +46,8 @@ func (h DeviceSpaceHandler) Detail(c *gin.Context) {
 // @Success		200		{object}	response.Response{data=string}	"成功"
 // @Router			/api/admin/iot/deviceSpace/add [post]
 func (h DeviceSpaceHandler) Add(c *gin.Context) {
-	var req iot_schema.DeviceSpaceAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceSpaceAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := iot_service.DeviceSpaceService.Add(req)
@@ -63,8 +62,8 @@ func (h DeviceSpaceHandler) Add(c *gin.Context) {
 // @Success		200		{object}	response.Response				"成功"
 // @Router			/api/admin/iot/deviceSpace/edit [post]
 func (h DeviceSpaceHandler) Edit(c *gin.Context) {
-	var req iot_schema.DeviceSpaceEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceSpaceEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.DeviceSpaceService.Edit(req))
@@ -78,8 +77,8 @@ func (h DeviceSpaceHandler) Edit(c *gin.Context) {
 // @Success		200		{object}	response.Response				"成功"
 // @Router			/api/admin/iot/deviceSpace/del [post]
 func (h DeviceSpaceHandler) Del(c *gin.Context) {
-	var req iot_schema.DeviceSpaceDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceSpaceDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.DeviceSpaceService.Del(req.ID))
@@ -93,8 +92,8 @@ func (h DeviceSpaceHandler) Del(c *gin.Context) {
 // @Success		200		{object}	response.Response				"成功"
 // @Router			/api/admin/iot/deviceSpace/sort [post]
 func (h DeviceSpaceHandler) Sort(c *gin.Context) {
-	var req iot_schema.DeviceSpaceSortReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &req)) {
+	req, errs := request.BindBody[iot_schema.DeviceSpaceSortReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, iot_service.DeviceSpaceService.Sort(req.Ids))

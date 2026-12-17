@@ -10,7 +10,6 @@ import (
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 
 	"github.com/gin-gonic/gin"
@@ -39,12 +38,12 @@ type UserProtocolHandler struct {
 // @Success	200					{object}	response.Response{data=response.PageResp{lists=[]user_schema.UserProtocolResp}}	"成功"
 // @Router		/api/admin/user_protocol/list [get]
 func (hd *UserProtocolHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq user_schema.UserProtocolListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[user_schema.UserProtocolListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 
@@ -66,8 +65,8 @@ func (hd *UserProtocolHandler) List(c *gin.Context) {
 // @Success	200					{object}	response.Response{data=[]user_schema.UserProtocolResp}	"成功"
 // @Router		/api/admin/user_protocol/list_all [get]
 func (hd *UserProtocolHandler) ListAll(c *gin.Context) {
-	var listReq user_schema.UserProtocolListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[user_schema.UserProtocolListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := user_service.UserProtocolService.ListAll(listReq)
@@ -82,8 +81,8 @@ func (hd *UserProtocolHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=user_schema.UserProtocolResp}	"成功"
 // @Router		/api/admin/user_protocol/detail [get]
 func (hd *UserProtocolHandler) Detail(c *gin.Context) {
-	var detailReq user_schema.UserProtocolPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[user_schema.UserProtocolPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do(fmt.Sprintf("UserProtocol:Detail:%v", detailReq.Id), func() (any, error) {
@@ -102,8 +101,8 @@ func (hd *UserProtocolHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/user_protocol/add [post]
 func (hd *UserProtocolHandler) Add(c *gin.Context) {
-	var addReq user_schema.UserProtocolAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[user_schema.UserProtocolAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	// 添加创建人
@@ -121,8 +120,8 @@ func (hd *UserProtocolHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/user_protocol/edit [post]
 func (hd *UserProtocolHandler) Edit(c *gin.Context) {
-	var editReq user_schema.UserProtocolEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[user_schema.UserProtocolEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserProtocolService.Edit(editReq)
@@ -137,8 +136,8 @@ func (hd *UserProtocolHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/user_protocol/del [post]
 func (hd *UserProtocolHandler) Del(c *gin.Context) {
-	var delReq user_schema.UserProtocolPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[user_schema.UserProtocolPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	err := user_service.UserProtocolService.Del(delReq.Id)
@@ -154,8 +153,8 @@ func (hd *UserProtocolHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/user_protocol/del_batch [post]
 func (hd *UserProtocolHandler) DelBatch(c *gin.Context) {
-	var delReq user_schema.UserProtocolDelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[user_schema.UserProtocolDelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -183,8 +182,8 @@ func (hd *UserProtocolHandler) DelBatch(c *gin.Context) {
 // @Failure	500					{object}	response.Response	"失败"
 // @Router		/api/admin/user_protocol/export_file [get]
 func (hd *UserProtocolHandler) ExportFile(c *gin.Context) {
-	var listReq user_schema.UserProtocolListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[user_schema.UserProtocolListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := user_service.UserProtocolService.ExportFile(listReq)

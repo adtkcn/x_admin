@@ -6,7 +6,6 @@ import (
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 
 	"github.com/gin-gonic/gin"
 )
@@ -35,16 +34,21 @@ type FlowHistoryHandler struct {
 // @Success	200					{object}	response.Response{data=response.PageResp{lists=[]flow_schema.FlowHistoryResp}}	"成功"
 // @Router		/api/admin/flow/flow_history/list [get]
 func (hd FlowHistoryHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq = flow_schema.FlowHistoryListReq{
-		PassStatus: -9999,
-		IsShow:     -9999,
-	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[flow_schema.FlowHistoryListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
+	}
+	// 旧写法先预置 -9999 再绑定，这里按 query 是否出现补回默认值；
+	// 不能用零值判断，因为 is_show=0 是有效业务值。
+	if _, ok := c.GetQuery("pass_status"); !ok {
+		listReq.PassStatus = -9999
+	}
+	if _, ok := c.GetQuery("is_show"); !ok {
+		listReq.IsShow = -9999
 	}
 	lists, count, err := flow_service.HistoryService.List(page, listReq)
 	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
@@ -56,8 +60,8 @@ func (hd FlowHistoryHandler) List(c *gin.Context) {
 // @Success	200	{object}	response.Response{data=flow_schema.FlowHistoryResp}	"成功"
 // @Router		/api/admin/flow/flow_history/list_all [get]
 func (hd FlowHistoryHandler) ListAll(c *gin.Context) {
-	var listReq flow_schema.FlowHistoryListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[flow_schema.FlowHistoryListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := flow_service.HistoryService.ListAll(listReq)
@@ -72,8 +76,8 @@ func (hd FlowHistoryHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=flow_schema.FlowHistoryResp}	"成功"
 // @Router		/api/admin/flow/flow_history/detail [get]
 func (hd FlowHistoryHandler) Detail(c *gin.Context) {
-	var detailReq flow_schema.FlowHistoryDetailReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[flow_schema.FlowHistoryDetailReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := flow_service.HistoryService.Detail(detailReq.Id)
@@ -88,8 +92,8 @@ func (hd FlowHistoryHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/flow/flow_history/add [post]
 func (hd FlowHistoryHandler) Add(c *gin.Context) {
-	var addReq flow_schema.FlowHistoryAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &addReq)) {
+	addReq, errs := request.BindBody[flow_schema.FlowHistoryAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	createId, e := flow_service.HistoryService.Add(addReq)
@@ -104,8 +108,8 @@ func (hd FlowHistoryHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/flow/flow_history/edit [post]
 func (hd FlowHistoryHandler) Edit(c *gin.Context) {
-	var editReq flow_schema.FlowHistoryEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &editReq)) {
+	editReq, errs := request.BindBody[flow_schema.FlowHistoryEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.HistoryService.Edit(editReq))
@@ -119,8 +123,8 @@ func (hd FlowHistoryHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_history/del [post]
 func (hd FlowHistoryHandler) Del(c *gin.Context) {
-	var delReq flow_schema.FlowHistoryDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[flow_schema.FlowHistoryDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.HistoryService.Del(delReq.Id))
@@ -134,8 +138,8 @@ func (hd FlowHistoryHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_history/done_hidden [post]
 func (hd FlowHistoryHandler) DoneHidden(c *gin.Context) {
-	var delReq flow_schema.FlowHistoryDelReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &delReq)) {
+	delReq, errs := request.BindBody[flow_schema.FlowHistoryDelReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, flow_service.HistoryService.DoneHidden(delReq.Id))
@@ -153,8 +157,8 @@ func (hd FlowHistoryHandler) DoneHidden(c *gin.Context) {
 //	@Success	200					{object}	response.Response	"成功"
 //	@Router		/api/admin/flow/flow_history/pass [post]
 func (hd FlowHistoryHandler) Pass(c *gin.Context) {
-	var pass flow_schema.PassReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &pass)) {
+	pass, errs := request.BindBody[flow_schema.PassReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -175,8 +179,8 @@ func (hd FlowHistoryHandler) Pass(c *gin.Context) {
 //	@Success	200			{object}	response.Response	"成功"
 //	@Router		/api/admin/flow/flow_history/back [post]
 func (hd FlowHistoryHandler) Back(c *gin.Context) {
-	var back flow_schema.BackReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &back)) {
+	back, errs := request.BindBody[flow_schema.BackReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -192,8 +196,8 @@ func (hd FlowHistoryHandler) Back(c *gin.Context) {
 // @Success	200			{object}	response.Response	"成功"
 // @Router		/api/admin/flow/flow_history/next_node [post]
 func (hd FlowHistoryHandler) NextNode(c *gin.Context) {
-	var nextNode flow_schema.NextNodeReq
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &nextNode)) {
+	nextNode, errs := request.BindBody[flow_schema.NextNodeReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, _, _, err := flow_service.HistoryService.GetNextNode(nextNode.ApplyId)
@@ -210,9 +214,9 @@ func (hd FlowHistoryHandler) NextNode(c *gin.Context) {
 //	@Success	200			{object}	response.Response	"成功"
 //	@Router		/api/admin/flow/flow_history/get_approver [post]
 func (hd FlowHistoryHandler) GetApprover(c *gin.Context) {
-	var nextNode flow_schema.NextNodeReq
+	nextNode, errs := request.BindBody[flow_schema.NextNodeReq](c)
 	// var node FlowTree
-	if response.IsFail(c, util.VerifyUtil.VerifyBody(c, &nextNode)) {
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := flow_service.HistoryService.GetApprover(nextNode.ApplyId)

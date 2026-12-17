@@ -12,7 +12,6 @@ import (
 	"x_admin/config"
 	"x_admin/core/request"
 	"x_admin/core/response"
-	"x_admin/util"
 	"x_admin/util/excel_util"
 
 	"github.com/gin-gonic/gin"
@@ -43,12 +42,12 @@ type SystemCornHandler struct {
 // @Success	200					{object}	response.Response{data=response.PageResp{lists=[]system_schema.SystemCornResp}}	"成功"
 // @Router		/api/admin/system_corn/list [get]
 func (hd *SystemCornHandler) List(c *gin.Context) {
-	var page request.PageReq
-	var listReq system_schema.SystemCornListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &page)) {
+	page, errs := request.BindQuery[request.PageReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemCornListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	lists, count, err := cron_service.SystemCornService.List(page, listReq)
@@ -72,8 +71,8 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 // @Success	200					{object}	response.Response{data=[]system_schema.SystemCornResp}	"成功"
 // @Router		/api/admin/system_corn/list_all [get]
 func (hd *SystemCornHandler) ListAll(c *gin.Context) {
-	var listReq system_schema.SystemCornListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemCornListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := cron_service.SystemCornService.ListAll(listReq)
@@ -88,8 +87,8 @@ func (hd *SystemCornHandler) ListAll(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=system_schema.SystemCornResp}	"成功"
 // @Router		/api/admin/system_corn/detail [get]
 func (hd *SystemCornHandler) Detail(c *gin.Context) {
-	var detailReq system_schema.SystemCornPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &detailReq)) {
+	detailReq, errs := request.BindQuery[system_schema.SystemCornPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err, _ := hd.requestGroup.Do(fmt.Sprintf("SystemCorn:Detail:%v", detailReq.Id), func() (any, error) {
@@ -108,8 +107,8 @@ func (hd *SystemCornHandler) Detail(c *gin.Context) {
 // @Success	200		{object}	response.Response{data=string}	"成功"
 // @Router		/api/admin/system_corn/add [post]
 func (hd *SystemCornHandler) Add(c *gin.Context) {
-	var addReq system_schema.SystemCornAddReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &addReq)) {
+	addReq, errs := request.BindJSON[system_schema.SystemCornAddReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
@@ -125,8 +124,8 @@ func (hd *SystemCornHandler) Add(c *gin.Context) {
 // @Success	200		{object}	response.Response				"成功"
 // @Router		/api/admin/system_corn/edit [post]
 func (hd *SystemCornHandler) Edit(c *gin.Context) {
-	var editReq system_schema.SystemCornEditReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &editReq)) {
+	editReq, errs := request.BindJSON[system_schema.SystemCornEditReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, editReq.Id, cron_service.SystemCornService.Edit(editReq))
@@ -140,8 +139,8 @@ func (hd *SystemCornHandler) Edit(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/system_corn/del [post]
 func (hd *SystemCornHandler) Del(c *gin.Context) {
-	var delReq system_schema.SystemCornPrimarykey
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[system_schema.SystemCornPrimarykey](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	response.SendJSON(c, nil, cron_service.SystemCornService.Del(delReq.Id))
@@ -156,8 +155,8 @@ func (hd *SystemCornHandler) Del(c *gin.Context) {
 // @Success	200		{object}	response.Response	"成功"
 // @Router		/api/admin/system_corn/del_batch [post]
 func (hd *SystemCornHandler) DelBatch(c *gin.Context) {
-	var delReq system_schema.SystemCornDelBatchReq
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &delReq)) {
+	delReq, errs := request.BindJSON[system_schema.SystemCornDelBatchReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	if delReq.Ids == "" {
@@ -187,8 +186,8 @@ func (hd *SystemCornHandler) DelBatch(c *gin.Context) {
 // @Failure	500					{object}	response.Response	"失败"
 // @Router		/api/admin/system_corn/export_file [get]
 func (hd *SystemCornHandler) ExportFile(c *gin.Context) {
-	var listReq system_schema.SystemCornListReq
-	if response.IsFail(c, util.VerifyUtil.VerifyQuery(c, &listReq)) {
+	listReq, errs := request.BindQuery[system_schema.SystemCornListReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	res, err := cron_service.SystemCornService.ExportFile(listReq)

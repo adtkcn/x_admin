@@ -94,6 +94,17 @@ func IsFail(c *gin.Context, err error) bool {
 	return true
 }
 
+// IsBindFail 参数绑定守卫：errs 非空时以 ParamsValidError 响应，并在 data 中返回错误列表。
+// 与 IsFail 的区别是入参为绑定函数返回的 []string，失败时 message 固定为「参数校验错误」，
+// 由前端根据 data 中的列表自行决定展示方式。
+func IsBindFail(c *gin.Context, errs []string) bool {
+	if len(errs) == 0 {
+		return false
+	}
+	SendJSON(c, errs, ParamsValidError)
+	return true
+}
+
 // NotFound 404 错误
 func NotFound(c *gin.Context, msg string) {
 	Send(c, http.StatusNotFound, msg, nil)

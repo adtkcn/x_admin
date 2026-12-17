@@ -12,6 +12,7 @@ import (
 	"x_admin/app/schema/common_schema"
 	"x_admin/app/service/common_service"
 	"x_admin/core"
+	"x_admin/core/request"
 	"x_admin/core/response"
 	"x_admin/plugin/storage"
 	"x_admin/util"
@@ -81,11 +82,8 @@ func (h UploadChunkHandler) S3Handler(c *gin.Context) {
 
 // CheckInstant 秒传：根据文件 MD5 查询是否已上传
 func (h UploadChunkHandler) CheckInstant(c *gin.Context) {
-	var req struct {
-		FileMd5  string `json:"file_md5" binding:"required"`
-		FileName string `json:"file_name" binding:"required"`
-	}
-	if response.IsFail(c, util.VerifyUtil.VerifyJSON(c, &req)) {
+	req, errs := request.BindJSON[checkInstantReq](c)
+	if response.IsBindFail(c, errs) {
 		return
 	}
 	record, err := common_service.FileHashService.FindByMd5(req.FileMd5)
