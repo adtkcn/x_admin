@@ -1,14 +1,11 @@
 package response
 
 import (
-	"errors"
 	"net/http"
 	"strconv"
 	"x_admin/core"
 
 	"github.com/gin-gonic/gin"
-	"github.com/go-sql-driver/mysql"
-	"gorm.io/gorm"
 )
 
 // Response 统一响应结构
@@ -51,11 +48,6 @@ func (rt Response) GetCode() int {
 // GetMessage 获取消息
 func (rt Response) GetMessage() string {
 	return rt.Message
-}
-
-// NotFound 404 错误
-func NotFound(c *gin.Context, msg string) {
-	Send(c, http.StatusNotFound, msg, nil)
 }
 
 // ========== 统一出口 ==========
@@ -102,69 +94,7 @@ func IsFail(c *gin.Context, err error) bool {
 	return true
 }
 
-// Resolve 把 error 翻译成业务响应三元组。
-// needLog 为 true 表示未识别的错误（需要记录日志、对外隐藏细节）。
-//
-// 翻译优先级：业务错误 Response > MySQL 错误 > 记录不存在 > 其它
-func Resolve(err error) (code int, msg string, data any, needLog bool) {
-	// 业务错误：使用 errors.As 以支持 fmt.Errorf("xxx: %w", err) 的多层包裹
-	var rt Response
-	if errors.As(err, &rt) {
-		return rt.GetCode(), rt.GetMessage(), rt.Data, false
-	}
-	// 数据库错误
-	var mysqlErr *mysql.MySQLError
-	if errors.As(err, &mysqlErr) {
-		resp, known := mysqlResp(mysqlErr)
-		return resp.GetCode(), resp.GetMessage(), nil, !known
-	}
-	// 记录不存在
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return Failed.GetCode(), "数据不存在", nil, false
-	}
-	// 未知错误：对外统一文案，细节只进日志
-	return SystemError.GetCode(), SystemError.GetMessage(), nil, true
-}
-
-// mysqlResp MySQL 错误码映射，known 表示是否为已识别的错误码
-func mysqlResp(mysqlErr *mysql.MySQLError) (resp Response, known bool) {
-	switch mysqlErr.Number {
-	case 1062:
-		// 主键或唯一索引冲突
-		return SystemError.SetMessage("数据已存在"), true
-	case 1048:
-		return SystemError.SetMessage("不能为空"), true
-	case 1452:
-		return SystemError.SetMessage("外键约束失败"), true
-	case 1451:
-		return SystemError.SetMessage("关联数据存在，不能删除"), true
-	default:
-		return SystemError.SetMessage("数据库错误"), false
-	}
-}
-
-// ========== service 层错误构造辅助 ==========
-
-// CheckErr 把内部错误转成业务错误上抛，template 支持 fmt 格式化参数
-func CheckErr(err error, message string) error {
-	if err == nil {
-		return nil
-	}
-	core.Logger.Error("CheckErr:", err)
-
-	return SystemError.SetMessage(message)
-}
-
-// CheckDBErr 数据库查询错误统一处理：
-// 注意：仅用于「直接操作 DB」的场景。若 err 来自其它 service（内部已包装为业务错误），
-// 应直接透传，不要再次包装。
-func CheckDBErr(err error, notFoundMsg, failMsg string) error {
-	if err == nil {
-		return nil
-	}
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return SystemError.SetMessage(notFoundMsg)
-	}
-	core.Logger.Error("CheckDBErr: " + failMsg + ", err: " + err.Error())
-	return SystemError.SetMessage(failMsg)
+// NotFound 404 错误
+func NotFound(c *gin.Context, msg string) {
+	Send(c, http.StatusNotFound, msg, nil)
 }
