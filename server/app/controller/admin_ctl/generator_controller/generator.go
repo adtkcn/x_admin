@@ -36,7 +36,7 @@ func (gh GenHandler) DbTables(c *gin.Context) {
 		return
 	}
 	lists, count, err := generator_service.GenerateService.DbTables(page, tbReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		生成列表
@@ -61,7 +61,7 @@ func (gh GenHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := generator_service.GenerateService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		生成详情

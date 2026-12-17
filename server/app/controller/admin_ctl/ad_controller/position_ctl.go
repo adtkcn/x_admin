@@ -29,7 +29,7 @@ func (h PositionHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := ad_service.PositionService.List(req.PageReq, req)
-	response.SendJSON(c, response.Page(req.PageReq, count, lists), err)
+	response.SendJSON(c, response.Page(req.PageReq.PageNo, req.PageReq.PageSize, count, lists), err)
 }
 
 // @Summary		广告位全量

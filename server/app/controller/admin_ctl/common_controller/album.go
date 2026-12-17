@@ -36,7 +36,7 @@ func (ah AlbumHandler) AlbumList(c *gin.Context) {
 	}
 	var adminId = config.AdminConfig.GetAdminId(c)
 	lists, count, err := common_service.AlbumService.AlbumList(adminId, page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		相册文件重命名

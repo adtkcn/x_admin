@@ -49,7 +49,7 @@ func (hd *UserProtocolHandler) List(c *gin.Context) {
 	}
 
 	lists, count, err := user_service.UserProtocolService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	用户协议列表-所有

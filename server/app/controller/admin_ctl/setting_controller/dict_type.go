@@ -45,7 +45,7 @@ func (dth DictTypeHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := setting_service.DictTypeService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		字典类型详情

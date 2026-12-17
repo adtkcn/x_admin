@@ -36,7 +36,7 @@ func (h NoticeHandler) List(c *gin.Context) {
 	adminId := config.AdminConfig.GetAdminId(c)
 	list, count, err := notice_service.NoticeService.List(adminId, page.PageNo, page.PageSize, &listReq)
 
-	response.SendJSON(c, response.Page(page, count, list), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, list), err)
 }
 
 // @Summary		未读数量

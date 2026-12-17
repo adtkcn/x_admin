@@ -56,24 +56,24 @@ func fieldMessage(field, withField, plain string) string {
 // needLog 为 true 表示未识别的错误（需要记录日志、对外隐藏细节）。
 //
 // 翻译优先级：业务错误 Response > MySQL 错误 > 记录不存在 > 其它
-func Resolve(err error) (code int, msg string, data any, needLog bool) {
+func Resolve(err error) (code int, msg string, needLog bool) {
 	// 业务错误：使用 errors.As 以支持 fmt.Errorf("xxx: %w", err) 的多层包裹
 	var rt Response
 	if errors.As(err, &rt) {
-		return rt.GetCode(), rt.GetMessage(), rt.Data, false
+		return rt.GetCode(), rt.GetMessage(), false
 	}
 	// 数据库错误
 	var mysqlErr *mysql.MySQLError
 	if errors.As(err, &mysqlErr) {
 		resp, known := mysqlResp(mysqlErr)
-		return resp.GetCode(), resp.GetMessage(), nil, !known
+		return resp.GetCode(), resp.GetMessage(), !known
 	}
 	// 记录不存在
 	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return Failed.GetCode(), "数据不存在", nil, false
+		return Failed.GetCode(), "数据不存在", false
 	}
 	// 未知错误：对外统一文案，细节只进日志
-	return SystemError.GetCode(), SystemError.GetMessage(), nil, true
+	return SystemError.GetCode(), SystemError.GetMessage(), true
 }
 
 // mysqlResp MySQL 错误码映射，known 表示是否为已识别的错误码

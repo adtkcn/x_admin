@@ -25,7 +25,7 @@ func (hd *UserHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := user_service.UserService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	用户详情

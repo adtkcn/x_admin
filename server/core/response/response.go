@@ -73,11 +73,11 @@ func SendJSON(c *gin.Context, data any, err error) {
 	}
 	// 挂到 gin 的错误链上，供操作日志等中间件感知本次请求的失败原因
 	_ = c.Error(err)
-	code, msg, respData, needLog := Resolve(err)
+	code, msg, needLog := Resolve(err)
 	if needLog {
 		core.Logger.Error("Response Error: " + err.Error())
 	}
-	Send(c, code, msg, respData)
+	Send(c, code, msg, data)
 }
 
 // Fail 直接发送失败响应，接受 Response 或普通 error，用于中间件等非 service 场景

@@ -52,7 +52,7 @@ func (hd *SystemCornHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := cron_service.SystemCornService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	定时任务列表-所有

@@ -39,7 +39,7 @@ func (h DeviceHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := iot_service.DeviceService.List(page, req)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		设备详情

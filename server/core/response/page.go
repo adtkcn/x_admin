@@ -1,7 +1,5 @@
 package response
 
-import "x_admin/core/request"
-
 // PageResp 分页响应结构
 type PageResp struct {
 	Count    int64 `json:"count"`    // 总数
@@ -11,10 +9,10 @@ type PageResp struct {
 }
 
 // Page 由分页请求、总数与列表数据构造分页响应，供 controller 统一组装。
-func Page(page request.PageReq, count int64, lists any) PageResp {
+func Page(pageNo, pageSize int, count int64, lists any) PageResp {
 	return PageResp{
-		PageNo:   page.PageNo,
-		PageSize: page.PageSize,
+		PageNo:   pageNo,
+		PageSize: pageSize,
 		Count:    count,
 		Lists:    lists,
 	}

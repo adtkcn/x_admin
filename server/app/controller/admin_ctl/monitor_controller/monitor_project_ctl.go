@@ -45,7 +45,7 @@ func (hd *MonitorProjectHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorProjectService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	监控项目列表-所有

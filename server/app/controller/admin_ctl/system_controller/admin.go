@@ -104,7 +104,7 @@ func (ah AdminHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := system_service.AdminService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary		所有管理员列表

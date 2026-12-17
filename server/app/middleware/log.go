@@ -121,7 +121,7 @@ func RecordLog(title string, reqTypes ...requestType) gin.HandlerFunc {
 		c.Next()
 		// 失败原因由响应出口通过 c.Error 挂载，此处统一解析为「[业务码] 文案」
 		if last := c.Errors.Last(); last != nil {
-			code, msg, _, _ := response.Resolve(last.Err)
+			code, msg, _ := response.Resolve(last.Err)
 			errStr = fmt.Sprintf("[%d] %s", code, msg)
 			status = 2
 		}

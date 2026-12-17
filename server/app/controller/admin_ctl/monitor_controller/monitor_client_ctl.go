@@ -49,7 +49,7 @@ func (hd *MonitorClientHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := monitor_service.MonitorClientService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	监控-客户端信息列表-所有

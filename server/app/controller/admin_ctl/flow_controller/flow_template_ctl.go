@@ -37,7 +37,7 @@ func (hd FlowTemplateHandler) List(c *gin.Context) {
 		return
 	}
 	lists, count, err := flow_service.TemplateService.List(page, listReq)
-	response.SendJSON(c, response.Page(page, count, lists), err)
+	response.SendJSON(c, response.Page(page.PageNo, page.PageSize, count, lists), err)
 }
 
 // @Summary	流程模板列表-所有
