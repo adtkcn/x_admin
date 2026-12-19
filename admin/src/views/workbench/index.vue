@@ -36,13 +36,15 @@
                     </div>
                     <div class="w-1/3 md:w-1/6">
                         <div class="leading-10">在线设备(台)</div>
-                        <div class="text-4xl">{{ workbenchData.deviceOnline }}/{{ workbenchData.deviceTotal }}</div>
-               
+                        <div class="text-4xl">
+                            {{ workbenchData.deviceOnline }}/{{ workbenchData.deviceTotal }}
+                        </div>
                     </div>
                     <div class="w-1/3 md:w-1/6">
                         <div class="leading-10">今日新增用户</div>
-                        <div class="text-4xl">{{ workbenchData.todayUsers }}/{{ workbenchData.totalUsers }}</div>
- 
+                        <div class="text-4xl">
+                            {{ workbenchData.todayUsers }}/{{ workbenchData.totalUsers }}
+                        </div>
                     </div>
                 </div>
             </el-card>
@@ -68,7 +70,15 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, watch, onActivated, onDeactivated, onMounted, onUnmounted, useTemplateRef } from 'vue'
+import {
+    reactive,
+    watch,
+    onActivated,
+    onDeactivated,
+    onMounted,
+    onUnmounted,
+    useTemplateRef
+} from 'vue'
 import { getWorkbench, getOnlineTrend } from '@/api/app'
 import type { Console } from '@/api/app'
 import { SeverityColor } from '@/api/iot/alert'

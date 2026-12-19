@@ -1,6 +1,6 @@
 <template>
     <div class="upload-popup">
-        <popup
+        <Popup
             ref="popupRef"
             title="上传安装包"
             width="520px"
@@ -12,7 +12,7 @@
                 自动创建应用并生成首个版本；若 BundleId 已存在则仅追加新版本。
             </div>
             <upload-chunk :ext="['ipa', 'apk']" @change="handleUploaded" @error="handleError" />
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

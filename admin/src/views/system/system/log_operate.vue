@@ -94,7 +94,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { systemLogLists, type_system_log_resp } from '@/api/setting/system'
+import { systemLogLists, type type_system_log_resp } from '@/api/setting/system'
 import { usePaging } from '@/hooks/usePaging'
 defineOptions({
     name: 'journal'

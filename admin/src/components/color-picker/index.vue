@@ -7,6 +7,10 @@
 </template>
 <script lang="ts" setup>
 import { computed } from 'vue'
+
+defineOptions({
+    name: 'ColorPicker'
+})
 const props = defineProps({
     modelValue: {
         type: String

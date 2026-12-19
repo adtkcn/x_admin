@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -34,13 +34,25 @@
                 </el-form-item>
                 <el-form-item label="建议宽度" prop="width">
                     <div>
-                        <el-input-number v-model="formData.width" :min="0" :max="9999" :value-on-clear="0" />
-                        <div class="form-tips">单位 px，0 或留空表示不限（仅作渲染参考，不校验图片实际尺寸）</div>
+                        <el-input-number
+                            v-model="formData.width"
+                            :min="0"
+                            :max="9999"
+                            :value-on-clear="0"
+                        />
+                        <div class="form-tips">
+                            单位 px，0 或留空表示不限（仅作渲染参考，不校验图片实际尺寸）
+                        </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="建议高度" prop="height">
                     <div>
-                        <el-input-number v-model="formData.height" :min="0" :max="9999" :value-on-clear="0" />
+                        <el-input-number
+                            v-model="formData.height"
+                            :min="0"
+                            :max="9999"
+                            :value-on-clear="0"
+                        />
                         <div class="form-tips">单位 px，0 或留空表示不限</div>
                     </div>
                 </el-form-item>
@@ -58,7 +70,7 @@
                     <el-switch v-model="formData.status" :active-value="1" :inactive-value="0" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

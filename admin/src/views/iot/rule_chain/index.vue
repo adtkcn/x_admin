@@ -19,7 +19,11 @@
         </el-card>
         <el-card class="border-none! mt-4" shadow="never">
             <div>
-                <el-button v-perms="['admin:iot:ruleChain:add']" type="primary" @click="handleAdd()">
+                <el-button
+                    v-perms="['admin:iot:ruleChain:add']"
+                    type="primary"
+                    @click="handleAdd()"
+                >
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>
@@ -76,7 +80,12 @@
 </template>
 <script lang="ts" setup>
 import { ref, shallowRef, reactive, nextTick, defineComponent } from 'vue'
-import { ruleChainLists, ruleChainDel, type type_rule_chain, type type_rule_chain_list } from '@/api/iot/rule_chain'
+import {
+    ruleChainLists,
+    ruleChainDel,
+    type type_rule_chain,
+    type type_rule_chain_list
+} from '@/api/iot/rule_chain'
 import { usePaging } from '@/hooks/usePaging'
 import feedback from '@/utils/feedback'
 

@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -64,7 +64,7 @@
                     <el-switch v-model="formData.is_stop" :active-value="0" :inactive-value="1" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

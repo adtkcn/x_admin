@@ -60,7 +60,11 @@
 
         <!-- Webhook：回调地址 -->
         <el-form-item v-else-if="model.service_type === 'webhook'" label="回调地址">
-            <el-input v-model="model.webhook_url" placeholder="https://example.com/webhook" clearable />
+            <el-input
+                v-model="model.webhook_url"
+                placeholder="https://example.com/webhook"
+                clearable
+            />
         </el-form-item>
 
         <el-form-item label="消息内容">
@@ -73,7 +77,8 @@
                 show-word-limit
             />
             <div class="rc-tip">
-                可在内容中使用占位符 <code>${sn}</code> <code>${product}</code> <code>${time}</code>，执行期由后端替换
+                可在内容中使用占位符 <code>${sn}</code> <code>${product}</code>
+                <code>${time}</code>，执行期由后端替换
             </div>
         </el-form-item>
     </el-form>

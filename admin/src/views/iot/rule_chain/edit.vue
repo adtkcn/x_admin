@@ -16,13 +16,25 @@
                 <div class="rc-header__title">{{ title }}</div>
                 <el-form :model="formData" inline class="rc-header__form">
                     <el-form-item label="名称" prop="name">
-                        <el-input v-model="formData.name" placeholder="规则链名称" style="width: 180px" />
+                        <el-input
+                            v-model="formData.name"
+                            placeholder="规则链名称"
+                            style="width: 180px"
+                        />
                     </el-form-item>
                     <el-form-item label="备注" prop="remark">
-                        <el-input v-model="formData.remark" placeholder="备注" style="width: 220px" />
+                        <el-input
+                            v-model="formData.remark"
+                            placeholder="备注"
+                            style="width: 220px"
+                        />
                     </el-form-item>
                     <el-form-item label="停用" prop="is_stop">
-                        <el-switch v-model="formData.is_stop" :active-value="1" :inactive-value="0" />
+                        <el-switch
+                            v-model="formData.is_stop"
+                            :active-value="1"
+                            :inactive-value="0"
+                        />
                     </el-form-item>
                 </el-form>
                 <div class="rc-header__actions">
@@ -43,9 +55,7 @@ import { ref, useTemplateRef, defineAsyncComponent } from 'vue'
 import { ruleChainAdd, ruleChainEdit, type type_rule_chain } from '@/api/iot/rule_chain'
 import feedback from '@/utils/feedback'
 
-const RuleChainDesigner = defineAsyncComponent(
-    () => import('@/components/rule-chain/index.vue')
-)
+const RuleChainDesigner = defineAsyncComponent(() => import('@/components/rule-chain/index.vue'))
 
 defineOptions({ name: 'ruleChainEditPopup' })
 const emit = defineEmits(['success'])

@@ -60,7 +60,11 @@
             </template>
 
             <!-- Webhook：输入回调地址 -->
-            <el-form-item v-else-if="model.service_type === 'webhook'" label="回调地址" prop="webhook_url">
+            <el-form-item
+                v-else-if="model.service_type === 'webhook'"
+                label="回调地址"
+                prop="webhook_url"
+            >
                 <el-input
                     v-model="model.webhook_url"
                     placeholder="https://example.com/webhook"

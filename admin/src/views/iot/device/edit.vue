@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -10,18 +10,33 @@
         >
             <el-form ref="formRef" :model="formData" label-width="110px" :rules="formRules">
                 <el-form-item label="设备名称" prop="name">
-                    <el-input v-model="formData.name" placeholder="请输入设备名称" clearable :maxlength="100" />
+                    <el-input
+                        v-model="formData.name"
+                        placeholder="请输入设备名称"
+                        clearable
+                        :maxlength="100"
+                    />
                 </el-form-item>
                 <el-form-item label="设备编号" prop="sn">
-                    <el-input v-model="formData.sn" placeholder="请输入设备编号(SN)" clearable :maxlength="64" />
+                    <el-input
+                        v-model="formData.sn"
+                        placeholder="请输入设备编号(SN)"
+                        clearable
+                        :maxlength="64"
+                    />
                 </el-form-item>
                 <el-form-item label="所属产品" prop="product_id">
-                    <el-select v-model="formData.product_id" placeholder="请选择产品" clearable class="flex-1">
+                    <el-select
+                        v-model="formData.product_id"
+                        placeholder="请选择产品"
+                        clearable
+                        class="flex-1"
+                    >
                         <el-option
                             v-for="p in products"
                             :key="p.id"
                             :label="p.name"
-                            :value="(p.id as string)"
+                            :value="p.id as string"
                         />
                     </el-select>
                 </el-form-item>
@@ -40,12 +55,17 @@
                 </el-form-item>
                 <el-form-item label="网关设备" prop="gateway_id">
                     <div class="w-full">
-                        <el-select v-model="formData.gateway_id" placeholder="请选择网关设备" clearable class="w-full">
+                        <el-select
+                            v-model="formData.gateway_id"
+                            placeholder="请选择网关设备"
+                            clearable
+                            class="w-full"
+                        >
                             <el-option
                                 v-for="d in gatewayOptions"
                                 :key="d.id"
                                 :label="d.name"
-                                :value="(d.id as string)"
+                                :value="d.id as string"
                             />
                         </el-select>
                         <div class="form-tips">仅可选择所属产品为网关设备/边缘主机的设备</div>
@@ -63,14 +83,29 @@
                             class="w-full"
                         />
                         <div class="form-tips">
-                            连续多少秒未收到本机报文则判为离线；留 0 表示跟随所属产品的配置，填具体值则为本机自定义（不随产品变更）
+                            连续多少秒未收到本机报文则判为离线；留 0
+                            表示跟随所属产品的配置，填具体值则为本机自定义（不随产品变更）
                         </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="经纬度">
                     <div class="flex items-center gap-2 w-full">
-                        <el-input-number v-model="formData.longitude" :precision="7" :step="0.0001" :controls="false" placeholder="经度" class="flex-1" />
-                        <el-input-number v-model="formData.latitude" :precision="7" :step="0.0001" :controls="false" placeholder="纬度" class="flex-1" />
+                        <el-input-number
+                            v-model="formData.longitude"
+                            :precision="7"
+                            :step="0.0001"
+                            :controls="false"
+                            placeholder="经度"
+                            class="flex-1"
+                        />
+                        <el-input-number
+                            v-model="formData.latitude"
+                            :precision="7"
+                            :step="0.0001"
+                            :controls="false"
+                            placeholder="纬度"
+                            class="flex-1"
+                        />
                         <el-button type="primary" plain @click="handleOpenMap">
                             <template #icon><icon name="el-icon-Location" /></template>
                             选点
@@ -89,14 +124,28 @@
                             </template>
                             <div class="access-example">
                                 <div class="access-example__desc">
-                                    设备通过请求头 <code>X-Device-Sn</code>、<code>X-Access-Token</code> 鉴权上报，与后台登录态无关；所属产品的接入协议须为
-                                    <code>http</code>（或留空）。示例已填入本设备凭证，可直接复制到设备端联调。
+                                    设备通过请求头
+                                    <code>X-Device-Sn</code>、<code>X-Access-Token</code>
+                                    鉴权上报，与后台登录态无关；所属产品的接入协议须为
+                                    <code>http</code
+                                    >（或留空）。示例已填入本设备凭证，可直接复制到设备端联调。
                                 </div>
-                                <div v-for="ex in accessExamples" :key="ex.title" class="access-example__block">
+                                <div
+                                    v-for="ex in accessExamples"
+                                    :key="ex.title"
+                                    class="access-example__block"
+                                >
                                     <div class="access-example__head">
                                         <span class="access-example__title">{{ ex.title }}</span>
-                                        <el-button v-copy="ex.text" link type="primary" size="small">
-                                            <template #icon><icon name="el-icon-CopyDocument" /></template>
+                                        <el-button
+                                            v-copy="ex.text"
+                                            link
+                                            type="primary"
+                                            size="small"
+                                        >
+                                            <template #icon
+                                                ><icon name="el-icon-CopyDocument"
+                                            /></template>
                                             复制
                                         </el-button>
                                     </div>
@@ -107,25 +156,37 @@
                     </div>
                 </el-form-item>
                 <el-form-item label="备注" prop="remark">
-                    <el-input v-model="formData.remark" type="textarea" :rows="2" placeholder="请输入备注" :maxlength="255" />
+                    <el-input
+                        v-model="formData.remark"
+                        type="textarea"
+                        :rows="2"
+                        placeholder="请输入备注"
+                        :maxlength="255"
+                    />
                 </el-form-item>
             </el-form>
-        </popup>
-        <map-picker ref="mapPickerRef" :model-value="currentCoord" @confirm="handleMapConfirm" />
+        </Popup>
+        <MapPicker ref="mapPickerRef" :model-value="currentCoord" @confirm="handleMapConfirm" />
     </div>
 </template>
 <script lang="ts" setup>
-import { ref, computed, shallowRef } from 'vue'
 import type { FormInstance } from 'element-plus'
-import { deviceAdd, deviceEdit, deviceDetail, deviceLists, type type_iot_device } from '@/api/iot/device'
-import { productAll, nodeTypeSupportsGateway, type type_iot_product } from '@/api/iot/product'
+import { computed, ref, shallowRef } from 'vue'
+import {
+    deviceAdd,
+    deviceDetail,
+    deviceEdit,
+    deviceLists,
+    type type_iot_device
+} from '@/api/iot/device'
 import { deviceSpaceAll } from '@/api/iot/device_space'
-import Popup from '@/components/popup/index.vue'
+import { nodeTypeSupportsGateway, productAll, type type_iot_product } from '@/api/iot/product'
 import MapPicker from '@/components/map-picker/index.vue'
 import type { MapCoordinate } from '@/components/map-picker/type'
+import Popup from '@/components/popup/index.vue'
+import { useReactiveWithReset } from '@/hooks/useReactiveWithReset'
 import feedback from '@/utils/feedback'
 import { arrayToTree } from '@/utils/util'
-import { useReactiveWithReset } from '@/hooks/useReactiveWithReset'
 
 const emit = defineEmits(['success', 'close'])
 const formRef = shallowRef<FormInstance>()
@@ -200,7 +261,10 @@ const accessExamples = computed(() => {
 const handleSubmit = async () => {
     await formRef.value?.validate()
     // el-input-number 被清空时是 undefined/null：归 0 再提交（0 = 跟随产品值），避免后端收到 null
-    const payload = { ...formData, offline_timeout: formData.offline_timeout || 0 }
+    const payload = {
+        ...formData,
+        offline_timeout: formData.offline_timeout || 0
+    }
     mode.value == 'edit' ? await deviceEdit(payload) : await deviceAdd(payload)
     popupRef.value?.close()
     feedback.msgSuccess('操作成功')

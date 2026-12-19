@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -10,10 +10,20 @@
         >
             <el-form ref="formRef" :model="formData" label-width="110px" :rules="formRules">
                 <el-form-item label="产品编码" prop="code">
-                    <el-input v-model="formData.code" placeholder="请输入产品编码" clearable :maxlength="64" />
+                    <el-input
+                        v-model="formData.code"
+                        placeholder="请输入产品编码"
+                        clearable
+                        :maxlength="64"
+                    />
                 </el-form-item>
                 <el-form-item label="产品名称" prop="name">
-                    <el-input v-model="formData.name" placeholder="请输入产品名称" clearable :maxlength="100" />
+                    <el-input
+                        v-model="formData.name"
+                        placeholder="请输入产品名称"
+                        clearable
+                        :maxlength="100"
+                    />
                 </el-form-item>
                 <el-form-item label="所属分类" prop="category_id">
                     <el-tree-select
@@ -30,16 +40,28 @@
                 </el-form-item>
                 <el-form-item label="节点类型" prop="device_type">
                     <div class="w-full">
-                        <el-select v-model="formData.device_type" placeholder="请选择节点类型" clearable class="w-full">
+                        <el-select
+                            v-model="formData.device_type"
+                            placeholder="请选择节点类型"
+                            clearable
+                            class="w-full"
+                        >
                             <el-option label="直连设备" value="DEVICE" />
                             <el-option label="网关设备" value="GATEWAY" />
                             <el-option label="边缘主机" value="EDGE" />
                         </el-select>
-                        <div class="form-tips">网关设备/边缘主机可作为其他设备的网关，直连设备不能挂载子设备</div>
+                        <div class="form-tips">
+                            网关设备/边缘主机可作为其他设备的网关，直连设备不能挂载子设备
+                        </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="接入协议" prop="protocol">
-                    <el-select v-model="formData.protocol" placeholder="请选择接入协议" clearable class="flex-1">
+                    <el-select
+                        v-model="formData.protocol"
+                        placeholder="请选择接入协议"
+                        clearable
+                        class="flex-1"
+                    >
                         <el-option label="MQTT" value="mqtt" />
                         <el-option label="TCP" value="tcp" />
                         <el-option label="HTTP" value="http" />
@@ -58,7 +80,8 @@
                             class="w-full"
                         />
                         <div class="form-tips">
-                            必填：连续多少秒未收到报文则判为离线（1~86400 秒）；设备可单独配置，设备留 0 即用本产品的值
+                            必填：连续多少秒未收到报文则判为离线（1~86400
+                            秒）；设备可单独配置，设备留 0 即用本产品的值
                         </div>
                     </div>
                 </el-form-item>
@@ -69,10 +92,19 @@
                                 <template #icon><icon name="el-icon-Setting" /></template>
                                 可视化设计
                             </el-button>
-                            <el-tag v-if="thingModelCount" type="success">{{ thingModelCount }} 个属性</el-tag>
-                            <el-tag v-else-if="formData.thing_model" type="warning">自定义 JSON</el-tag>
+                            <el-tag v-if="thingModelCount" type="success"
+                                >{{ thingModelCount }} 个属性</el-tag
+                            >
+                            <el-tag v-else-if="formData.thing_model" type="warning"
+                                >自定义 JSON</el-tag
+                            >
                             <el-tag v-else type="info">未配置</el-tag>
-                            <el-button v-if="formData.thing_model" link type="danger" @click="formData.thing_model = ''">
+                            <el-button
+                                v-if="formData.thing_model"
+                                link
+                                type="danger"
+                                @click="formData.thing_model = ''"
+                            >
                                 清空
                             </el-button>
                         </div>
@@ -97,19 +129,26 @@
                             />
                         </el-select>
                         <div class="form-tips">
-                            解码/过滤/告警/存储/推送/通知等处理逻辑均由规则链图描述，请到「IoT · 规则链」配置；未选择则产品上报会被丢弃
+                            解码/过滤/告警/存储/推送/通知等处理逻辑均由规则链图描述，请到「IoT ·
+                            规则链」配置；未选择则产品上报会被丢弃
                         </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="备注" prop="remark">
-                    <el-input v-model="formData.remark" type="textarea" :rows="2" placeholder="请输入备注" :maxlength="255" />
+                    <el-input
+                        v-model="formData.remark"
+                        type="textarea"
+                        :rows="2"
+                        placeholder="请输入备注"
+                        :maxlength="255"
+                    />
                 </el-form-item>
                 <el-form-item label="状态" prop="is_stop">
                     <el-switch v-model="formData.is_stop" :active-value="0" :inactive-value="1" />
                 </el-form-item>
             </el-form>
-        </popup>
-        <thing-model-dialog ref="thingModelRef" v-model="formData.thing_model" />
+        </Popup>
+        <ThingModelDialog ref="thingModelRef" v-model="formData.thing_model" />
     </div>
 </template>
 <script lang="ts" setup>
@@ -181,12 +220,20 @@ const formRules = {
             trigger: ['blur', 'change']
         }
     ],
-    thing_model: [{ required: true, validator: validateThingModel, trigger: ['blur', 'change'] }]
+    thing_model: [
+        {
+            required: true,
+            validator: validateThingModel,
+            trigger: ['blur', 'change']
+        }
+    ]
 }
 
 const categoryFlat = ref<any[]>([])
 const categoryTreeOptions = computed(() =>
-    categoryFlat.value.length ? arrayToTree<any>(categoryFlat.value.map((i) => ({ ...i })) as any[], '') : []
+    categoryFlat.value.length
+        ? arrayToTree<any>(categoryFlat.value.map((i) => ({ ...i })) as any[], '')
+        : []
 )
 
 const handleSubmit = async () => {

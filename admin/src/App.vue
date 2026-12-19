@@ -17,11 +17,9 @@ const elConfig = {
     zIndex: 3000,
     locale: zhCn
 }
-watch(
-    [() => settingStore.theme, isDark],
-    ([color, dark]) => applyTheme(color, dark),
-    { immediate: true }
-)
+watch([() => settingStore.theme, isDark], ([color, dark]) => applyTheme(color, dark), {
+    immediate: true
+})
 
 onMounted(async () => {
     // 获取配置

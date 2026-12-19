@@ -8,7 +8,9 @@
                 <div
                     class="login-form bg-body flex flex-col justify-center px-10 py-10 md:w-[400px] w-[375px] flex-none mx-auto"
                 >
-                    <div class="text-center text-3xl font-medium mb-8">{{ config.webName }}</div>
+                    <div class="text-center text-3xl font-medium mb-8">
+                        {{ config.webName }}
+                    </div>
 
                     <el-form ref="formRef" :model="formData" :rules="rules" autoComplete="off">
                         <el-form-item prop="email">
@@ -17,7 +19,7 @@
                                 type="text"
                                 autocomplete="off"
                                 placeholder="请输入邮箱"
-                                tabindex="1"
+                                tabindex="0"
                             >
                                 <template #prepend>
                                     <icon name="el-icon-User" />
@@ -34,7 +36,7 @@
                         <el-form-item prop="password">
                             <el-input
                                 v-model="formData.password"
-                                tabindex="1"
+                                tabindex="0"
                                 show-password
                                 placeholder="请输入密码"
                                 @keyup.enter="handleLoginClick"
@@ -54,7 +56,7 @@
                     </div>
                     <el-button
                         type="primary"
-                        tabindex="1"
+                        tabindex="0"
                         :loading="isLock"
                         @click="handleLoginClick"
                     >
@@ -80,14 +82,14 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, reactive, ref, useTemplateRef, defineAsyncComponent } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import type { FormInstance } from 'element-plus'
+import { computed, defineAsyncComponent, reactive, ref, useTemplateRef } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { PageEnum } from '@/enums/pageEnum'
+import { useLockFn } from '@/hooks/useLockFn'
 import LayoutFooter from '@/layout/components/footer.vue'
 import useAppStore from '@/stores/modules/app'
 import useUserStore from '@/stores/modules/user'
-import { PageEnum } from '@/enums/pageEnum'
-import { useLockFn } from '@/hooks/useLockFn'
 import { encryptPassword } from '@/utils/util'
 
 defineOptions({

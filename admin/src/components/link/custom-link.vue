@@ -26,9 +26,7 @@ defineProps({
         default: () => ({})
     }
 })
-const emit = defineEmits<{
-    (event: 'update:modelValue', value: Link): void
-}>()
+const emit = defineEmits<(event: 'update:modelValue', value: Link) => void>()
 
 const handleInput = (value: string) => {
     emit('update:modelValue', {

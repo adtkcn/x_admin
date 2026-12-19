@@ -75,16 +75,16 @@ const dialogVisible = ref(false)
 //     }
 // })
 
-    class formDataState {
-        apply_id = '' // 申请 id
-        history_id = '' //审批节点，空为发起人
-        remark = '' // 备注
-    }
+class formDataState {
+    apply_id = '' // 申请 id
+    history_id = '' //审批节点，空为发起人
+    remark = '' // 备注
+}
 const formData = reactive(new formDataState())
 const back_nodes = ref<type_flow_history[]>([])
 
-    const formRules = {
-        history_id: [
+const formRules = {
+    history_id: [
         {
             required: true,
             message: '请选择',

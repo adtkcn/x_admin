@@ -1,6 +1,6 @@
 <template>
     <div class="fabu-wgt">
-        <popup
+        <Popup
             ref="popupRef"
             title="热更新包"
             width="860px"
@@ -53,7 +53,7 @@
                     </template>
                 </vxe-column>
             </vxe-table>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

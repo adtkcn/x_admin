@@ -1,6 +1,6 @@
 <template>
     <div class="h-full">
-        <iframe :src="src" frameborder="0" width="100%" height="100%"></iframe>
+        <iframe :src="src" title="嵌入页面" frameborder="0" width="100%" height="100%"></iframe>
     </div>
 </template>
 

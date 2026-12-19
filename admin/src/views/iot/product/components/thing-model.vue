@@ -99,7 +99,12 @@
                 </el-table-column>
                 <el-table-column label="操作" width="150" align="center">
                     <template #default="{ $index }">
-                        <el-button link type="primary" :disabled="$index === 0" @click="handleMove($index, -1)">
+                        <el-button
+                            link
+                            type="primary"
+                            :disabled="$index === 0"
+                            @click="handleMove($index, -1)"
+                        >
                             上移
                         </el-button>
                         <el-button
@@ -200,7 +205,7 @@ const loadFromRaw = (raw?: string) => {
     structureError.value = res.error || ''
     activeTab.value = res.error ? 'json' : 'table'
     properties.value = res.properties
-    jsonText.value = res.error ? (raw || '') : serializeThingModel(res.properties)
+    jsonText.value = res.error ? raw || '' : serializeThingModel(res.properties)
 }
 
 // 切换视图：radio-group 的 v-model 改值即生效，只能在变更后把不一致的那侧校正

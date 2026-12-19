@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popuptitle"
             :async="true"
@@ -20,7 +20,7 @@
                     <span v-text="formData.Sort"></span>
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -101,7 +101,7 @@ const getDetail = async (row: Record<string, any>) => {
 const setFormData = async (data: Record<string, any>) => {
     for (const key in formData) {
         if (data[key] != null && data[key] != undefined) {
-            //@ts-ignore
+            //@ts-expect-error
             formData[key] = data[key]
         }
     }

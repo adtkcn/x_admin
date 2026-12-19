@@ -42,7 +42,7 @@ import type {
     FormFieldListType,
     FieldListType,
     NodeKey,
-    FieldAuthMap,
+    FieldAuthMap
 } from './property.type'
 import { nodeKeyOf, defaultProps } from './property.type'
 
@@ -73,7 +73,7 @@ const open = (newNode: NodeType, newFieldList: FormFieldListType[]) => {
     // 保证「取消」时本次编辑不生效
     nodeProps.value = {
         ...defaultProps(key),
-        ...structuredClone(toRaw(newNode.properties?.[key]) ?? {}),
+        ...structuredClone(toRaw(newNode.properties?.[key]) ?? {})
     }
 
     fieldList.value = newFieldList.map((item) => {
@@ -84,7 +84,7 @@ const open = (newNode: NodeType, newFieldList: FormFieldListType[]) => {
             auth:
                 (key
                     ? (newNode?.properties?.[key as NodeKey] as any)?.field_auth?.[item?.id]
-                    : undefined) || 1,
+                    : undefined) || 1
         }
     })
     drawerVisible.value = true
@@ -100,7 +100,7 @@ const confirm = () => {
         nodeProps.value.field_auth = field_auth
     }
     emit('setProperties', toRaw(node.value), {
-        [nodeKey.value as string]: toRaw(nodeProps.value),
+        [nodeKey.value as string]: toRaw(nodeProps.value)
     })
     drawerVisible.value = false
 }

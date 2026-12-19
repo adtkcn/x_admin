@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -62,7 +62,8 @@
                                     <template #title>
                                         <div class="collapse-title">
                                             <span>
-                                                {{ user.city }} {{ user.browser }}：{{ user.ip }}
+                                                {{ user.city }}
+                                                {{ user.browser }}：{{ user.ip }}
                                             </span>
 
                                             <span>
@@ -100,7 +101,7 @@
                     </el-card>
                 </el-col>
             </el-row>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -167,7 +168,7 @@ const open = (type = 'add') => {
 const setFormData = async (data: Record<string, any>) => {
     for (const key in formData) {
         if (data[key] != null && data[key] != undefined) {
-            //@ts-ignore
+            //@ts-expect-error
             formData[key] = data[key]
         }
     }

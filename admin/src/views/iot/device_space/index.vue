@@ -2,7 +2,11 @@
     <div class="device-space-lists">
         <el-card class="border-none!" shadow="never">
             <div>
-                <el-button v-perms="['admin:iot:deviceSpace:add']" type="primary" @click="handleAdd()">
+                <el-button
+                    v-perms="['admin:iot:deviceSpace:add']"
+                    type="primary"
+                    @click="handleAdd()"
+                >
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>

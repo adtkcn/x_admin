@@ -29,9 +29,7 @@ const props = defineProps({
         required: true
     }
 })
-const emit = defineEmits<{
-    (event: 'update:modelValue', value: any): void
-}>()
+const emit = defineEmits<(event: 'update:modelValue', value: any) => void>()
 
 const menus = ref([
     {

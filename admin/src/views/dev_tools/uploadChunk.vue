@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import UploadChunk, { ChunkUploadResult } from '@/components/upload-chunk'
+import UploadChunk, { type ChunkUploadResult } from '@/components/upload-chunk'
 import feedback from '@/utils/feedback'
 
 const uploadChunkRef = ref<InstanceType<typeof UploadChunk>>()

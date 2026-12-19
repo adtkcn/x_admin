@@ -16,7 +16,7 @@
                         :key="item.type"
                         @click="sidebarTheme = item.type"
                     >
-                        <img :src="item.image" width="52" height="36" />
+                        <img :src="item.image" width="52" height="36" alt="主题预览" />
                         <icon
                             v-if="sidebarTheme == item.type"
                             class="icon-select"

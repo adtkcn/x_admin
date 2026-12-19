@@ -52,9 +52,7 @@ const props = defineProps<{
     code: Record<string, string>
 }>()
 
-const emit = defineEmits<{
-    (event: 'update:modelValue', value: boolean): void
-}>()
+const emit = defineEmits<(event: 'update:modelValue', value: boolean) => void>()
 const { toClipboard } = useClipboard()
 
 const handleCopy = async (text: string) => {

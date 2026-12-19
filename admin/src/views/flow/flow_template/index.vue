@@ -98,19 +98,20 @@
     </div>
 </template>
 <script lang="ts" setup>
-import { shallowRef, reactive, defineAsyncComponent } from 'vue'
-import {
-    flow_template_delete,
-    flow_template_lists,
-    flow_template_edit,
-    flow_template_add
-} from '@/api/flow/flow_template'
+import { defineAsyncComponent, reactive, shallowRef } from 'vue'
 import type { type_flow_template } from '@/api/flow/flow_template'
+import {
+    flow_template_add,
+    flow_template_delete,
+    flow_template_edit,
+    flow_template_lists
+} from '@/api/flow/flow_template'
 // 仅用于类型标注，运行时仍走下方的异步加载
 import type ApproverComponent from '@/components/flow/Approver.vue'
 import { useDictData } from '@/hooks/useDictOptions'
 import { usePaging } from '@/hooks/usePaging'
 import feedback from '@/utils/feedback'
+
 const Approver = defineAsyncComponent(() => import('@/components/flow/Approver.vue'))
 
 defineOptions({

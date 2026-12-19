@@ -22,7 +22,11 @@
                 </div>
             </div>
             <div class="bs__right">
-                <el-tag size="small" :type="wsStatus === 'open' ? 'success' : 'danger'" effect="dark">
+                <el-tag
+                    size="small"
+                    :type="wsStatus === 'open' ? 'success' : 'danger'"
+                    effect="dark"
+                >
                     {{ wsStatus === 'open' ? '实时推送已连接' : '实时推送未连接' }}
                 </el-tag>
                 <span class="bs__time">{{ timeText }}</span>
@@ -37,7 +41,9 @@
             <aside class="bs__side">
                 <div class="bs__panel-head">
                     <span>区域</span>
-                    <el-button link type="primary" size="small" @click="selectSpace('')">全部</el-button>
+                    <el-button link type="primary" size="small" @click="selectSpace('')"
+                        >全部</el-button
+                    >
                 </div>
                 <el-scrollbar class="bs__tree">
                     <el-tree
@@ -49,7 +55,7 @@
                         @node-click="handleTreeClick"
                     />
                 </el-scrollbar>
-                        </aside>
+            </aside>
 
             <!-- 右侧：地图 -->
             <div class="bs__map-wrap">
@@ -68,7 +74,17 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, computed, watch, onMounted, onBeforeUnmount, onActivated, onDeactivated, nextTick } from 'vue'
+import {
+    ref,
+    reactive,
+    computed,
+    watch,
+    onMounted,
+    onBeforeUnmount,
+    onActivated,
+    onDeactivated,
+    nextTick
+} from 'vue'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { deviceSpaceAll, type type_iot_device_space } from '@/api/iot/device_space'
 import { deviceMap, deviceState, type type_device_map_item } from '@/api/iot/device'
@@ -407,7 +423,7 @@ onBeforeUnmount(() => {
     flex: 1;
     min-height: 0;
 }
- 
+
 .bs__map-wrap {
     position: relative;
     flex: 1;
@@ -455,7 +471,9 @@ onBeforeUnmount(() => {
 }
 /* 告警级别色由 SeverityColor 内联给定，这里只补与地图光晕一致的描边 */
 .bs__legend .dot--lv {
-    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85) inset, 0 0 8px rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 0 0 1.5px rgba(255, 255, 255, 0.85) inset,
+        0 0 8px rgba(255, 255, 255, 0.25);
 }
 .bs__legend b {
     font-weight: 600;

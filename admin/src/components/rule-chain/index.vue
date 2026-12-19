@@ -93,7 +93,12 @@ function initLogicFlow(data: Record<string, any>) {
     // 且「编辑文本」与 textEdit:false 冲突）；空白/框选右键不需要菜单
     ;(instance.extension.menu as Menu).setMenuConfig({
         nodeMenu: [
-            { text: '属性配置', callback(node: any) { PropertyPanelRef.value?.open(node) } },
+            {
+                text: '属性配置',
+                callback(node: any) {
+                    PropertyPanelRef.value?.open(node)
+                }
+            },
             {
                 text: '删除',
                 callback(node: any) {
@@ -105,7 +110,12 @@ function initLogicFlow(data: Record<string, any>) {
             }
         ],
         edgeMenu: [
-            { text: '删除', callback(edge: any) { instance.deleteEdge(edge.id) } }
+            {
+                text: '删除',
+                callback(edge: any) {
+                    instance.deleteEdge(edge.id)
+                }
+            }
         ],
         graphMenu: false
     })
@@ -121,7 +131,7 @@ function initLogicFlow(data: Record<string, any>) {
         const srcId = e.data?.sourceNodeId
         if (!srcId) return
         const graph = instance.getGraphData() as Record<string, any>
-        const nodes = ((graph.nodes as RcNodeTypeData[]) || [])
+        const nodes = (graph.nodes as RcNodeTypeData[]) || []
         // 「输入」是固定起点，只能作源节点：任何边连入它都回滚
         const tgtNode = nodes.find((n) => n.id === e.data?.targetNodeId)
         if (rcNodeKeyOf(tgtNode?.type) === 'rule_trigger') {
@@ -134,7 +144,9 @@ function initLogicFlow(data: Record<string, any>) {
         if (rcNodeKeyOf(srcNode?.type) === 'rule_parallel' || outs.length <= 1) return
         // 事件派发中直接删边会干扰 LF 内部流程，延到下一拍再回滚
         setTimeout(() => instance.deleteEdge(e.data.id), 0)
-        ElMessage.warning(`「${srcNode?.text?.value ?? '该节点'}」只允许连接一个后续节点，分流请使用并行节点`)
+        ElMessage.warning(
+            `「${srcNode?.text?.value ?? '该节点'}」只允许连接一个后续节点，分流请使用并行节点`
+        )
     })
 }
 
@@ -144,7 +156,8 @@ function dragInNode(type: string, text = '') {
 
 // 输入节点默认存在：图中缺入口时自动补放（新建空图/旧数据），落在画布视觉中心
 function ensureTriggerNode(target: NonNullable<typeof lf.value>) {
-    const nodes = (target.getGraphData() as Record<string, any>)?.nodes as RcNodeTypeData[] | undefined
+    const nodes = (target.getGraphData() as Record<string, any>)?.nodes as
+        RcNodeTypeData[] | undefined
     if ((nodes || []).some((n) => rcNodeKeyOf(n.type) === 'rule_trigger')) return
     const { width, height } = target.graphModel
     target.addNode({ type: 'rule:trigger', x: width / 2, y: height / 2, text: '输入' })

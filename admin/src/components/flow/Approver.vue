@@ -98,7 +98,7 @@ interface StepItem {
     key: StepKey
 }
 
-const beforeUnload = function (e: BeforeUnloadEvent) {
+const beforeUnload = (e: BeforeUnloadEvent) => {
     e.preventDefault()
 
     e.returnValue = '离开网站可能会丢失您编辑得内容' // Gecko and Trident

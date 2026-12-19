@@ -1,6 +1,6 @@
 <template>
     <div class="data-table">
-        <popup
+        <Popup
             ref="popupRef"
             :clickModalClose="false"
             title="选择表"
@@ -41,7 +41,7 @@
             <div class="flex justify-end mt-4">
                 <pagination v-model="pager" @change="getLists" />
             </div>
-        </popup>
+        </Popup>
     </div>
 </template>
 
@@ -53,9 +53,7 @@ import { usePaging } from '@/hooks/usePaging'
 import { dataTable, selectTable } from '@/api/tools/code'
 import feedback from '@/utils/feedback'
 
-const emit = defineEmits<{
-    (event: 'success'): void
-}>()
+const emit = defineEmits<(event: 'success') => void>()
 
 const popupRef = shallowRef<InstanceType<typeof Popup>>()
 const tableRef = ref<any>()

@@ -158,7 +158,7 @@ const getWebsiteData = async () => {
     try {
         const data = await getWebsite()
         for (const key in formData) {
-            //@ts-ignore
+            //@ts-expect-error
             formData[key] = data[key]
         }
     } catch (error) {

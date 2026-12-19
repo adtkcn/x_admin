@@ -27,10 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
     layout: 'total, sizes, prev, pager, next, jumper'
 })
 
-const emit = defineEmits<{
-    (event: 'change'): void
-    // (event: 'update:modelValue', value: any): void
-}>()
+const emit = defineEmits<(event: 'change') => void>()
 const pager = defineModel<{
     page: number
     size: number

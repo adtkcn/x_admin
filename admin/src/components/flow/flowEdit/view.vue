@@ -26,9 +26,7 @@ const activeNodes = ref<any[]>([])
 const activeEdges = ref<any[]>([])
 const properties = ref<Record<string, any>>({})
 
-const emit = defineEmits<{
-    (e: 'gatewayStatus', status: { error: number; success: number }): void
-}>()
+const emit = defineEmits<(e: 'gatewayStatus', status: { error: number; success: number }) => void>()
 
 function initLogicFlow(data: any) {
     // 引入框选插件

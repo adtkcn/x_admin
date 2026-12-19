@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popuptitle"
             :async="true"
@@ -23,7 +23,7 @@
                     <editor v-model="formData.content" :height="500" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

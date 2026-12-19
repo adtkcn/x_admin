@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -32,7 +32,7 @@
                     <el-input v-model="formData.flow_name" placeholder="请输入流程名称" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>

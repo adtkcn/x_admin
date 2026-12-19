@@ -10,7 +10,12 @@
                 </el-form-item>
                 <el-form-item class="w-[220px]" label="所属产品">
                     <el-select v-model="queryParams.product_id" clearable placeholder="请选择产品">
-                        <el-option v-for="p in products" :key="p.id" :label="p.name" :value="(p.id as string)" />
+                        <el-option
+                            v-for="p in products"
+                            :key="p.id"
+                            :label="p.name"
+                            :value="p.id as string"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item class="w-[220px]" label="所属区域">
@@ -127,7 +132,12 @@
 </template>
 <script lang="ts" setup>
 import { ref, shallowRef, reactive, nextTick, onMounted } from 'vue'
-import { deviceLists, deviceDel, type type_iot_device_list, type type_iot_device } from '@/api/iot/device'
+import {
+    deviceLists,
+    deviceDel,
+    type type_iot_device_list,
+    type type_iot_device
+} from '@/api/iot/device'
 import { productAll, type type_iot_product } from '@/api/iot/product'
 import { deviceSpaceAll } from '@/api/iot/device_space'
 import { usePaging } from '@/hooks/usePaging'

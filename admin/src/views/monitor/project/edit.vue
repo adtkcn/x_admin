@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -55,7 +55,7 @@
                     <highlight-code :code="code" lang="javascript"></highlight-code>
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -89,10 +89,7 @@ const popupTitle = computed(() => {
     return mode.value == 'edit' ? '编辑监控项目' : '新增监控项目'
 })
 
-const {
-    state: formData,
-    setState
-} = useReactiveWithReset({
+const { state: formData, setState } = useReactiveWithReset({
     id: null,
     project_key: null,
     project_name: null,
@@ -169,7 +166,7 @@ const open = (type = 'add') => {
 const setFormData = async (data: Record<string, any>) => {
     for (const key in formData) {
         if (data[key] != null && data[key] != undefined) {
-            //@ts-ignore
+            //@ts-expect-error
             formData[key] = data[key]
         }
     }

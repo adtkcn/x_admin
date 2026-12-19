@@ -11,7 +11,7 @@ import {
 } from '@/api/file'
 import { usePaging } from '@/hooks/usePaging'
 import feedback from '@/utils/feedback'
-import { ElMessage, ElTree, type CheckboxValueType } from 'element-plus'
+import { ElMessage, type ElTree, type CheckboxValueType } from 'element-plus'
 import { shallowRef, ref, reactive } from 'vue'
 import type { Ref } from 'vue'
 

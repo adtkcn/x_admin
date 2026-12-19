@@ -134,7 +134,7 @@
                 <pagination v-model="pager" @change="getLists" />
             </div>
         </el-card>
-        <edit-popup v-if="showEdit" ref="editRef" @success="getLists" @close="showEdit = false" />
+        <EditPopup v-if="showEdit" ref="editRef" @success="getLists" @close="showEdit = false" />
         <DetailsPopup v-if="showDetails" ref="detailsRef" @close="showDetails = false" />
     </div>
 </template>
@@ -148,8 +148,7 @@ import {
     user_protocol_export_file
 } from '@/api/user/protocol'
 import type { type_user_protocol, type_user_protocol_query } from '@/api/user/protocol'
-// import type { VxeUI } from 'vxe-table'
-import { VxeUI, VxeTableInstance, VxeTableEvents, VxeTablePropTypes } from 'vxe-table'
+import type { VxeTableInstance } from 'vxe-table'
 
 import { usePaging } from '@/hooks/usePaging'
 import feedback from '@/utils/feedback'

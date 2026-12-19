@@ -49,10 +49,10 @@
     </div>
 </template>
 <script setup lang="ts">
-import VerifySlide from './Verify/VerifySlide.vue'
-import VerifyPoints from './Verify/VerifyPoints.vue'
-import { computed, ref, useTemplateRef } from 'vue'
 import type { PropType } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
+import VerifyPoints from './Verify/VerifyPoints.vue'
+import VerifySlide from './Verify/VerifySlide.vue'
 
 defineOptions({ name: 'Vue3Verify' })
 
@@ -188,7 +188,7 @@ defineExpose({ show, refresh, closeBox })
 }
 
 .iconfont {
-    font-family: 'iconfont' !important;
+    font-family: 'iconfont', sans-serif !important;
     font-size: 16px;
     font-style: normal;
     -webkit-font-smoothing: antialiased;

@@ -18,6 +18,7 @@ coverage
 # unplugin-auto-import
 auto-imports.d.ts
 components.d.ts
+.eslintrc-auto-import.json
 
 /cypress/videos/
 /cypress/screenshots/

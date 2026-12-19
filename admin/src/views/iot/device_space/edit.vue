@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -23,7 +23,12 @@
                     />
                 </el-form-item>
                 <el-form-item label="区域名称" prop="name">
-                    <el-input v-model="formData.name" placeholder="请输入区域名称" clearable :maxlength="100" />
+                    <el-input
+                        v-model="formData.name"
+                        placeholder="请输入区域名称"
+                        clearable
+                        :maxlength="100"
+                    />
                 </el-form-item>
                 <el-form-item label="区域范围" prop="geojson">
                     <div class="w-full">
@@ -34,11 +39,18 @@
                             </el-button>
                             <el-tag v-if="formData.geojson" type="success">已绘制</el-tag>
                             <el-tag v-else type="info">未绘制</el-tag>
-                            <el-button v-if="formData.geojson" link type="danger" @click="formData.geojson = ''">
+                            <el-button
+                                v-if="formData.geojson"
+                                link
+                                type="danger"
+                                @click="formData.geojson = ''"
+                            >
                                 清除
                             </el-button>
                         </div>
-                        <div class="form-tips">用于在地图上圈定该区域的地理围栏范围（GeoJSON Polygon）</div>
+                        <div class="form-tips">
+                            用于在地图上圈定该区域的地理围栏范围（GeoJSON Polygon）
+                        </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="排序" prop="sort">
@@ -48,28 +60,35 @@
                     </div>
                 </el-form-item>
                 <el-form-item label="备注" prop="remark">
-                    <el-input v-model="formData.remark" type="textarea" :rows="2" placeholder="请输入备注" clearable :maxlength="255" />
+                    <el-input
+                        v-model="formData.remark"
+                        type="textarea"
+                        :rows="2"
+                        placeholder="请输入备注"
+                        clearable
+                        :maxlength="255"
+                    />
                 </el-form-item>
             </el-form>
-        </popup>
-        <map-area-picker v-model="formData.geojson" ref="areaPickerRef" />
+        </Popup>
+        <MapAreaPicker v-model="formData.geojson" ref="areaPickerRef" />
     </div>
 </template>
 <script lang="ts" setup>
-import { ref, computed, shallowRef } from 'vue'
 import type { FormInstance } from 'element-plus'
+import { computed, ref, shallowRef } from 'vue'
 import {
-    deviceSpaceAll,
     deviceSpaceAdd,
-    deviceSpaceEdit,
+    deviceSpaceAll,
     deviceSpaceDetail,
+    deviceSpaceEdit,
     type type_iot_device_space
 } from '@/api/iot/device_space'
-import Popup from '@/components/popup/index.vue'
 import MapAreaPicker from '@/components/map-area-picker/index.vue'
+import Popup from '@/components/popup/index.vue'
+import { useReactiveWithReset } from '@/hooks/useReactiveWithReset'
 import feedback from '@/utils/feedback'
 import { arrayToTree } from '@/utils/util'
-import { useReactiveWithReset } from '@/hooks/useReactiveWithReset'
 
 const emit = defineEmits(['success', 'close'])
 const formRef = shallowRef<FormInstance>()
@@ -124,10 +143,7 @@ const markDisabled = (list: any[], disabledIds: Set<string>): any[] =>
 
 const spaceTreeOptions = computed(() => {
     if (!flatList.value.length) return []
-    const tree = arrayToTree<any>(
-        flatList.value.map((item) => ({ ...item })) as any[],
-        ''
-    )
+    const tree = arrayToTree<any>(flatList.value.map((item) => ({ ...item })) as any[], '')
     if (!formData.id) return tree
     const disabledIds = collectSelfAndDescendants(tree, formData.id as string)
     return markDisabled(tree, disabledIds)

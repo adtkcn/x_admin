@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             title="预览定时任务"
             :async="true"
@@ -23,7 +23,7 @@
                     <dict-value :options="dictData.status" :value="formData.status" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 

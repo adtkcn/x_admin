@@ -3,7 +3,9 @@
         <el-form-item label="告警脚本">
             <div class="rc-alarm__script">
                 <div class="rc-tip">
-                    实现 <code>run(values, sn)</code>，只返回数字：0=不告警/恢复，非 0 即告警级别（危害升序：-1=故障、1=轻微、2=严重，3+ 预留；故障危害最轻但优先于其他告警）；返回其它类型按不告警处理。留空则本节点不触发告警。
+                    实现 <code>run(values, sn)</code>，只返回数字：0=不告警/恢复，非 0
+                    即告警级别（危害升序：-1=故障、1=轻微、2=严重，3+
+                    预留；故障危害最轻但优先于其他告警）；返回其它类型按不告警处理。留空则本节点不触发告警。
                 </div>
                 <ScriptEditor
                     v-model="model.script"
@@ -19,7 +21,9 @@
         </el-form-item>
         <el-form-item label="恢复确认(秒)">
             <el-input-number v-model="model.recover" :min="0" :max="86400" :controls="false" />
-            <div class="rc-tip">报警后需恢复正常连续满该时长才收尾，期间再命中则重新计时，0=恢复正常即收</div>
+            <div class="rc-tip">
+                报警后需恢复正常连续满该时长才收尾，期间再命中则重新计时，0=恢复正常即收
+            </div>
         </el-form-item>
     </el-form>
 </template>

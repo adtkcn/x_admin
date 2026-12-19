@@ -19,6 +19,7 @@
                                     <img
                                         class="h-[12px] mr-3"
                                         src="@/assets/images/icon_folder.png"
+                                        alt="文件夹"
                                     />
                                     <span class="flex-1 truncate mr-2">
                                         <overflow-tooltip :content="data.name" />
@@ -206,7 +207,7 @@
                         >
                             删除
                         </el-button>
-                        <popup
+                        <Popup
                             v-perms="['admin:common:album:albumMove']"
                             class="ml-3 inline"
                             :disabled="!select.length"
@@ -226,7 +227,7 @@
                                     ></el-option>
                                 </template>
                             </el-select>
-                        </popup>
+                        </Popup>
                     </template>
                 </div>
                 <pagination

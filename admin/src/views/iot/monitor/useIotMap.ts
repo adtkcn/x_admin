@@ -90,7 +90,7 @@ export function useIotMap(opts: UseIotMapOptions) {
 
     const areasFeatureCollection = () => {
         // 选中区域时展示该区域及其直接子级（一层）轮廓；未选中(全部)时只展示第一级根区域
-        let idSet: Set<string> | null = null
+        let idSet: Set<string>
         if (currentSpace.value) {
             idSet = new Set([currentSpace.value])
             for (const s of spaces.value) {

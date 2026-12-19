@@ -4,7 +4,7 @@
  * 这些函数只依赖「视图扫描结果」与「菜单路由配置」，不引用 router 实例、userStore 等运行时状态，
  * 因此被单独拆出，以避免 router/index.ts 与 stores/modules/user 之间形成循环依赖。
  */
-import { type RouteRecordRaw } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
 import { MenuEnum } from '@/enums/appEnums'
 import { isExternal } from '@/utils/validate'
 import { LAYOUT, Empty } from './routes'
@@ -45,7 +45,7 @@ export function createRouteRecord(route: any, firstRoute: boolean): RouteRecordR
         // params 解析失败则忽略，query 保留原始值
     }
     // 菜单为后端动态结构，注入 meta 时类型无法静态校验
-    // @ts-ignore
+    // @ts-expect-error
     const routeRecord: RouteRecordRaw = {
         path: isExternal(route.paths) ? route.paths : firstRoute ? `/${route.paths}` : route.paths,
         name: Symbol(route.paths),

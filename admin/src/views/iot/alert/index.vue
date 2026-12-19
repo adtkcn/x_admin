@@ -7,7 +7,12 @@
                 </el-form-item>
                 <el-form-item class="w-[220px]" label="所属产品">
                     <el-select v-model="queryParams.product_id" clearable placeholder="请选择产品">
-                        <el-option v-for="p in products" :key="p.id" :label="p.name" :value="(p.id as string)" />
+                        <el-option
+                            v-for="p in products"
+                            :key="p.id"
+                            :label="p.name"
+                            :value="p.id as string"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item class="w-[220px]" label="所属区域">
@@ -29,7 +34,12 @@
                 </el-form-item>
                 <el-form-item class="w-[160px]" label="告警级别">
                     <el-select v-model="queryParams.severity" clearable placeholder="全部">
-                        <el-option v-for="lv in SeverityLevels" :key="lv" :label="SeverityMap[lv]" :value="lv" />
+                        <el-option
+                            v-for="lv in SeverityLevels"
+                            :key="lv"
+                            :label="SeverityMap[lv]"
+                            :value="lv"
+                        />
                     </el-select>
                 </el-form-item>
                 <el-form-item label="触发时间">

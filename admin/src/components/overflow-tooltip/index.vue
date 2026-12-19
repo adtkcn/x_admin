@@ -37,7 +37,7 @@ const textRef = useTemplateRef<HTMLElement>('textRef')
 const disabled = ref(false)
 
 useEventListener(textRef, 'mouseenter', () => {
-    if (textRef.value?.scrollWidth! > textRef.value?.offsetWidth!) {
+    if (textRef.value && textRef.value.scrollWidth > textRef.value.offsetWidth) {
         disabled.value = false
     } else {
         disabled.value = true

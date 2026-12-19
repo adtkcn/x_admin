@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -38,7 +38,7 @@
                     />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -61,10 +61,7 @@ const popupTitle = computed(() => {
     return mode.value == 'edit' ? '编辑字典类型' : '新增字典类型'
 })
 
-const {
-    state: formData,
-    setState
-} = useReactiveWithReset<type_setting_dict_type_edit>({
+const { state: formData, setState } = useReactiveWithReset<type_setting_dict_type_edit>({
     id: '',
     dict_name: '',
     dict_type: '',

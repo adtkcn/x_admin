@@ -1,6 +1,6 @@
 <template>
     <div class="material-picker">
-        <popup
+        <Popup
             ref="popupRef"
             width="90%"
             custom-class="body-padding"
@@ -20,7 +20,10 @@
                         <template v-slot:item="{ element, index }">
                             <div
                                 class="material-preview"
-                                :class="{ 'is-disabled': disabled, 'is-one': limit == 1 }"
+                                :class="{
+                                    'is-disabled': disabled,
+                                    'is-one': limit == 1
+                                }"
                                 @click="showPopup(index)"
                             >
                                 <del-wrap @close="deleteImg(index)">
@@ -108,7 +111,7 @@
                     </el-scrollbar>
                 </div>
             </div>
-        </popup>
+        </Popup>
 
         <preview v-model="showPreview" :url="previewUrl" />
     </div>

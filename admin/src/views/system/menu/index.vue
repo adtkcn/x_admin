@@ -128,7 +128,7 @@ import EditPopup from './edit.vue'
 import feedback from '@/utils/feedback'
 import { queryHierarchy } from '@/utils/flatTreeUtils'
 
-import { VxeUI, VxeTableInstance, VxeTableEvents, VxeTablePropTypes } from 'vxe-table'
+import { VxeUI, type VxeTableInstance, VxeTableEvents, type VxeTablePropTypes } from 'vxe-table'
 
 defineOptions({
     name: 'MenuView'

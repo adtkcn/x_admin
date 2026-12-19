@@ -81,7 +81,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { systemLoginLogLists, type_system_login_log_resp } from '@/api/setting/system'
+import { systemLoginLogLists, type type_system_login_log_resp } from '@/api/setting/system'
 import { usePaging } from '@/hooks/usePaging'
 defineOptions({
     name: 'login-log'
@@ -110,12 +110,11 @@ const statusOptions = ref<Array<any>>([
     }
 ])
 
-const { pager, getLists, resetParams, resetPage, handleIndex } = usePaging<
-    type_system_login_log_resp
->({
-    fetchFun: systemLoginLogLists,
-    params: formData.value
-})
+const { pager, getLists, resetParams, resetPage, handleIndex } =
+    usePaging<type_system_login_log_resp>({
+        fetchFun: systemLoginLogLists,
+        params: formData.value
+    })
 
 getLists()
 </script>

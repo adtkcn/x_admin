@@ -1,6 +1,6 @@
 <template>
     <div class="dict-type">
-        <popup
+        <Popup
             ref="popupRef"
             :title="typeTitle"
             :confirmButtonText="false"
@@ -86,8 +86,8 @@
                     </vxe-table>
                 </div>
             </div>
-        </popup>
-        <edit-popup v-if="showEdit" ref="editRef" @success="getLists" @close="showEdit = false" />
+        </Popup>
+        <EditPopup v-if="showEdit" ref="editRef" @success="getLists" @close="showEdit = false" />
     </div>
 </template>
 
@@ -96,7 +96,7 @@ import { computed, ref, shallowRef, nextTick } from 'vue'
 
 import Popup from '@/components/popup/index.vue'
 import { dictDataDelete, dictDataAll } from '@/api/setting/dict'
-import { type_setting_dict_data_resp } from '@/api/setting/dict'
+import type { type_setting_dict_data_resp } from '@/api/setting/dict'
 // import { useDictOptions } from '@/hooks/useDictOptions'
 
 import feedback from '@/utils/feedback'

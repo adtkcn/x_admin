@@ -1,6 +1,6 @@
 <template>
     <div class="item-edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -44,7 +44,9 @@
                             end-placeholder="结束时间"
                             clearable
                         />
-                        <div class="form-tips">留空表示不限，仅启用中且处于生效期内的素材会被 C 端取到</div>
+                        <div class="form-tips">
+                            留空表示不限，仅启用中且处于生效期内的素材会被 C 端取到
+                        </div>
                     </div>
                 </el-form-item>
                 <el-form-item label="排序" prop="sort">
@@ -76,7 +78,7 @@
                     <el-switch v-model="formData.status" :active-value="1" :inactive-value="0" />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 
@@ -126,9 +128,7 @@ const isText = computed(() => props.position?.type === 'text')
 
 const formRules = computed(() => ({
     title: [{ required: true, message: '请输入素材标题', trigger: ['blur'] }],
-    image: isText.value
-        ? []
-        : [{ required: true, message: '请上传素材图片', trigger: ['change'] }]
+    image: isText.value ? [] : [{ required: true, message: '请上传素材图片', trigger: ['change'] }]
 }))
 
 // 广告位建议尺寸：仅用于等比缩放预览，不校验图片实际像素
@@ -201,9 +201,7 @@ const getDetail = async (row: type_ad_item_resp) => {
             status: data.status ?? 1
         })
         timeRange.value =
-            data.start_time || data.end_time
-                ? [data.start_time || '', data.end_time || '']
-                : null
+            data.start_time || data.end_time ? [data.start_time || '', data.end_time || ''] : null
     } catch (error) {
         console.error('素材详情获取失败:', error)
     }

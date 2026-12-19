@@ -14,7 +14,9 @@
         </el-form>
 
         <!-- 节点属性：按命名空间分发子面板 -->
-        <div v-if="nodeKey === 'rule_trigger'" class="rc-tip">输入节点：属性上报由此进入规则链，不可删除、无需配置。</div>
+        <div v-if="nodeKey === 'rule_trigger'" class="rc-tip">
+            输入节点：属性上报由此进入规则链，不可删除、无需配置。
+        </div>
         <template v-else>
             <Script
                 v-if="nodeKey === 'rule_decode'"
@@ -30,7 +32,9 @@
                 :template="RC_SCRIPT_TEMPLATES.rule_filter"
                 placeholder="function run(values, sn) {&#10;  return values.temp > 0&#10;}"
             ></Script>
-            <div v-else-if="nodeKey === 'rule_parallel'" class="rc-tip">并行节点：报文同时流向所有后续分支，是唯一允许连接多个后续节点的节点，无需配置。</div>
+            <div v-else-if="nodeKey === 'rule_parallel'" class="rc-tip">
+                并行节点：报文同时流向所有后续分支，是唯一允许连接多个后续节点的节点，无需配置。
+            </div>
             <Script
                 v-else-if="nodeKey === 'rule_bool'"
                 v-model="nodeProps"
@@ -39,8 +43,12 @@
                 placeholder="function run(values, sn) {&#10;  return values.temp > 30&#10;}"
             ></Script>
             <Alarm v-else-if="nodeKey === 'rule_alarm'" v-model="nodeProps"></Alarm>
-            <div v-else-if="nodeKey === 'rule_state'" class="rc-tip">状态快照节点：把流经的最新属性写入 Redis 快照，供管理端与大屏即时读取，无需配置。</div>
-            <div v-else-if="nodeKey === 'rule_history'" class="rc-tip">历史存储节点：把流经的属性追加写入时序历史表，无需配置。</div>
+            <div v-else-if="nodeKey === 'rule_state'" class="rc-tip">
+                状态快照节点：把流经的最新属性写入 Redis 快照，供管理端与大屏即时读取，无需配置。
+            </div>
+            <div v-else-if="nodeKey === 'rule_history'" class="rc-tip">
+                历史存储节点：把流经的属性追加写入时序历史表，无需配置。
+            </div>
             <Notify v-else-if="nodeKey === 'rule_notify'" v-model="nodeProps"></Notify>
         </template>
 
@@ -59,7 +67,13 @@ import Script from './Script.vue'
 import Alarm from './Alarm.vue'
 import Notify from './Notify.vue'
 import type { RcNodeKey, RcNodeTypeData } from '../rule.type'
-import { rcNodeKeyOf, rcDefaultProps, rcMetaOf, RC_SCRIPT_TEMPLATES, RC_SCRIPT_HINTS } from '../rule.type'
+import {
+    rcNodeKeyOf,
+    rcDefaultProps,
+    rcMetaOf,
+    RC_SCRIPT_TEMPLATES,
+    RC_SCRIPT_HINTS
+} from '../rule.type'
 
 defineOptions({ name: 'RcPropertyPanel' })
 const emit = defineEmits(['setProperties', 'renameNode'])

@@ -2,7 +2,11 @@
     <div class="product-category-lists">
         <el-card class="border-none!" shadow="never">
             <div>
-                <el-button v-perms="['admin:iot:productCategory:add']" type="primary" @click="handleAdd()">
+                <el-button
+                    v-perms="['admin:iot:productCategory:add']"
+                    type="primary"
+                    @click="handleAdd()"
+                >
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>

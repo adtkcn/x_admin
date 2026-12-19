@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, watch, nextTick, ref, toRaw, shallowRef } from 'vue'
-import { echarts, ECOption } from '@/utils/echart'
+import { echarts, type ECOption } from '@/utils/echart'
 
 // Props
 const props = withDefaults(
@@ -25,9 +25,7 @@ const props = withDefaults(
 )
 
 // Emits
-const emit = defineEmits<{
-    (e: 'chartInstance', instance: echarts.ECharts): void
-}>()
+const emit = defineEmits<(e: 'chartInstance', instance: echarts.ECharts) => void>()
 
 // Refs
 const chartRef = ref<HTMLDivElement | null>(null)

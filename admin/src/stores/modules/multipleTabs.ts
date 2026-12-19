@@ -147,7 +147,7 @@ const useTabsStore = defineStore('tabs', {
                 return
             }
             // 删除选中的tab
-            let toTab: TabItem | null = null
+            let toTab: TabItem
 
             if (index === 0) {
                 toTab = this.tabList[index]

@@ -19,7 +19,12 @@
                 class="flex-1"
                 placeholder="选择属性"
             >
-                <el-option v-for="opt in attrOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
+                <el-option
+                    v-for="opt in attrOptions"
+                    :key="opt.value"
+                    :label="opt.label"
+                    :value="opt.value"
+                />
             </el-select>
             <el-button type="primary" size="small" @click="load()">查询</el-button>
         </div>
@@ -51,10 +56,7 @@ const range = ref<[Date, Date]>(
     ]
 )
 // el-date-picker 的 default-time：面板里选完日期后时间部分的默认值（起 00:00:00，止 23:59:59）
-const defaultTime: [Date, Date] = [
-    new Date(2000, 0, 1, 0, 0, 0),
-    new Date(2000, 0, 1, 23, 59, 59)
-]
+const defaultTime: [Date, Date] = [new Date(2000, 0, 1, 0, 0, 0), new Date(2000, 0, 1, 23, 59, 59)]
 const trendRows = ref<type_device_data[]>([])
 const picked = ref<string[]>([])
 const loading = ref(false)
@@ -134,9 +136,7 @@ const render = () => {
         name: nameOf(k),
         type: 'line',
         showSymbol: false,
-        data: rows
-            .filter((r) => r.values && k in r.values)
-            .map((r) => [r.ts, Number(r.values![k])])
+        data: rows.filter((r) => r.values && k in r.values).map((r) => [r.ts, Number(r.values![k])])
     }))
     // 告警时间段高亮：把 markArea 挂到第一个有数据的 series 上
     if (props.highlightRange) {
@@ -170,7 +170,10 @@ const render = () => {
                 legend: { data: picked.value.map(nameOf), top: 5, left: 'center' },
                 grid: { left: 50, right: 20, top: 36, bottom: 68 },
                 // inside：图上滚轮/拖拽缩放；slider：底部可视化缩放轴（可拖拽区间、看缩略曲线）
-                dataZoom: [{ type: 'inside' }, { type: 'slider', height: 22, bottom: 12, brushSelect: false }],
+                dataZoom: [
+                    { type: 'inside' },
+                    { type: 'slider', height: 22, bottom: 12, brushSelect: false }
+                ],
                 xAxis: { type: 'time' },
                 yAxis: { type: 'value', scale: true },
                 series

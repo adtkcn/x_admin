@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -37,10 +37,17 @@
                     </div>
                 </el-form-item>
                 <el-form-item label="备注" prop="remark">
-                    <el-input v-model="formData.remark" type="textarea" :rows="2" placeholder="请输入备注" clearable :maxlength="255" />
+                    <el-input
+                        v-model="formData.remark"
+                        type="textarea"
+                        :rows="2"
+                        placeholder="请输入备注"
+                        clearable
+                        :maxlength="255"
+                    />
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -109,10 +116,7 @@ const markDisabled = (list: any[], disabledIds: Set<string>): any[] =>
 
 const categoryTreeOptions = computed(() => {
     if (!flatList.value.length) return []
-    const tree = arrayToTree<any>(
-        flatList.value.map((item) => ({ ...item })) as any[],
-        ''
-    )
+    const tree = arrayToTree<any>(flatList.value.map((item) => ({ ...item })) as any[], '')
     if (!formData.id) return tree
     const disabledIds = collectSelfAndDescendants(tree, formData.id as string)
     return markDisabled(tree, disabledIds)

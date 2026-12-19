@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             title="权限设置"
             :async="true"
@@ -31,17 +31,18 @@
                     </el-scrollbar>
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
-import { ref, useTemplateRef, nextTick, reactive } from 'vue'
 import type { CheckboxValueType, ElTree, FormInstance } from 'element-plus'
-import { roleDetail, roleEdit } from '@/api/perms/role'
+import { nextTick, reactive, ref, useTemplateRef } from 'vue'
 import { menuLists } from '@/api/perms/menu'
+import { roleDetail, roleEdit } from '@/api/perms/role'
 import Popup from '@/components/popup/index.vue'
-import { treeToArray, arrayToTree } from '@/utils/util'
 import feedback from '@/utils/feedback'
+import { arrayToTree, treeToArray } from '@/utils/util'
+
 const emit = defineEmits(['success', 'close'])
 const treeRef = useTemplateRef<InstanceType<typeof ElTree>>('treeRef')
 const formRef = useTemplateRef<FormInstance>('formRef')
@@ -72,8 +73,8 @@ const getOptions = async () => {
 // 获取所有选择的节点包括半选中节点
 const getDeptAllCheckedKeys = () => {
     const checkedKeys = treeRef.value?.getCheckedKeys()
-    const halfCheckedKeys = treeRef.value?.getHalfCheckedKeys()!
-    checkedKeys?.unshift.apply(checkedKeys, halfCheckedKeys)
+    const halfCheckedKeys = treeRef.value?.getHalfCheckedKeys() ?? []
+    checkedKeys?.unshift(...halfCheckedKeys)
     return checkedKeys
 }
 
@@ -86,11 +87,11 @@ const setDeptAllCheckedKeys = () => {
 }
 
 const handleExpand = (check: CheckboxValueType) => {
-    //@ts-ignore
-    const nodes = treeRef.value?.store._getAllNodes() as any[]
-    nodes.forEach((node) => {
-        node.expanded = check
-    })
+    const nodes = treeRef.value?.store._getAllNodes()
+    nodes &&
+        nodes.forEach((node) => {
+            node.expanded = Boolean(check)
+        })
 }
 
 const handleSelectAll = (check: CheckboxValueType) => {
@@ -128,16 +129,16 @@ const setFormData = async (row: Record<any, any>) => {
         const data = await roleDetail({
             id: row.id
         })
-    for (const key in formData) {
-        //@ts-ignore
-        if (data[key] != null && data[key] != undefined) {
-            //@ts-ignore
-            formData[key] = data[key]
+        for (const key in formData) {
+            //@ts-expect-error
+            if (data[key] != null && data[key] != undefined) {
+                //@ts-expect-error
+                formData[key] = data[key]
+            }
         }
-    }
-    nextTick(() => {
-        setDeptAllCheckedKeys()
-    })
+        nextTick(() => {
+            setDeptAllCheckedKeys()
+        })
     } catch (error) {
         console.error('角色权限详情获取失败:', error)
     }

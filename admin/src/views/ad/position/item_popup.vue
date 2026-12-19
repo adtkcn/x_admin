@@ -1,6 +1,6 @@
 <template>
     <div class="ad-item-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="`素材管理${position ? ' - ' + position.name : ''}`"
             width="80%"
@@ -87,8 +87,8 @@
             <div class="flex justify-end mt-4">
                 <pagination v-model="pager" @change="getLists" />
             </div>
-        </popup>
-        <item-edit-popup
+        </Popup>
+        <ItemEditPopup
             v-if="showEdit"
             ref="editRef"
             :position="position"

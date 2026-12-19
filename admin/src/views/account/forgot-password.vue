@@ -22,7 +22,7 @@
                                     type="email"
                                     autocomplete="off"
                                     placeholder="请输入注册邮箱"
-                                    tabindex="1"
+                                    tabindex="0"
                                 >
                                     <template #prepend>
                                         <icon name="el-icon-Message" />
@@ -31,7 +31,7 @@
                             </el-form-item>
                             <el-button
                                 type="primary"
-                                tabindex="2"
+                                tabindex="0"
                                 :loading="isLockSend"
                                 :disabled="countdown > 0"
                                 class="w-full"
@@ -48,7 +48,7 @@
                                     v-model.trim="formData.code"
                                     placeholder="请输入6位验证码"
                                     maxlength="6"
-                                    tabindex="1"
+                                    tabindex="0"
                                 >
                                     <template #prepend>
                                         <icon name="el-icon-ChatDotRound" />
@@ -61,7 +61,7 @@
                                     v-model="formData.password"
                                     show-password
                                     placeholder="请输入新密码（6-32位）"
-                                    tabindex="2"
+                                    tabindex="0"
                                 >
                                     <template #prepend>
                                         <icon name="el-icon-Lock" />
@@ -73,7 +73,7 @@
                                     v-model="formData.confirmPassword"
                                     show-password
                                     placeholder="请再次输入新密码"
-                                    tabindex="3"
+                                    tabindex="0"
                                     @keyup.enter="lockResetFn"
                                 >
                                     <template #prepend>
@@ -83,7 +83,7 @@
                             </el-form-item>
                             <el-button
                                 type="primary"
-                                tabindex="4"
+                                tabindex="0"
                                 :loading="isLockReset"
                                 class="w-full"
                                 @click="lockResetFn"
@@ -169,7 +169,7 @@ const formData = reactive({
     confirmPassword: ''
 })
 
-const validateConfirmPwd = (rule: any, value: string, callback: Function) => {
+const validateConfirmPwd = (rule: any, value: string, callback: (error?: Error) => void) => {
     if (value === '') {
         callback(new Error('请再次输入新密码'))
     } else if (value !== formData.password) {

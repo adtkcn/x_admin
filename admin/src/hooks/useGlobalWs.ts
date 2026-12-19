@@ -94,7 +94,9 @@ export function initGlobalWs() {
                 if (msg.type) {
                     wsBus.emit(msg)
                 }
-            } catch {}
+            } catch {
+                // 非 JSON 消息直接忽略
+            }
         }
     })
 }

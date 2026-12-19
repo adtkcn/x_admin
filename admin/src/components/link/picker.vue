@@ -10,9 +10,9 @@
                 />
             </template>
         </el-input>
-        <popup ref="popupRef" width="700px" title="链接选择" @confirm="handleConfirm">
+        <Popup ref="popupRef" width="700px" title="链接选择" @confirm="handleConfirm">
             <link-content v-model="activeLink" />
-        </popup>
+        </Popup>
     </div>
 </template>
 
@@ -30,9 +30,7 @@ const props = defineProps({
         default: false
     }
 })
-const emit = defineEmits<{
-    (event: 'update:modelValue', value: any): void
-}>()
+const emit = defineEmits<(event: 'update:modelValue', value: any) => void>()
 
 const popupRef = useTemplateRef<InstanceType<typeof Popup>>('popupRef')
 const activeLink = ref<Link>({ path: '', type: LinkTypeEnum.SHOP_PAGES })

@@ -1,6 +1,6 @@
 <template>
     <div class="edit-popup">
-        <popup
+        <Popup
             ref="popupRef"
             :title="popupTitle"
             :async="true"
@@ -191,7 +191,7 @@
                     </div>
                 </el-form-item>
             </el-form>
-        </popup>
+        </Popup>
     </div>
 </template>
 <script lang="ts" setup>
@@ -232,10 +232,7 @@ const querySearch = (queryString: string, cb: any) => {
     cb(results.map((item) => ({ value: item })))
 }
 
-const {
-    state: formData,
-    setState
-} = useReactiveWithReset<type_system_menu_edit>({
+const { state: formData, setState } = useReactiveWithReset<type_system_menu_edit>({
     id: '',
     pid: '',
     menu_type: MenuEnum.CATALOGUE,
@@ -289,7 +286,11 @@ const allMenuData = ref<type_system_menu_resp[]>([])
 const getMenu = async () => {
     const data = await menuLists()
     allMenuData.value = data.filter((item) => item.menu_type != MenuEnum.BUTTON)
-    const menu: type_system_menu_resp = { id: '', menu_name: '顶级', children: [] } as any
+    const menu: type_system_menu_resp = {
+        id: '',
+        menu_name: '顶级',
+        children: []
+    } as any
     menu.children = arrayToTree(allMenuData.value, '')
     menuOptions.value = [menu]
 }

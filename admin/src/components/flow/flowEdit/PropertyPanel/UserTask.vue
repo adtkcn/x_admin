@@ -74,7 +74,7 @@ import { deptAll } from '@/api/org/department'
 import { postAll } from '@/api/org/post'
 import { arrayToTree } from '@/utils/util'
 import type { FieldListType, UserTaskProps } from './property.type'
-import { type type_system_dept_resp } from '@/api/org/department'
+import type { type_system_dept_resp } from '@/api/org/department'
 
 // defineModel 直接暴露父层 v-model="nodeProps" 绑定的 user_task 私有属性，可读写
 const model = defineModel<UserTaskProps>({ required: true })

@@ -6,7 +6,11 @@
                     <el-input v-model="queryParams.keyword" clearable @keyup.enter="resetPage" />
                 </el-form-item>
                 <el-form-item class="w-[280px]" label="展示类型">
-                    <el-select v-model="queryParams.type" clearable :empty-values="[null, undefined]">
+                    <el-select
+                        v-model="queryParams.type"
+                        clearable
+                        :empty-values="[null, undefined]"
+                    >
                         <el-option label="全部" value="" />
                         <el-option
                             v-for="item in dictData.ad_type"
@@ -35,19 +39,13 @@
         </el-card>
         <el-card class="border-none! mt-4" shadow="never">
             <div>
-                <el-button
-                    v-perms="['admin:ad:position:add']"
-                    type="primary"
-                    @click="handleAdd"
-                >
+                <el-button v-perms="['admin:ad:position:add']" type="primary" @click="handleAdd">
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>
                     新增广告位
                 </el-button>
-                <el-button link type="primary"  @click="apiDocRef?.open()">      
-                    调用说明
-                </el-button>
+                <el-button link type="primary" @click="apiDocRef?.open()"> 调用说明 </el-button>
             </div>
             <vxe-table
                 class="mt-4"
