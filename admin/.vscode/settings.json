@@ -2,8 +2,9 @@
     "editor.detectIndentation": false,
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
+    "editor.defaultFormatter": "biomejs.biome",
     "editor.codeActionsOnSave": {
-        "source.fixAll.eslint": "explicit"
+        "source.fixAll.biome": "explicit"
     },
     "css.validate": false,
     "less.validate": false,
@@ -34,6 +35,6 @@
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.expand": false,
     "explorer.fileNesting.patterns": {
-        "package.json": ".env.*,pnpm-lock.yaml,tsconfig.json,global.d.ts,Dockerfile,.prettierrc,.npmrc,.editorconfig,.gitignore,.dockerignore,eslint.config.ts,components.d.ts"
+        "package.json": ".env.*,pnpm-lock.yaml,tsconfig.json,global.d.ts,Dockerfile,biome.json,.npmrc,.editorconfig,.gitignore,.dockerignore,components.d.ts"
     }
 }

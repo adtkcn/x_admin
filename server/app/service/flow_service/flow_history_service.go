@@ -228,7 +228,8 @@ func (service flowHistoryService) GetApprover(ApplyId string) (res []system_sche
 	adminModel := service.db.Model(&system_model.SystemAuthAdmin{}).Table(adminTbName + " AS admin")
 
 	where := map[string]any{}
-	if user_type == 1 {
+	switch user_type {
+	case 1:
 		if deptId != "" {
 			where["admin.dept_id"] = deptId
 			// adminModel.Or("admin.dept_id =?", deptId)
@@ -237,7 +238,7 @@ func (service flowHistoryService) GetApprover(ApplyId string) (res []system_sche
 			where["admin.post_id"] = postId
 			// adminModel.Or("admin.post_id =?", postId)
 		}
-	} else if user_type == 2 {
+	case 2:
 		// 申请人所在的部门负责人
 
 		applyUser, err := system_service.AdminService.Detail(applyDetail.ApplyUserId)
@@ -256,7 +257,7 @@ func (service flowHistoryService) GetApprover(ApplyId string) (res []system_sche
 		}
 		where["admin.id"] = deptDetails.DutyId
 
-	} else if user_type == 3 {
+	case 3:
 		if userId != "" {
 			where["admin.id"] = userId
 			// adminModel.Or("admin.id =?", userId)
@@ -406,14 +407,14 @@ func (service flowHistoryService) Pass(pass flow_schema.PassReq, AdminId string)
 	// 流转成功且下一节点为审批节点时，给下一个审批人推送站内待办提醒
 	if err == nil && isUserTask && pass.NextNodeAdminId != "" {
 		content := fmt.Sprintf("您有一条新的待办审批：%s（申请人：%s）", applyDetail.FlowName, applyDetail.ApplyUserNickname)
-		if nerr := notice_service.NoticeService.Send(false, notice_service.NoticePayload{
+		if nErr := notice_service.NoticeService.Send(false, notice_service.NoticePayload{
 			Type:       "warning",
 			Title:      "待办审批提醒",
 			Content:    content,
 			ReceiverID: pass.NextNodeAdminId,
 			SenderID:   AdminId,
-		}); nerr != nil {
-			core.Logger.Error("推送待办审批站内消息失败:", nerr)
+		}); nErr != nil {
+			core.Logger.Error("推送待办审批站内消息失败:", nErr)
 		}
 	}
 

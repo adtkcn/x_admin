@@ -11,7 +11,6 @@ import NProgress from 'nprogress'
 import router from '@/router'
 import { PageEnum } from '@/enums/pageEnum'
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface ApiResponse<T = any> {
     code: number
     data: T
