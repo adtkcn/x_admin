@@ -5,6 +5,7 @@ import { install } from './install'
 import './permission'
 
 import './styles/index.scss'
+import './styles/tailwind.css'
 
 const app = createApp(App)
 app.use(install)
