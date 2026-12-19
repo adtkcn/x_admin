@@ -18,7 +18,13 @@ const WHITE: [number, number, number] = [255, 255, 255]
 const BLACK: [number, number, number] = [0, 0, 0]
 function mix(hex: string, target: [number, number, number], ratio: number) {
     const h = hex.replace('#', '')
-    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+    const full =
+        h.length === 3
+            ? h
+                  .split('')
+                  .map((c) => c + c)
+                  .join('')
+            : h
     const n = parseInt(full, 16)
     const m = (a: number, t: number) => Math.round(a + (t - a) * ratio)
     return `rgb(${m((n >> 16) & 255, target[0])}, ${m((n >> 8) & 255, target[1])}, ${m(n & 255, target[2])})`

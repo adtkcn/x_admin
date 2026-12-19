@@ -1,4 +1,7 @@
-import { DiamondResizeModel, DiamondResizeView } from '@logicflow/extension/lib/NodeResize/node/DiamondResize'
+import {
+    DiamondResizeModel,
+    DiamondResizeView
+} from '@logicflow/extension/lib/NodeResize/node/DiamondResize'
 
 import { getShapeStyleFunction, getTextStyleFunction } from '../getShapeStyleUtil'
 
@@ -14,13 +17,21 @@ class DiamondModel extends DiamondResizeModel {
     }
     getNodeStyle(): ReturnType<DiamondResizeModel['getNodeStyle']> {
         const style = super.getNodeStyle()
-        const properties = this.properties as { backgroundColor?: string; borderColor?: string; borderWidth?: number }
-        return getShapeStyleFunction(style, properties) as ReturnType<DiamondResizeModel['getNodeStyle']>
+        const properties = this.properties as {
+            backgroundColor?: string
+            borderColor?: string
+            borderWidth?: number
+        }
+        return getShapeStyleFunction(style, properties) as ReturnType<
+            DiamondResizeModel['getNodeStyle']
+        >
     }
     getTextStyle(): ReturnType<DiamondResizeModel['getTextStyle']> {
         const style = super.getTextStyle()
         const properties = this.properties as { color?: string; fontSize?: number }
-        return getTextStyleFunction(style, properties) as ReturnType<DiamondResizeModel['getTextStyle']>
+        return getTextStyleFunction(style, properties) as ReturnType<
+            DiamondResizeModel['getTextStyle']
+        >
     }
     setToBottom() {
         this.zIndex = 0

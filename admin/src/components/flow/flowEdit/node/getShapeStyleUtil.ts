@@ -1,6 +1,9 @@
 type NodeShapeStyle = Record<string, unknown>
 
-export function getShapeStyleFunction(style: NodeShapeStyle, properties: Record<string, any>): NodeShapeStyle {
+export function getShapeStyleFunction(
+    style: NodeShapeStyle,
+    properties: Record<string, any>
+): NodeShapeStyle {
     const { backgroundColor, borderColor, borderWidth } = properties
     const newStyle: NodeShapeStyle = { ...style }
     if (backgroundColor) {
@@ -15,7 +18,10 @@ export function getShapeStyleFunction(style: NodeShapeStyle, properties: Record<
     return newStyle
 }
 
-export function getTextStyleFunction(style: NodeShapeStyle, properties: Record<string, any>): NodeShapeStyle {
+export function getTextStyleFunction(
+    style: NodeShapeStyle,
+    properties: Record<string, any>
+): NodeShapeStyle {
     const { color, fontSize } = properties
     const newStyle: NodeShapeStyle = { ...style }
     if (color) {

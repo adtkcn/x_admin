@@ -76,7 +76,12 @@ export type type_device_data = {
     ts: number
     values: Record<string, any>
 }
-export function deviceData(params: { id: string; start_ms?: number; end_ms?: number; limit?: number }) {
+export function deviceData(params: {
+    id: string
+    start_ms?: number
+    end_ms?: number
+    limit?: number
+}) {
     return request.get<type_device_data[]>({ url: '/iot/device/data', params })
 }
 

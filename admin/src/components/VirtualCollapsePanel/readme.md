@@ -2,11 +2,11 @@
 
 ```vue
 <VirtualCollapsePanel
-  ref="scrollbarRef"
-  :data="filterMarkers"
-  key-field="id"
-  name-field="name"
-  :min-item-size="40"
+    ref="scrollbarRef"
+    :data="filterMarkers"
+    key-field="id"
+    name-field="name"
+    :min-item-size="40"
 >
   <template #header="{ item }">
   </template>

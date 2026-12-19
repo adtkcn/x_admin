@@ -62,7 +62,7 @@ $loading-duration: 2s;
     }
     .dot::after,
     .dot::before {
-        content: '';
+        content: "";
         position: absolute;
         width: $dot-size;
         height: $dot-size;

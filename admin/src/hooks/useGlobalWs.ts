@@ -1,5 +1,5 @@
 import { ref, readonly, onUnmounted } from 'vue'
-import { useWebSocket, useIntervalFn, useEventBus } from '@vueuse/core' 
+import { useWebSocket, useIntervalFn, useEventBus } from '@vueuse/core'
 import useUserStore from '@/stores/modules/user'
 
 /** WS 消息事件类型，与后端 WsResponse 对应 */
@@ -73,7 +73,7 @@ export function initGlobalWs() {
         heartbeat: {
             message: 'ping',
             // interval: 10000,
-            scheduler: cb => useIntervalFn(cb, 30000),
+            scheduler: (cb) => useIntervalFn(cb, 30000),
             pongTimeout: 1000
         },
         autoReconnect: {

@@ -26,8 +26,16 @@ export interface UseIotMapOptions {
 }
 
 export function useIotMap(opts: UseIotMapOptions) {
-    const { container, points, spaces, currentSpace, getPopupValues, getPopupThingProps, onSelectSpace, onPopupOpen } =
-        opts
+    const {
+        container,
+        points,
+        spaces,
+        currentSpace,
+        getPopupValues,
+        getPopupThingProps,
+        onSelectSpace,
+        onPopupOpen
+    } = opts
 
     const map = shallowRef<MapLibreMap>()
     // popup 与其内部挂载的 Vue 应用：整个大屏共用一个实例，切设备只移点位、靠响应式重渲
@@ -298,7 +306,17 @@ export function useIotMap(opts: UseIotMapOptions) {
                         sevColor(2),
                         sevColor(2)
                     ],
-                    'circle-opacity': ['match', ['get', 'severity'], -1, 0.12, 1, 0.14, 2, 0.2, 0.3],
+                    'circle-opacity': [
+                        'match',
+                        ['get', 'severity'],
+                        -1,
+                        0.12,
+                        1,
+                        0.14,
+                        2,
+                        0.2,
+                        0.3
+                    ],
                     'circle-blur': 0.7
                 }
             } as any)
@@ -320,7 +338,17 @@ export function useIotMap(opts: UseIotMapOptions) {
                     'circle-color': [
                         'case',
                         ['!=', ['get', 'severity'], 0],
-                        ['match', ['get', 'severity'], -1, sevColor(-1), 1, sevColor(1), 2, sevColor(2), sevColor(2)],
+                        [
+                            'match',
+                            ['get', 'severity'],
+                            -1,
+                            sevColor(-1),
+                            1,
+                            sevColor(1),
+                            2,
+                            sevColor(2),
+                            sevColor(2)
+                        ],
                         ['==', ['get', 'status'], 1],
                         '#22c55e',
                         '#64748b'

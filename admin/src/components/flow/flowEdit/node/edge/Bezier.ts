@@ -14,7 +14,9 @@ class CustomBezierModel extends BezierEdgeModel {
     getTextStyle(): ReturnType<BezierEdgeModel['getTextStyle']> {
         const style = super.getTextStyle()
         const properties = this.properties as { color?: string; fontSize?: number }
-        return getTextStyleFunction(style, properties) as ReturnType<BezierEdgeModel['getTextStyle']>
+        return getTextStyleFunction(style, properties) as ReturnType<
+            BezierEdgeModel['getTextStyle']
+        >
     }
     getEdgeStyle(): Record<string, any> {
         const attributes = super.getEdgeStyle()

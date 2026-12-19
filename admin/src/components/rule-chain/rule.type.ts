@@ -79,15 +79,78 @@ export type RcNodeMeta = {
 }
 
 export const RC_NODE_META: RcNodeMeta[] = [
-    { type: 'rule:trigger', key: 'rule_trigger', label: '输入', shape: 'circle', color: '#67c23a', desc: '固定起点(不可删除)：属性上报由此进入' },
-    { type: 'rule:decode', key: 'rule_decode', label: '解码', shape: 'rect', color: '#409eff', desc: 'goja run(values) 产出属性' },
-    { type: 'rule:filter', key: 'rule_filter', label: '数据过滤', shape: 'rect', color: '#13c2c2', desc: 'goja run(values) 布尔放行，false 丢弃整条报文' },
-    { type: 'rule:parallel', key: 'rule_parallel', label: '并行', shape: 'diamond', color: '#e6a23c', desc: '所有子路径同时分流（唯一允许多个子连接的节点）' },
-    { type: 'rule:bool', key: 'rule_bool', label: '布尔', shape: 'diamond', color: '#722ed1', desc: '脚本返回 true 继续 / false 仅忽略本分支' },
-    { type: 'rule:alarm', key: 'rule_alarm', label: '告警', shape: 'rect', color: '#f56c6c', desc: 'goja run+持续/恢复状态机' },
-    { type: 'rule:state', key: 'rule_state', label: '状态快照', shape: 'rect', color: '#eb2f96', desc: '写 Redis 最新属性，供管理端/大屏即时读' },
-    { type: 'rule:history', key: 'rule_history', label: '历史存储', shape: 'rect', color: '#faad14', desc: '写 MySQL 时序历史表' },
-    { type: 'rule:notify', key: 'rule_notify', label: '通知', shape: 'rect', color: '#a0d911', desc: '站内/邮件/webhook' }
+    {
+        type: 'rule:trigger',
+        key: 'rule_trigger',
+        label: '输入',
+        shape: 'circle',
+        color: '#67c23a',
+        desc: '固定起点(不可删除)：属性上报由此进入'
+    },
+    {
+        type: 'rule:decode',
+        key: 'rule_decode',
+        label: '解码',
+        shape: 'rect',
+        color: '#409eff',
+        desc: 'goja run(values) 产出属性'
+    },
+    {
+        type: 'rule:filter',
+        key: 'rule_filter',
+        label: '数据过滤',
+        shape: 'rect',
+        color: '#13c2c2',
+        desc: 'goja run(values) 布尔放行，false 丢弃整条报文'
+    },
+    {
+        type: 'rule:parallel',
+        key: 'rule_parallel',
+        label: '并行',
+        shape: 'diamond',
+        color: '#e6a23c',
+        desc: '所有子路径同时分流（唯一允许多个子连接的节点）'
+    },
+    {
+        type: 'rule:bool',
+        key: 'rule_bool',
+        label: '布尔',
+        shape: 'diamond',
+        color: '#722ed1',
+        desc: '脚本返回 true 继续 / false 仅忽略本分支'
+    },
+    {
+        type: 'rule:alarm',
+        key: 'rule_alarm',
+        label: '告警',
+        shape: 'rect',
+        color: '#f56c6c',
+        desc: 'goja run+持续/恢复状态机'
+    },
+    {
+        type: 'rule:state',
+        key: 'rule_state',
+        label: '状态快照',
+        shape: 'rect',
+        color: '#eb2f96',
+        desc: '写 Redis 最新属性，供管理端/大屏即时读'
+    },
+    {
+        type: 'rule:history',
+        key: 'rule_history',
+        label: '历史存储',
+        shape: 'rect',
+        color: '#faad14',
+        desc: '写 MySQL 时序历史表'
+    },
+    {
+        type: 'rule:notify',
+        key: 'rule_notify',
+        label: '通知',
+        shape: 'rect',
+        color: '#a0d911',
+        desc: '站内/邮件/webhook'
+    }
 ]
 
 const META_BY_TYPE: Record<string, RcNodeMeta> = RC_NODE_META.reduce(
@@ -102,8 +165,7 @@ export const rcMetaOf = (type?: string): RcNodeMeta | undefined =>
     type ? META_BY_TYPE[type] : undefined
 
 // 由节点类型取得属性命名空间 key
-export const rcNodeKeyOf = (type?: string): RcNodeKey | undefined =>
-    rcMetaOf(type)?.key
+export const rcNodeKeyOf = (type?: string): RcNodeKey | undefined => rcMetaOf(type)?.key
 
 // 各节点类型私有属性的缺省值工厂，保证子面板拿到的字段一定存在
 export const rcDefaultProps = (key: RcNodeKey): any => {
@@ -227,7 +289,7 @@ export function buildRcTree(graph: Record<string, any>): RcTreeNode {
             return {
                 id,
                 type: node.type as RcNodeType,
-                label: typeof node.text === 'string' ? node.text : node.text?.value ?? '',
+                label: typeof node.text === 'string' ? node.text : (node.text?.value ?? ''),
                 properties: props as RcPropertiesType,
                 children
             }

@@ -132,7 +132,11 @@ function collectProperties(node: any): ThingProperty[] | null {
                 v !== null &&
                 typeof v === 'object' &&
                 !Array.isArray(v) &&
-                ('identifier' in v || 'name' in v || 'dataType' in v || 'data_type' in v || 'specs' in v)
+                ('identifier' in v ||
+                    'name' in v ||
+                    'dataType' in v ||
+                    'data_type' in v ||
+                    'specs' in v)
         )
     return looksLikeProps ? entries.map(([k, v]) => toProperty(v, k)) : null
 }

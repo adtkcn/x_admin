@@ -28,7 +28,9 @@ class CustomPolylineModel extends PolylineEdgeModel {
     getTextStyle(): ReturnType<PolylineEdgeModel['getTextStyle']> {
         const style = super.getTextStyle()
         const properties = this.properties as { color?: string; fontSize?: number }
-        return getTextStyleFunction(style, properties) as ReturnType<PolylineEdgeModel['getTextStyle']>
+        return getTextStyleFunction(style, properties) as ReturnType<
+            PolylineEdgeModel['getTextStyle']
+        >
     }
 }
 

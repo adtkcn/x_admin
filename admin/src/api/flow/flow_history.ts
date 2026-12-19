@@ -166,7 +166,10 @@ export function flow_history_next_node(data: type_flow_history_next_node) {
 }
 
 export function flow_history_get_approver(data: type_flow_history_get_approver) {
-    return request.post<type_flow_history_get_approver_resp[]>({ url: '/flow/flow_history/get_approver', data })
+    return request.post<type_flow_history_get_approver_resp[]>({
+        url: '/flow/flow_history/get_approver',
+        data
+    })
 }
 
 export function flow_history_pass(data: type_flow_history_pass) {
